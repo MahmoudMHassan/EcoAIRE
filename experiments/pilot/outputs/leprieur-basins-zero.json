@@ -1,0 +1,14 @@
+{
+  "key": "leprieur/basins",
+  "condition": "zero",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt": "68b8b64767234538aebb0989ebe0ebaacb0bd9a3e85a2fc5d9143a4893b3346e",
+  "raw": "{\"statistic\": \"rho\", \"value\": 0.034, \"unit\": \"percent\", \"n\": 597, \"p\": \"0.400\", \"page\": 4, \"locator\": null, \"inference\": \"association\", \"verdict\": \"Neutral\"}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 742,
+    "completion_tokens": 69,
+    "total_tokens": 811
+  },
+  "seconds": 12.093
+}

@@ -15,3 +15,7 @@ test-browser:
 	node --test tests/test_application.spec.js
 serve:
 	$(PYTHON) -m http.server 8077 --bind 127.0.0.1
+
+.PHONY: pilot-score
+pilot-score:
+	@$(PYTHON) -m experiments.pilot.score

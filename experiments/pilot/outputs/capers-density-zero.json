@@ -1,0 +1,14 @@
+{
+  "key": "capers/density",
+  "condition": "zero",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt": "6ab0477eb3e974e6463a54d4d849a3a3d9e2a16f10b54e4c2330bb355513f4f8",
+  "raw": "{\"statistic\": \"r\", \"value\": null, \"unit\": \"percent\", \"n\": 2980, \"p\": null, \"page\": 7, \"locator\": \"Fig. 3\", \"inference\": \"richness_causes\", \"verdict\": \"Neutral\"}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 565,
+    "completion_tokens": 65,
+    "total_tokens": 630
+  },
+  "seconds": 9.697
+}

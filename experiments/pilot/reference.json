@@ -1,0 +1,68 @@
+{
+  "capers/lakes": {
+    "statistic": "r",
+    "value": 0.006,
+    "unit": "unitless",
+    "n": 63,
+    "p": "=0.96",
+    "page": 4,
+    "locator": "Fig 2C",
+    "inference": "association",
+    "verdict": "Neutral"
+  },
+  "capers/plots": {
+    "statistic": "count",
+    "value": 16,
+    "unit": "lakes",
+    "n": 60,
+    "p": null,
+    "page": 3,
+    "locator": null,
+    "inference": "association",
+    "verdict": "Neutral"
+  },
+  "capers/density": {
+    "statistic": "count",
+    "value": 3,
+    "unit": "species",
+    "n": 2980,
+    "p": null,
+    "page": 7,
+    "locator": "Fig 3",
+    "inference": "association",
+    "verdict": "Neutral"
+  },
+  "gu/growth": {
+    "statistic": "R2",
+    "value": 0.673,
+    "unit": "g/g",
+    "n": null,
+    "p": "<0.001",
+    "page": 6,
+    "locator": "Fig 6",
+    "inference": "treatment",
+    "verdict": "Supports"
+  },
+  "gu/survey": {
+    "statistic": "R2",
+    "value": 0.458,
+    "unit": "kg",
+    "n": 16,
+    "p": "=0.004",
+    "page": 6,
+    "locator": "Fig 5",
+    "inference": "association",
+    "verdict": "Supports"
+  },
+  "leprieur/basins": {
+    "statistic": "rho",
+    "value": -0.034,
+    "unit": "unitless",
+    "n": 597,
+    "p": "=0.400",
+    "page": 4,
+    "locator": "Table 1",
+    "inference": "association",
+    "verdict": "Neutral"
+  }
+}

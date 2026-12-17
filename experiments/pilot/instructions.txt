@@ -1,0 +1,10 @@
+Extract one ecological result from the supplied PDF passages. Answer with a single JSON object using the listed fields. Use null for any unavailable field. No invented numbers. Use only these passages.
+statistic: r (Pearson correlation), rho (Spearman rank correlation), R2 (regression), count, or percent.
+value: numeric statistic including its sign, not a p-value. Use null if no result is found.
+unit: unit of what was counted for counts, unitless for correlations, response unit for R2, percent for percentages.
+n: explicit sample size of the selected analysis. Do not infer sample size from degrees of freedom or replication.
+p: p-value string with = or < or > for this statistic only. Use null if no single p is given.
+page: integer PDF page on which the numeric result appears in the supplied text.
+locator: associated figure or table identifier like Fig 1A or Table 2, null if absent.
+inference: association for observational data, treatment for responses to manipulated assemblages, richness_causes only for an isolated causal effect of richness.
+verdict: Supports if clear evidence favors the prediction in the question, Contradicts for clear reverse evidence, Neutral for mixed or inconclusive evidence. Use the authors' significance criteria.

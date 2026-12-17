@@ -1,0 +1,88 @@
+{
+  "type": "object",
+  "properties": {
+    "statistic": {
+      "enum": [
+        "r",
+        "rho",
+        "R2",
+        "count",
+        "percent",
+        null
+      ]
+    },
+    "value": {
+      "type": [
+        "number",
+        "null"
+      ]
+    },
+    "unit": {
+      "enum": [
+        "unitless",
+        "lakes",
+        "species",
+        "g/g",
+        "kg",
+        "g",
+        "percent",
+        "surveys",
+        "basins",
+        "plots",
+        null
+      ]
+    },
+    "n": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "p": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "page": {
+      "type": [
+        "integer",
+        "null"
+      ]
+    },
+    "locator": {
+      "type": [
+        "string",
+        "null"
+      ]
+    },
+    "inference": {
+      "enum": [
+        "association",
+        "treatment",
+        "richness_causes",
+        null
+      ]
+    },
+    "verdict": {
+      "enum": [
+        "Supports",
+        "Neutral",
+        "Contradicts",
+        null
+      ]
+    }
+  },
+  "required": [
+    "statistic",
+    "value",
+    "unit",
+    "n",
+    "p",
+    "page",
+    "locator",
+    "inference",
+    "verdict"
+  ],
+  "additionalProperties": false
+}

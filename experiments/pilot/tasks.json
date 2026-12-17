@@ -1,0 +1,26 @@
+{
+  "capers/lakes": {
+    "question": "Whole-lake survey. Do lakes with more native species have fewer invasive species? Extract the total richness correlation among invaded lakes.",
+    "lines": [[4,315,323]]
+  },
+  "capers/plots": {
+    "question": "Within-lake survey. Do native-rich patches consistently have fewer invaders? Count lakes with significant negative correlations. Use lakes tested as n. Judge the overall pattern.",
+    "lines": [[3,295,302],[3,309,311]]
+  },
+  "capers/density": {
+    "question": "Vegetation survey. Does denser native vegetation consistently predict less occurrence across invasive species? Count species with significant declines. Use sampling locations as n. Judge the overall pattern.",
+    "lines": [[6,473,475],[7,533,537]]
+  },
+  "gu/growth": {
+    "question": "Do tilapia grow less as fish richness increases? Extract the published linear growth regression R2, not the ANOVA or a fit to means. Use the growth formula for units.",
+    "lines": [[4,197,205],[4,209,213],[6,254,260]]
+  },
+  "gu/survey": {
+    "question": "Does tilapia catch mass fall as fish richness increases? Extract R2 for total tilapia weight across individual surveys, not weight ratio or site aggregates.",
+    "lines": [[4,172,179],[5,233,236],[6,241,253]]
+  },
+  "leprieur/basins": {
+    "question": "Do basins with higher native richness have fewer established non-native species after adjustment? Extract the rank correlation for biotic resistance.",
+    "lines": [[6,572,582],[4,303,316]]
+  }
+}

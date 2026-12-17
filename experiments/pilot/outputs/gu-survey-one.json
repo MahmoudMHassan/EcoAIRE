@@ -1,0 +1,14 @@
+{
+  "key": "gu/survey",
+  "condition": "one",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt": "6028810dfcabfd9f6b9e30bbf01d0eebdd7f8fea4fbe7825b43e50dcb4d509a2",
+  "raw": "{\"statistic\": \"R2\", \"value\": 0.988, \"unit\": \"percent\", \"n\": 16, \"p\": null, \"page\": 6, \"locator\": \"Figure 3\", \"inference\": \"association\", \"verdict\": \"Supports\"}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 999,
+    "completion_tokens": 65,
+    "total_tokens": 1064
+  },
+  "seconds": 14.307
+}

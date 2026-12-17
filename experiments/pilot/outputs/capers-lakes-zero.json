@@ -1,0 +1,14 @@
+{
+  "key": "capers/lakes",
+  "condition": "zero",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt": "1040ee30d808088bae61b306de3bcdc379e889ebf2676a847d1b88a1645aaa73",
+  "raw": "{\"statistic\": \"r\", \"value\": 0.006, \"unit\": \"percent\", \"n\": 63, \"p\": null, \"page\": 4, \"locator\": null, \"inference\": \"association\", \"verdict\": \"Neutral\"}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 447,
+    "completion_tokens": 63,
+    "total_tokens": 510
+  },
+  "seconds": 8.176
+}

@@ -1,0 +1,14 @@
+{
+  "key": "capers/plots",
+  "condition": "zero",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt": "5a3f9ff5e4c78246a4f4b4d47085ff642bc213bcd04efe7c8b70de38b4eab05b",
+  "raw": "{\"statistic\": \"r\", \"value\": null, \"unit\": \"unitless\", \"n\": 5644, \"p\": null, \"page\": 3, \"locator\": null, \"inference\": \"association\", \"verdict\": \"Supports\"}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 479,
+    "completion_tokens": 62,
+    "total_tokens": 541
+  },
+  "seconds": 8.41
+}

@@ -1,0 +1,14 @@
+{
+  "key": "capers/density",
+  "condition": "one",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt": "67e9048c1471452271c534b7f550793656ac7953849e6def0c79c5efeff0356b",
+  "raw": "{\"statistic\": \"percent\", \"value\": 3, \"unit\": \"percent\", \"n\": 2980, \"p\": \"significant\", \"page\": 6, \"locator\": \"Table 1\", \"inference\": \"association\", \"verdict\": \"Supports\"}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 721,
+    "completion_tokens": 63,
+    "total_tokens": 784
+  },
+  "seconds": 11.038
+}

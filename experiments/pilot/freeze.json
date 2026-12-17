@@ -1,0 +1,43 @@
+{
+  "status": "Exploratory. AI-assisted reference v1.3.0. No independent sign-off.",
+  "records": "b3daefdeb7b51fbda83ebf424849e608d201f54e548d956fee5ee8b0642b9cf9",
+  "manifest": "50120a94099be34c7609e84f9a46618b2d21872b283945a35734eca3308e1d7e",
+  "files": {
+    "protocol.py": "a4416b0cb30631c67fb00998504a1f5ffda9ac6ea023556a5a5fd1780559a79d",
+    "metrics.py": "f96054a483243c9cdb368fc56ea1e62214bddb0f93369f98aa67867dffeddaa2",
+    "infer.py": "d38cf830b727203bf3530161999ffe0d869289aa63d186eaac7a23b6bd802653",
+    "tasks.json": "d1cc9963407e75a9b91e02cdd48979f269df367eab3e3b4d1494ada87e70433a",
+    "instructions.txt": "a6760725bb05d4dfa50642574cdb315d7d1f39fa891abd097d2c5e5931fe6cfe",
+    "model.json": "62ed4f00b1b108ca921fbc7b421eb1eeac66e78afa466a702f2fdce3beff1d76",
+    "example.json": "cc4ac24704c4cd9fd8d5fd3c06aad69263e619b6e1fbf94ae19ebdbd55ba66ee",
+    "schema.json": "6229d144062af824faa0dd293ef6ce6ce8331c4a12ed18b88b1503aae32d62bc",
+    "requirements.txt": "cec87d6d2b7cca11e7f13d25bdf155317963434cc0707e32074c49adf51aa6d2",
+    "reference.json": "b4ba0ac3936c39d24d780cbadffa8f610d67fa219510984bf10e0b8a81109d13"
+  },
+  "prompts": {
+    "capers/lakes": {
+      "zero": "1040ee30d808088bae61b306de3bcdc379e889ebf2676a847d1b88a1645aaa73",
+      "one": "64dd923d0a77de677666fe9d511b0dff29f47c472c2cd693325cfba94c2b1a4c"
+    },
+    "capers/plots": {
+      "zero": "5a3f9ff5e4c78246a4f4b4d47085ff642bc213bcd04efe7c8b70de38b4eab05b",
+      "one": "d331d9dc190a6bb21ef43757898d856fa9ea7faa09b192f29a4dac0aa70d4cd2"
+    },
+    "capers/density": {
+      "zero": "6ab0477eb3e974e6463a54d4d849a3a3d9e2a16f10b54e4c2330bb355513f4f8",
+      "one": "67e9048c1471452271c534b7f550793656ac7953849e6def0c79c5efeff0356b"
+    },
+    "gu/growth": {
+      "zero": "98317de8c812136f2aa531757417b5c1676c6112a29b67c4f5731b878411d8a9",
+      "one": "b992aa4ec3d3031834b875d4658bdd9d85419c53e4987ddd1e8070cdf69fb6bb"
+    },
+    "gu/survey": {
+      "zero": "2c6bf1bd3c72c37570ccb2810e9d13a346867619f7b48742ddf9f0cedf91399e",
+      "one": "6028810dfcabfd9f6b9e30bbf01d0eebdd7f8fea4fbe7825b43e50dcb4d509a2"
+    },
+    "leprieur/basins": {
+      "zero": "68b8b64767234538aebb0989ebe0ebaacb0bd9a3e85a2fc5d9143a4893b3346e",
+      "one": "1b4a5f81432d2b45563f4561ffbca0f5bf4747e9c8a328318e99d1bbe6252826"
+    }
+  }
+}

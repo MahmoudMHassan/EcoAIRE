@@ -1,0 +1,14 @@
+{
+  "key": "gu/growth",
+  "condition": "one",
+  "model": "6a1a2eb6d15622bf3c96857206351ba97e1af16c30d7a74ee38970e434e9407e",
+  "prompt": "b992aa4ec3d3031834b875d4658bdd9d85419c53e4987ddd1e8070cdf69fb6bb",
+  "raw": "{\"statistic\": \"R2\", \"value\": 0.673, \"unit\": \"g\", \"n\": 16, \"p\": \"0.001\", \"page\": 6, \"locator\": null, \"inference\": \"treatment\", \"verdict\": \"Supports\"}",
+  "finish": "stop",
+  "usage": {
+    "prompt_tokens": 949,
+    "completion_tokens": 68,
+    "total_tokens": 1017
+  },
+  "seconds": 14.075
+}
