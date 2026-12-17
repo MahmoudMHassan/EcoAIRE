@@ -19,3 +19,7 @@ serve:
 .PHONY: pilot-score
 pilot-score:
 	@$(PYTHON) -m experiments.pilot.score
+
+.PHONY: check-gu
+check-gu:
+	$(PYTHON) -m scripts.gu_figures

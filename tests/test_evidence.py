@@ -141,11 +141,20 @@ class EvidenceTests(unittest.TestCase):
             with self.assertRaisesRegex(ValueError,"PDF page 2"):
                 check_pages(study,pages)
 
+    def test_swapped_survey_labels(self):
+        share, mass = self.data["studies"][1]["tests"][1]["E"]["plot"]["values"]
+        share["label"], mass["label"] = mass["label"], share["label"]
+        with self.assertRaisesRegex(ValueError, "Gu Figures 4–5"):
+            validate(self.data, self.schema)
+
     def test_bad_evidence(self):
         for study, test, field, value, reason in [
             (0,0,"E.verdict","Supports","reviewed verdict"),
             (0,1,"H.expectedDirection","Positive","direction"),
             (0,2,"E.plot.unit","lakes","plot.unit"),
+            (0,2,"E.plot.values.0.label","Higher occurrence","Table 1B"),
+            (1,1,"E.plot.values.0.source","mass","Figures 4–5"),
+            (1,1,"E.plot.values.0.value",.458,"Figures 4–5"),
             (1,1,"E.plot.values.0.p","= 0.001","Figures 4–5"),
             (1,1,"E.plot.values.1.direction","Positive","Figures 4–5"),
             (1,0,"E.plot.uncertaintyType","SD","Gu 07p4"),

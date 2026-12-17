@@ -70,9 +70,15 @@ def verify_results(sid, pages):
         },
         "gu": {
             4: ["(final g – initial g)/initial g"],
-            6: ["55.14, P < 0.001, R2 = 0.798", "11.83, P = 0.004, R2 = 0.458",
+            5: ["51.50, 40.50, 72.48, 192.77 and 325.93",
+                "28.93, 8.26, 2.21, 4.68 and 4.08"],
+            6: ["59, 51, 48, 32 and 25", "R2 = 0.988) (Figure 3)",
+                "55.14, P < 0.001, R2 = 0.798) (Figure 4)",
+                "11.83, P = 0.004, R2 = 0.458) (Figure 5)",
                 "1.98 ± 0.11, 1.02 ± 0.27, 0.89 ± 0.19, 0.64 ± 0.09 and 0.38 ± 0.05 grams",
                 "25.56, P < 0.001", "39.02, P < 0.001, R2 = 0.673"],
+            7: ["Figure 4 Relationship between species number and the weight ratio of Nile tilapia from 16 surveys",
+                "Figure 5 Relationship between species richness and the total weight of Nile tilapia from 16 surveys"],
         },
         "leprieur": {
             4: ["Table 1. Spearman Rank Correlation", "(n = 597)",

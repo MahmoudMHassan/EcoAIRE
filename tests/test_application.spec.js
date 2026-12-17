@@ -11,6 +11,16 @@ const os = require("node:os");
 const { files, stageSite } = require("../scripts/stage_site");
 const widths = [320,360,369,370,375,390,412,480,520,521,600,690,691,768,820,899,900,901,965,966,1024,1139,1140,1141,1280,1330,1331,1440,1920];
 
+async function checkSurveyRows(figure) {
+  // Independent of the JSON used to render the chart. Gu, Figures 4 and 5.
+  const rows = await figure.locator(".bar-item").evaluateAll(items =>
+    items.map(item => [...item.querySelectorAll("span, b, small")].map(el => el.textContent)));
+  assert.deepEqual(rows, [
+    ["Log catch share", "0.798", "Negative slope · p < 0.001"],
+    ["Catch mass", "0.458", "Negative slope · p = 0.004"]
+  ], "Gu Figures 4–5 must retain their measurement, R² and p-value");
+}
+
 async function checkCharts(page, records) {
   const charts = page.locator("#view figure");
   assert.deepEqual(await charts.locator("figcaption").allTextContents(), records.map(r=>r.E.plot.label));
@@ -28,7 +38,7 @@ async function checkCharts(page, records) {
       assert.deepEqual(await figure.locator(".bar-item b").allTextContents(), plot.values.map(v=>String(v.value)));
       assert.deepEqual(await figure.locator(".bar-item span").allTextContents(), plot.values.map(v=>v.label));
       if (plot.type === "regressions") {
-        assert.deepEqual(await figure.locator("small").allTextContents(), ["Negative slope · p < 0.001","Negative slope · p = 0.004"]);
+        await checkSurveyRows(figure);
       }
     }
   }
@@ -48,6 +58,10 @@ async function checkGraph(page, records) {
     const content = await branch.innerText();
     for (const value of [record.H.text,record.C.text,record.O.predictor,record.O.outcome,
       record.H.stage,record.E.text,record.E.verdict]) assert(content.includes(value),record.id+": "+value);
+    if (record.id === "survey") {
+      assert.equal(await branch.locator(".graph-stat").innerText(),
+        "Log catch share R² = 0.798 · Catch mass R² = 0.458");
+    }
     const expected = {lakes:"0.006",plots:"16 of 60",density:"3 of 6",growth:"0.673",survey:"0.458",basins:"−0.034"};
     assert((await branch.locator(".graph-stat").innerText()).includes(expected[record.id]));
   }
@@ -192,6 +206,13 @@ test("static explorer", async t => {
             assert((await anchors.first().innerText()).includes(source.where+" · PDF p. "+source.page));
             if (source.excerpt) assert.equal(await entry.locator("q").textContent(),source.excerpt);
             else assert((await entry.innerText()).includes(record.id==="density"?"Najas minor · Estimate -0.4315":"ρ = -0.034 · p = 0.400"));
+            if (record.id === "survey") {
+              await checkSurveyRows(page.locator("#panel-content figure.plot"));
+              for (const [index, label] of [[1, "Figure 4"], [2, "Figure 5"]]) {
+                assert.equal(await anchors.nth(index).innerText(), label + " · 07p7");
+                assert.equal(await anchors.nth(index).getAttribute("href"), study.pdf + "#page=7");
+              }
+            }
             if (record.id==="growth") assert.equal(await anchors.nth(1).getAttribute("href"),study.pdf+"#page=8");
           }
           if (key === "E" && record.id === "density") {
