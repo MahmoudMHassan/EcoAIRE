@@ -1,0 +1,20 @@
+[
+  {
+    "id": "capers",
+    "title": "Aquatic plant community invasibility and scale-dependent patterns in native and invasive species richness",
+    "year": 2007,
+    "reason": "Compare spatial scales and distinguish richness from density."
+  },
+  {
+    "id": "gu",
+    "title": "Species diversity defends against the invasion of Nile tilapia (Oreochromis niloticus)",
+    "year": 2014,
+    "reason": "Contrast a field survey with manipulated assemblages."
+  },
+  {
+    "id": "leprieur",
+    "title": "Fish invasions in the world’s river systems: When natural processes are blurred by human activities",
+    "year": 2008,
+    "reason": "Examine adjustment for human and environmental factors across basins."
+  }
+]

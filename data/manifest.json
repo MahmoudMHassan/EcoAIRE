@@ -1,0 +1,42 @@
+{
+  "workbook": {
+    "version": "Hi Knowledge v2020 site, workbook snapshot identified by SHA-256",
+    "file": "Hi-K_Biotic_resistance.xlsx",
+    "url": "https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx",
+    "doi": null,
+    "retrieved": "2026-12-17",
+    "sha256": "f5ed24711d66c39c70a0e53371c33ab72ffd0eb2c50701d7ba2ebbc577147e77",
+    "distribution": "local only"
+  },
+  "capers": {
+    "version": "Ecology 88(12), 3135–3143 (2007)",
+    "file": "capers.pdf",
+    "url": "https://portal.ct.gov/-/media/CAES/OAIS/Publications/Community-Structure/CapersEcologypdf.pdf",
+    "doi": "10.1890/06-1911.1",
+    "retrieved": "2026-12-17",
+    "sha256": "a98f06c92ac99f0c6549a47b693e9e0f18036ee188417cb80bb9a4b2daba4fd8",
+    "distribution": "local only"
+  },
+  "gu": {
+    "version": "Knowledge and Management of Aquatic Ecosystems 414, 07 (2014)",
+    "file": "gu.pdf",
+    "url": "https://www.kmae-journal.org/articles/kmae/pdf/2014/03/kmae140013.pdf",
+    "doi": "10.1051/kmae/2014018",
+    "retrieved": "2026-12-17",
+    "sha256": "c96aac1720efd9e63f1aa345aeadc78a8152f3214d1a993cff79a3fe4969dcba",
+    "distribution": "local only"
+  },
+  "leprieur": {
+    "version": "PLoS Biology 6(2), e28 (2008)",
+    "file": "leprieur.pdf",
+    "url": "https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.0060028&type=printable",
+    "doi": "10.1371/journal.pbio.0060028",
+    "retrieved": "2026-12-17",
+    "sha256": "e554e14ba0f0c7d7a321955c0797c488d6a09c70cb7fe43d62b1bf72e0e26c00",
+    "distribution": "local only",
+    "correction": {
+      "doi": "10.1371/journal.pbio.0060322",
+      "scope": "Dataset S1 replaced. Published analyses unaffected. Supplement excluded."
+    }
+  }
+}
