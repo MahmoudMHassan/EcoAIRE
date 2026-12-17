@@ -14,6 +14,7 @@ const panelContent = document.querySelector("#panel-content");
 const showSources = document.querySelector("#show-sources");
 let currentView = "comparison";
 let mobileDimension = "H";
+let linearGraph = false;
 
 const icons = {
   flask: "<path d='M9 3h6M10 3v6L4.4 18.1Q3 21 6.3 21h11.4q3.3 0 1.9-2.9L14 9V3M7 14c4-2 6 2 10 0'/>",
@@ -22,6 +23,7 @@ const icons = {
   waves: "<path d='M2 6c4 4 6-4 10 0s6-4 10 0M2 12c4 4 6-4 10 0s6-4 10 0M2 18c4 4 6-4 10 0s6-4 10 0'/>",
   papers: "<path d='M9 3h7l4 4v11H9a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1ZM15 3v5h5M4 7v13a1 1 0 0 0 1 1h11M11 11h6m-6 3h5'/>",
   external: "<path d='M6 18 18 6M6.5 6H18v11.5'/>",
+  graph: "<rect x='9' y='3' width='6' height='5' rx='1'/><path d='M12 8v4m-7 4v-4h14v4M12 12v4'/><circle cx='5' cy='18' r='2'/><circle cx='12' cy='18' r='2'/><circle cx='19' cy='18' r='2'/>",
   matrix: "<rect x='3' y='4' width='18' height='16' rx='2'/><path d='M3 9h18M9 9v11m6-11v11'/>",
   bars: "<path d='M3 3v16a2 2 0 0 0 2 2h16M8 16v-5m5 5V5m5 11V8'/>",
   split: "<path d='M3 12h3c6 0 5-7 11-7h4m-3-3 3 3-3 3M6 12c6 0 5 7 11 7h4m-3-3 3 3-3 3'/>",
@@ -52,7 +54,7 @@ function cite(study) {
 
 function sourceLink(study, key, withNote = false) {
   const source = study.sources[key];
-  const label = `${source.label} · ${source.where}`;
+  const label = `${source.label} · ${source.where}${withNote ? " · PDF p. " + source.page : ""}`;
   const link = outside(`${study.pdf}#page=${source.page}`, label, "citation");
   return withNote ? `<li>${link}<p>${source.note}</p></li>` : link;
 }
@@ -73,8 +75,8 @@ function studyHeader(study) {
     `<option value="${item.id}" ${item === test ? "selected" : ""}>${item.name}</option>`
   ).join("");
   const testChoice = study.tests.length === 1
-    ? `<span class="fixed-test">${test.name}</span>`
-    : `<label class="test-choice">${test.name}${icon("down")}
+    ? `<span class="fixed-test">${test.name} <small class="test-count">1 of 1</small></span>`
+    : `<label class="test-choice">${test.name} <small class="test-count">${study.tests.indexOf(test) + 1} of ${study.tests.length}</small>${icon("down")}
          <select aria-label="Test for ${cite(study)}" data-study="${study.id}">${options}</select>
        </label>`;
   return `<div class="study-heading">
@@ -177,6 +179,30 @@ function plotView() {
     <p class="reading-note">${icon("info")} Each plot uses its study’s measure. Correlations, growth ratios and explained variation have different meanings. Compare the direction and context of each finding.</p>`;
 }
 
+function catchShare(other) {
+  const total = 10 + other;
+  const percent = 100 * 10 / total;
+  return `10 kg ÷ ${total} kg = <strong>${Number(percent.toFixed(1))}%</strong> of the catch`;
+}
+
+function catchExample() {
+  return `<div class="catch-example">
+    <strong>Try an example with 10 kg of tilapia</strong>
+    <p>These are illustrative weights. Move the slider to change only the catch of other fish.</p>
+    <label for="other-fish">Other fish <b id="other-mass">10 kg</b></label>
+    <input type="range" id="other-fish" min="0" max="90" step="5" value="10" aria-valuetext="10 kg">
+    <output for="other-fish">${catchShare(10)}</output>
+  </div>`;
+}
+
+view.addEventListener("input", event => {
+  if (event.target.id !== "other-fish") return;
+  const mass = event.target.valueAsNumber;
+  event.target.setAttribute("aria-valuetext", mass + " kg");
+  view.querySelector("#other-mass").textContent = mass + " kg";
+  view.querySelector(".catch-example output").innerHTML = catchShare(mass);
+});
+
 function differenceView() {
   const plant = selected.get("capers").id;
   const growth = selected.get("gu").id === "growth";
@@ -189,7 +215,8 @@ function differenceView() {
     {
       title: "Two ways to measure biomass",
       intro: "The denominator changes what a measurement captures.",
-      text: "Gu analysed the same 16 surveys twice, using the log of tilapia’s share of total catch mass in Figure 4 and kilograms of tilapia in Figure 5. If the catch of other fish doubles while tilapia mass stays constant, tilapia’s share falls. Both measures address biomass, but only one depends on the rest of the catch.",
+      text: "Gu analysed the same 16 surveys twice, using the log of tilapia’s share of total catch mass in Figure 4 and kilograms of tilapia in Figure 5. Only the share depends on the rest of the catch.",
+      example: catchExample(),
       links: [["gu", "ratio"], ["gu", "mass"]]
     },
     {
@@ -218,13 +245,82 @@ function differenceView() {
   return `<div class="difference-heads">${studies.map(studyHeader).join("")}</div>
     <div class="insights">${rows.map(row => `<article>
       <div><h2>${row.title}</h2><p>${row.intro}</p></div>
-      <div><p>${row.text}</p>
+      <div><p>${row.text}</p>${row.example || ""}
       <div class="evidence-links">${row.links.map(([id, ref]) => {
         const study = studies.find(item => item.id === id);
         const source = study.sources[ref];
         return outside(`${study.pdf}#page=${source.page}`, `${study.short} · ${source.label} · ${source.where}`, "citation");
       }).join("")}</div></div>
     </article>`).join("")}</div>`;
+}
+
+// The visual tree and linear reading view share records, controls and citations.
+// Connecting lines show the order of interpretation, never a causal estimate.
+function graphStatistic(plot) {
+  if (plot.type === "correlation") {
+    return `${plot.label} = ${String(plot.value).replace("-", "−")} · p = ${plot.p}`;
+  }
+  if (plot.type === "growth") return `Growth regression · R² = ${plot.regression.r2} · p ${plot.regression.p}`;
+  if (plot.type === "regressions") return plot.values.map(v => `${v.label} R² = ${v.value}`).join(" · ");
+  const total = plot.values.reduce((sum, item) => sum + item.value, 0);
+  return `${plot.values[0].label} · ${plot.values[0].value} of ${total} ${plot.unit}`;
+}
+
+function graphBranch(study) {
+  const test = selected.get(study.id);
+  const {H, O, C, E} = test;
+  const treatment = C.design === "Experimental";
+  const steps = [
+    ["H", "Prediction", H.text],
+    ["C", treatment ? "Manipulated treatment" : "Observed association", C.text],
+    ["O", "Measurements", measures(test)],
+    ["E", H.stage, `${E.text}<span class="graph-stat">${graphStatistic(E.plot)}</span>${verdict(test)}`]
+  ];
+  return `<article class="branch ${treatment ? "manipulated" : "observed"}" aria-label="${cite(study)} · ${test.name}">
+    ${studyHeader(study)}
+    <ol>${steps.map(([field, label, content]) => `<li>
+      <button class="graph-node" data-detail="${study.id}" data-key="${field}">
+        <span class="visually-hidden">${cite(study)} · ${dimensions[field].title}. </span>
+        <span class="node-label">${label} ${icon("next")}</span>
+        ${content}
+      </button>
+      ${inlineSources(study, field)}
+    </li>`).join("")}</ol>
+  </article>`;
+}
+
+function graphView() {
+  const growth = selected.get("gu").id === "growth";
+  const proposal = studies.find(study => study.id === "capers");
+  const contrast = growth
+    ? "Gu measured growth after tilapia were already present. Slower growth can occur even if a species establishes. Leprieur counted established species, so the two results can coexist."
+    : "Gu measured how much tilapia the fishery caught. A smaller catch can leave the number of established species unchanged. Leprieur counted those species across basins.";
+  const capers = {
+    lakes: "Capers also counted species, but only in lakes that already had invaders.",
+    plots: "Capers measured local coexistence within each lake. Basin counts can hide differences among patches.",
+    density: "Capers measured vegetation density. A stand of one species can be dense, so this branch tests richness only indirectly."
+  };
+  return `<section class="hypothesis-graph" aria-label="Hypothesis graph">
+    <div class="graph-tools">
+      <p>Follow each prediction to its evidence. Select a step to inspect its sources.</p>
+      <button class="text-action" id="graph-layout" aria-pressed="${linearGraph}" aria-controls="graph-paths">Text view</button>
+    </div>
+    <div id="graph-paths" class="${linearGraph ? "linear" : "tree"}">
+      <div class="graph-root">
+        <div><h2>${collection.hypothesis}</h2><p>${collection.canonical}</p>
+          ${outside(collection.network,"Hi Knowledge","citation")}</div>
+        <div><h3>Proposed mechanism</h3><p>${proposal.sources.prediction.note} The selected tests cannot isolate competition.</p>
+          ${outside(proposal.pdf+"#page="+proposal.sources.prediction.page, "Capers et al. · "+proposal.sources.prediction.where, "citation")}</div>
+      </div>
+      <div class="graph-branches">${studies.map(graphBranch).join("")}</div>
+    </div>
+    <div class="takeaway graph-insight">${icon("split")}<div>
+      <h2>Why can the findings coexist?</h2><p>${contrast} ${capers[selected.get("capers").id]}</p>
+      <div class="evidence-links">${studies.map(study =>
+        `<button class="text-action" data-detail="${study.id}" data-key="E">${study.short} evidence ${icon("next")}</button>`
+      ).join("")}</div>
+    </div></div>
+  </section>`;
 }
 
 function reference(study) {
@@ -244,9 +340,62 @@ function workbookNote(study) {
   return `<section class="panel-section">
     <h3>How the paper was classified</h3>
     <p>${study.conclusion} ${sourceLink(study, study.conclusionSource)}</p>
-    <p>Hi Knowledge marked the paper <strong>${stance}</strong> for “${predictor.toLowerCase()}” and “${outcome.toLowerCase()}”. Each judgment in this explorer refers to the selected test.</p>
+    <p>Hi Knowledge recorded <strong>${stance}</strong> for “${predictor.toLowerCase()}” and “${outcome.toLowerCase()}”. Our judgment applies to the selected test. The workbook row can describe a different outcome.</p>
     ${outside(collection.workbook, `Expert workbook · ${collection.sheet}, row ${row}`, "citation")}
   </section>`;
+}
+
+function comparisonCheck(study, test) {
+  if (!study.comparisons || test.id === "density") return "";
+  const lakes = study.id === "capers";
+  const label = lakes ? "How does the sample change the result?" : "Which Table 1 row tests resistance?";
+  const options = study.comparisons.map((row, i) =>
+    `<option value="${i}">${row.label}</option>`).join("");
+  return `<section class="panel-section">
+    <h3>${label}</h3>
+    <select class="check-choice" data-study-id="${study.id}" aria-label="${label}">${options}</select>
+    <div role="status">${comparisonResult(study, 0)}</div>
+    <p>${lakes ? "The pooled estimates differ from the 60 separate within-lake correlations." :
+      "Only the resistance row contributes to our verdict."}</p>
+  </section>`;
+}
+
+function comparisonResult(study, index) {
+  const row = study.comparisons[index];
+  const statistic = study.id === "capers" ? "Pearson’s r" : "Spearman’s ρ";
+  return `<p><strong>${statistic} = ${row.r} · p ${row.p} · n = ${row.n.toLocaleString("en-US")}</strong></p>
+    <p>${row.note} ${sourceLink(study, row.source)}</p>`;
+}
+
+panelContent.addEventListener("change", event => {
+  if (!event.target.matches(".check-choice")) return;
+  const study = studies.find(item => item.id === event.target.dataset.studyId);
+  event.target.nextElementSibling.innerHTML = comparisonResult(study, event.target.selectedIndex);
+});
+
+function primaryEvidence(study, test) {
+  const evidence = test.E;
+  const source = study.sources[evidence.primarySource];
+  const plot = evidence.plot;
+  const figures = evidence.refs.filter(ref => ref !== evidence.primarySource && study.sources[ref].label.startsWith("Figure"));
+  let passage;
+  if (source.excerpt) {
+    passage = `<q>${source.excerpt}</q>`;
+  } else if (plot.coefficients) {
+    const row = plot.coefficients.find(item => item.species === "Najas minor");
+    passage = `<i>${row.species}</i> · Estimate ${row.estimate.toFixed(4)} · SE ${row.se.toFixed(4)} · p ${row.p}`;
+  } else {
+    passage = `${plot.row} · Number of native species · ρ = ${plot.value} · p = ${plot.p}`;
+  }
+  return `<figure class="primary-evidence">
+    <figcaption>${source.excerpt ? "From the paper" : "Reported table entry"}</figcaption>
+    <div>${passage}</div>
+    <div class="evidence-links">
+      ${outside(study.pdf+"#page="+source.page, source.label+" · "+source.where+" · PDF p. "+source.page, "citation")}
+      ${figures.map(ref => sourceLink(study, ref)).join("")}
+      ${outside("https://doi.org/"+study.doi, "DOI", "citation")}
+    </div>
+  </figure>`;
 }
 
 function detailsFor(study, key) {
@@ -263,19 +412,41 @@ function detailsFor(study, key) {
       <strong>${dimensions[key].title}</strong>
     </div>
     <section class="detail-text">
-      ${key === "E" ? `<div class="detail-result">${verdict(test)}${sourceLink(study, part.refs[0])}</div>` : ""}
+      ${key === "E" ? `<div class="detail-result">${verdict(test)}<span>${part.conclusiveness} · ${test.C.inference}</span></div>` : ""}
       ${headline}
-      ${key === "E" ? evidencePlot(part.plot) : ""}
+      ${key === "E" ? `<p class="reason"><strong>Why this verdict?</strong> ${part.reason}</p>
+        <p class="limit"><strong>What limits it?</strong> ${part.limitation}</p>
+        ${primaryEvidence(study, test)}
+        ${evidencePlot(part.plot)}` : ""}
       <p>${part.detail}</p>
+      ${key === "H" ? `<p><strong>${part.wording}.</strong> ${part.stage} · We expect a ${part.expectedDirection.toLowerCase()} relationship.</p>` : ""}
+      ${key === "E" ? `<p class="plot-origin"><strong>${part.directness}</strong> · ${part.plot.origin} values${part.plot.calculation ? " · " + part.plot.calculation : ""}</p>`
+        : `<button class="text-action see-result" data-detail="${study.id}" data-key="E">See the finding and reasoning ${icon("next")}</button>`}
       ${part.note ? `<p class="unit-note"><strong>Unit check.</strong> ${part.note}</p>` : ""}
       ${key === "E" && part.plot.type === "growth" ? growthTable(part.plot) : ""}
+      ${key === "E" && part.plot.coefficients ? densityTable(part.plot) : ""}
     </section>
+    ${key === "E" ? comparisonCheck(study, test) : ""}
     <section class="panel-section">
       <h3>Source locations</h3>
       <ul class="source-list">${part.refs.map(ref => sourceLink(study, ref, true)).join("")}</ul>
     </section>
     ${key === "E" ? workbookNote(study) : ""}
     ${reference(study)}`;
+}
+
+function densityTable(plot) {
+  return `<details class="values">
+    <summary>Species estimates · Table 1B</summary>
+    <p>Each row gives a logistic regression coefficient for native density rank, its standard error (SE) and the p-value beside the t statistic. All models use 2,980 plots with native plants.</p>
+    <table class="density-table">
+      <thead><tr><th>Species</th><th>Estimate</th><th>SE</th><th>p</th></tr></thead>
+      <tbody>${plot.coefficients.map(row => `<tr>
+        <th scope="row"><i>${row.species}</i></th>
+        <td>${row.estimate.toFixed(4)}</td><td>${row.se.toFixed(4)}</td><td>${row.p}</td>
+      </tr>`).join("")}</tbody>
+    </table>
+  </details>`;
 }
 
 function growthTable(plot) {
@@ -305,15 +476,21 @@ function methods() {
   const selection = collection.selection;
   const candidates = selection.distinctByTitleAndYear;
   return `<section class="panel-section">
+    <h3>How we reach a verdict</h3>
+    <p>For each test we reconstruct a prediction, identify what the researchers measured and ask whether the result points in the predicted direction. We use the paper’s statistical criteria and explain what the design leaves unresolved.</p>
+    <p>For example, slower tilapia growth supports a prediction about performance. It cannot tell us whether the fish could establish a population.</p>
+    <button class="text-action see-result" data-pick="growth" data-paper-id="gu">Switch to Gu’s growth experiment ${icon("next")}</button>
+  </section>
+  <section class="panel-section">
     <h3>Choosing the studies</h3>
-    <p>The biotic resistance hypothesis predicts that native diversity limits invasion. One possible mechanism is competition for resources. Each study uses species richness, the number of distinct species in a community, to describe diversity.</p>
+    <p>${collection.canonical} We focus on native species richness. One possible mechanism is competition for resources. Each study uses species richness, the number of distinct species in a community, to describe diversity.</p>
     <p>The ${outside(collection.networkDescription, "original Hi Knowledge network", "citation")} covers 12 hypotheses and about 1,100 publications. We screened the biotic resistance workbook. Among ${selection.titledRows} titled rows on the “${collection.sheet}” sheet, ${selection.freshwaterOnlyRows.length} were tagged freshwater only in column ${selection.habitatColumn} and ${selection.mixedHabitatRows.length} combined freshwater with another habitat. Grouping by title and year gave ${candidates.freshwaterOnly} freshwater-only candidates and ${candidates.mixedHabitat} mixed candidates.</p>
     <p>We chose three freshwater-only papers with traceable empirical tests. Capers compares plant communities at several scales, Gu pairs a field survey with an experiment, and Leprieur studies fish establishment across river basins. We examined the full texts for workbook rows 28, 71 and 95.</p>
     <div class="evidence-links">${outside(collection.network, "Hi Knowledge", "citation")}${outside(collection.workbook, "Expert workbook", "citation")}</div>
   </section>
   <section class="panel-section">
     <h3>Reading the framework</h3>
-    <p>Each column shows one test. Choose a different test under the author’s name or select any cell to see the reasoning and the original source.</p>
+    <p>The three papers contain six selected tests. Each column shows one test. Choose a different test under the author’s name or select any cell to see the reasoning and the original source.</p>
     <dl class="field-guide">${Object.entries(dimensions).map(([key, field]) =>
       `<div><dt>${letter(key)}${field.title}</dt><dd>${field.hint}</dd></div>`).join("")}
     </dl>
@@ -323,6 +500,8 @@ function methods() {
     <h3>Interpreting the evidence</h3>
     ${Object.entries(collection.judgments).map(([name, text]) => `<p><strong>${name}.</strong> ${text}</p>`).join("")}
     <p>We distinguish a paper’s overall conclusion from what each test can establish. Field associations can reflect other influences. Experimental results apply to the treatments and settings tested.</p>
+    <p>In each evidence panel, a quotation or table entry shows the original result. Our verdict applies to that test. The paper’s conclusion and the workbook classification appear separately below it.</p>
+    <p>Version ${collection.version} · Three papers, six selected tests. Automated checks cover workbook selection, PDF page locations, citations and numerical consistency. Independent scientific review is pending.</p>
     <p>AI assisted with organizing the evidence, checking references and building this explorer. The plots show published summaries. The illustrations are decorative.</p>
   </section>`;
 }
@@ -336,7 +515,7 @@ function openPanel(title, html) {
 }
 
 function render() {
-  const views = { comparison, plots: plotView, differences: differenceView };
+  const views = { comparison, plots: plotView, differences: differenceView, graph: graphView };
   view.innerHTML = views[currentView]();
   view.setAttribute("aria-labelledby", currentView);
   document.querySelector(".source-switch").hidden = currentView === "differences";
@@ -348,8 +527,33 @@ function render() {
   }
 }
 
+// Fragment links keep the shared comparison usable on file:// and Pages.
+function saveSelection() {
+  const params = new URLSearchParams({ view: currentView, dimension: mobileDimension });
+  for (const [id, test] of selected) params.set(id, test.id);
+  if (linearGraph) params.set("layout", "text");
+  if (showSources.checked) params.set("sources", "1");
+  const fragment = "#" + params.toString();
+  if (location.hash !== fragment) history.pushState(null, "", fragment);
+}
+
+function restoreSelection() {
+  const params = new URLSearchParams(location.hash.slice(1));
+  currentView = tabs.find(tab => tab.id === params.get("view"))?.id || "comparison";
+  mobileDimension = Object.hasOwn(dimensions, params.get("dimension")) ? params.get("dimension") : "H";
+  picker.querySelector("select").value = mobileDimension;
+  linearGraph = params.get("layout") === "text";
+  showSources.checked = params.get("sources") === "1";
+  for (const study of studies) {
+    selected.set(study.id, study.tests.find(t => t.id === params.get(study.id)) || study.tests[0]);
+  }
+  if (panel.open) panel.close();
+  render();
+}
+
 function activateView(id) {
   currentView = id;
+  saveSelection();
   render();
   document.getElementById(id).focus({ preventScroll: true });
   if (view.getBoundingClientRect().top < 0) document.querySelector("#explorer").scrollIntoView();
@@ -358,6 +562,7 @@ function activateView(id) {
 function chooseTest(study, testId) {
   const test = study.tests.find(item => item.id === testId);
   selected.set(study.id, test);
+  saveSelection();
   render();
   document.querySelector("#status").textContent = `${cite(study)}, ${test.name}. ${test.E.verdict}. ${test.E.text}`;
 }
@@ -379,7 +584,7 @@ document.querySelector("#hypothesis").textContent = collection.hypothesis;
 document.querySelector("#prediction").textContent = collection.prediction;
 document.querySelector("#network").href = collection.network;
 document.querySelector("#download").addEventListener("click", downloadData);
-showSources.addEventListener("change", render);
+showSources.addEventListener("change", () => { saveSelection(); render(); });
 
 const picker = document.createElement("label");
 picker.className = "dimension-picker";
@@ -388,6 +593,7 @@ picker.innerHTML = `<select aria-label="Dimension to compare">${Object.entries(d
 document.querySelector(".toolbar").insertBefore(picker, document.querySelector(".source-switch"));
 picker.addEventListener("change", event => {
   mobileDimension = event.target.value;
+  saveSelection();
   render();
 });
 
@@ -417,6 +623,12 @@ document.addEventListener("click", event => {
   const button = event.target.closest("button");
   if (!button) return;
   const action = button.dataset;
+  if (button.id === "graph-layout") {
+    linearGraph = !linearGraph;
+    saveSelection();
+    render();
+    document.getElementById("graph-layout").focus({preventScroll:true});
+  }
   if (button.getAttribute("role") === "tab") activateView(button.id);
   if (action.view) activateView(action.view);
   if (action.open === "methods") openPanel("Methodology", methods());
@@ -451,4 +663,5 @@ panel.querySelector(".close").addEventListener("click", () => panel.close());
 panel.addEventListener("click", event => {
   if (event.target === panel && event.clientX < panel.getBoundingClientRect().left) panel.close();
 });
-render();
+window.addEventListener("hashchange", restoreSelection);
+restoreSelection();

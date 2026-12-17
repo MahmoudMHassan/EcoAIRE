@@ -177,6 +177,7 @@ input:focus-visible + .track { outline: 3px solid #188c82; outline-offset: 3px; 
 .test-choice, .fixed-test { position: relative; font-size: .86rem; font-weight: 550; margin-top: 3px; line-height: 1.6; }
 .test-choice { width: fit-content; gap: 4px; color: var(--teal); border-radius: 4px; }
 .test-choice:hover { background: var(--soft); }
+.test-count { white-space: nowrap; color: #526869; margin-left: 3px; font-size: .78rem; }
 .test-choice select, .dimension-picker select { appearance: none; border: 0; }
 .test-choice select { position: absolute; inset: -3px 0; width: 100%; height: calc(100% + 8px); opacity: 0; }
 .test-choice:focus-within { outline: 3px solid #188c82; outline-offset: 3px; }
@@ -332,6 +333,12 @@ dialog::backdrop { background: #14303355; }
 .values table { margin-top: 10px; width: 100%; border-collapse: collapse; }
 .values th, .values td { text-align: right; padding: 7px; border-bottom: 1px solid var(--line); }
 .values th:first-child, .values td:first-child { text-align: left; }
+.density-table th, .density-table td { padding: 6px 3px; overflow-wrap: anywhere; }
+.density-table td { white-space: nowrap; }
+.density-table tbody th { font-weight: 400; }
+@media (max-width: 430px) {
+  .density-table { font-size: .73rem; }
+}
 
 @media (max-width: 1330px) {
   .wrap { width: 92%; }
@@ -507,4 +514,116 @@ dialog::backdrop { background: #14303355; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
+}
+.check-choice {
+  max-width: 100%;
+  margin: 12px 0 4px;
+  padding: 8px;
+  font: inherit;
+  color: var(--teal);
+  border: 1px solid var(--line);
+  background: var(--paper);
+  border-radius: 6px;
+}
+
+/* Keep the interpretation and original evidence visually distinct. */
+.detail-result > span:last-child { color: var(--muted); font-size: .85rem; text-align: right; }
+.detail-text .limit, .detail-text .plot-origin { color: var(--muted); font-size: .9rem; }
+.primary-evidence { margin-block: 18px; padding: 14px 16px; background: var(--soft); border-radius: 12px; }
+.primary-evidence figcaption { color: var(--deep); font-size: .85rem; font-weight: 650; margin-bottom: 4px; }
+.primary-evidence q { font: 480 1.15rem/1.35 var(--serif); color: var(--ink); }
+.primary-evidence .evidence-links { margin-top: 7px; gap: 5px 16px; }
+.primary-evidence a { text-decoration: underline; text-decoration-color: var(--dark-line); }
+.primary-evidence a:hover { text-decoration-color: currentColor; }
+.see-result { margin-top: 14px; min-height: 36px; }
+.catch-example { margin: 15px 0; padding: 16px 20px; background: var(--soft); border-radius: 12px; font-variant-numeric: tabular-nums; }
+.catch-example p { font-size: .9rem; color: var(--muted); }
+.catch-example label { display: flex; justify-content: space-between; margin-top: 10px; font-size: .9rem; }
+.catch-example input { display: block; width: 100%; margin: 0; height: 36px; cursor: pointer; accent-color: var(--teal); }
+.catch-example output strong { color: var(--deep); }
+
+/* The hypothesis branches into three study paths. Native buttons preserve
+   document order and expose the same evidence in both reading modes. */
+.graph-tools, .graph-root { display: flex; align-items: center; gap: 18px; }
+.graph-tools { justify-content: space-between; font-size: .91rem; color: var(--muted); margin-bottom: 14px; }
+#graph-layout { min-height: 36px; border: 1px solid var(--dark-line); padding: 5px 13px; white-space: nowrap; border-radius: 8px; }
+#graph-layout[aria-pressed=true] { color: white; background: var(--deep); }
+.graph-root { background: var(--soft); border-radius: 14px; padding: 16px 26px; gap: 5%; }
+.graph-root > div { flex: 1; position: relative; }
+.graph-root h2 { font: 580 1.55rem/1.2 var(--serif); }
+.graph-root h3 { font-size: 1rem; }
+.graph-root p { font-size: .93rem; margin-block: 4px; }
+.tree .graph-root > div + div::before {
+  content: ""; position: absolute; width: 7%; left: -9%; top: 50%; border-top: 2px dashed #6f9487;
+}
+.branch { min-width: 0; --path: #578997; }
+.branch.manipulated { --path: #95622c; }
+.branch ol { margin: 0; padding: 0; list-style: none; }
+.branch li { position: relative; }
+.branch .inline-sources { padding: 0 8px 13px; }
+.graph-node { display: block; width: 100%; padding: 9px 8px 12px; font-size: .935rem; line-height: 1.45; border-radius: 8px; }
+.graph-node:hover, .graph-node:focus-visible { background: var(--soft); color: var(--ink); }
+.node-label, .graph-stat { display: flex; font-size: .845rem; font-weight: 640; }
+.node-label { align-items: center; gap: 6px; margin-bottom: 4px; color: var(--teal); }
+.node-label .icon { width: 15px; height: 15px; }
+.graph-node[data-key=C] .node-label { color: #326275; }
+.manipulated .graph-node[data-key=C] .node-label { color: #85531d; }
+.graph-stat { margin-block: 6px; font-variant-numeric: tabular-nums; color: var(--ink); }
+.graph-insight .text-action { margin-left: 0; width: auto; }
+.tree .branch ol { padding-left: 24px; }
+.tree .branch li::before, .tree .branch li::after { content: ""; position: absolute; }
+.tree .branch li::before { left: -14px; top: 0; bottom: 0; border-left: 2px solid var(--path); }
+.tree .branch li:last-child::before { bottom: auto; height: 19px; }
+.tree .branch li::after { left: -19px; top: 13px; background: white; width: 8px; height: 8px; border: 2px solid var(--path); border-radius: 50%; }
+.tree .manipulated li::after { border-radius: 2px; }
+.tree .branch li:last-child::after { background: var(--path); }
+.tree .branch .study-heading { padding: 12px 0; min-height: 0; }
+.tree .branch .art { width: 53px; height: 51px; }
+.tree .branch { padding-inline: 12px; }
+.tree .branch:focus-within .node-label { text-decoration: underline; text-decoration-color: var(--dark-line); }
+.linear .branch { padding: 10px 0; border-bottom: 1px solid var(--line); }
+.linear .branch .study-heading { padding: 8px; min-height: 0; }
+.linear .graph-node { display: grid; grid-template-columns: minmax(200px,24%) 1fr; gap: 4px 24px; }
+.linear .node-label { align-self: start; grid-row: 1/4; }
+.linear .graph-stat, .linear .verdict { grid-column: 2; justify-self: start; }
+@media (min-width: 901px) {
+  .tree .graph-branches {
+    display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); position: relative; padding-top: 36px;
+  }
+  .tree .graph-branches::before, .tree .graph-branches::after { content: ""; position: absolute; }
+  .tree .graph-branches::before { left: 50%; height: 36px; border-left: 2px solid #86a79d; }
+  .tree .graph-branches::after { left: 16.6667%; right: 16.6667%; top: 17px; height: 18px; border: 2px solid #86a79d; border-bottom: none; border-radius: 12px 12px 0 0; }
+  .tree .branch { display: grid; grid-row: 1/6; grid-template-rows: subgrid; }
+  .tree .branch ol { display: grid; grid-row: 2/6; grid-template-rows: subgrid; }
+  .tree .study-heading { justify-content: center; }
+}
+@media (max-width: 1080px) {
+  [role="tablist"] { gap: 18px; }
+  [role="tab"] { font-size: .89rem; gap: 5px; }
+  .tree .branch { padding-inline: 5px; }
+}
+@media (max-width: 900px) {
+  .tree .graph-branches { margin: 0 0 0 9px; border-left: 2px solid #86a79d; }
+  .tree .branch { position: relative; padding: 12px 0 0 16px; }
+  .tree .branch::before { content: ""; position: absolute; top: 50px; left: 0; width: 15px; border-top: 2px solid #86a79d; }
+  .branch .measures > span { grid-template-columns: 68px minmax(0,1fr); gap: 6px; }
+  .tree .branch .study-heading { gap: 8px; }
+  .tree .branch ol { padding-left: 20px; }
+}
+@media (max-width: 715px) {
+  [role="tablist"] { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 12px; }
+  [role="tab"] { font-size: .86rem; padding: 11px 0; justify-content: center; }
+  .graph-root { display: block; padding: 16px; }
+  .graph-root > div + div { margin-top: 12px; padding-top: 12px; border-top: 1px dashed #86a79d; }
+  .tree .graph-root > div + div::before { display: none; }
+  .graph-tools { font-size: .85rem; gap: 10px; }
+  .linear .graph-node { display: block; }
+  .branch .study-heading .art { width: 42px; height: 40px; }
+  .branch .test-choice { flex-wrap: wrap; }
+  .branch .study-heading { min-width: 0; }
+  .branch .byline { white-space: normal; }
+}
+@media (max-width: 370px) {
+  [role="tab"] { font-size: .78rem; }
+  .branch .measures > span { grid-template-columns: 1fr; gap: 0; }
 }
