@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f8f6ef">
+  <meta name="description" content="Compare how three freshwater studies test biotic resistance. Explore the variables, ecological context, findings and primary sources for each test.">
+  <title>Biotic resistance · EcoAIRE Evidence Explorer</title>
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="data/studies.js"></script>
+  <script defer src="plots.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <a class="skip" href="#explorer">Skip to study comparison</a>
+  <header class="site-header">
+    <div class="wrap masthead">
+      <a class="brand" href="./index.html" aria-label="EcoAIRE Evidence Explorer, home">
+        <img src="assets/mark.svg" alt="" width="40" height="40">
+        <span>EcoAIRE</span>
+      </a>
+      <span class="product">Evidence Explorer</span>
+      <nav class="resources" aria-label="Research resources">
+        <button data-open="methods"><span data-icon="flask"></span>Methodology</button>
+        <button data-open="publications"><span data-icon="book"></span>Sources</button>
+        <button id="download" aria-label="Download data as JSON" title="Download all six tests as JSON">
+          <span data-icon="download"></span><span>Download data</span>
+        </button>
+      </nav>
+    </div>
+  </header>
+  <main>
+    <div class="landscape">
+      <div class="wrap introduction">
+        <h1 id="hypothesis"></h1>
+        <p id="prediction"></p>
+        <div class="scope">
+          <span><span data-icon="waves"></span>Freshwater ecology</span>
+          <span><span data-icon="papers"></span>3 publications</span>
+          <a id="network" target="_blank" rel="noopener noreferrer">Hi Knowledge<span data-icon="external"></span></a>
+        </div>
+      </div>
+    </div>
+    <section class="wrap" id="explorer" aria-label="Evidence explorer" tabindex="-1">
+      <div class="toolbar">
+        <div role="tablist" aria-label="Explore the three studies">
+          <button role="tab" id="comparison" aria-controls="view" aria-selected="true"><span data-icon="matrix"></span>Study comparison</button>
+          <button role="tab" id="plots" aria-controls="view" aria-selected="false" tabindex="-1"><span data-icon="bars"></span>Evidence plots</button>
+          <button role="tab" id="differences" aria-controls="view" aria-selected="false" tabindex="-1"><span data-icon="split"></span>Key differences</button>
+        </div>
+        <label class="source-switch">
+          <input type="checkbox" role="switch" id="show-sources">
+          <span class="track"></span>Show sources
+        </label>
+      </div>
+      <div id="view" role="tabpanel" aria-labelledby="comparison"></div>
+      <p class="visually-hidden" id="status" role="status"></p>
+    </section>
+  </main>
+  <dialog id="panel" aria-labelledby="panel-title">
+    <div class="panel-top">
+      <h2 id="panel-title"></h2>
+      <button class="close" type="button" aria-label="Close panel" autofocus><span data-icon="close"></span></button>
+    </div>
+    <div id="panel-content"></div>
+  </dialog>
+  <noscript>Enable JavaScript to compare studies and inspect their evidence.</noscript>
+</body>
+</html>
