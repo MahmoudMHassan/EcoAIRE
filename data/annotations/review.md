@@ -1,8 +1,21 @@
 # Scientific review of the six focal tests
 
-OpenAI Codex performed this AI-assisted source review on 17 December 2026 for dataset 1.2.0. **Independent scientific review is pending for all six records.** No new observations were collected or individual-level models refitted.
+## Release review · dataset 1.3.0
 
-I checked the hypothesis (H), operationalization (O), context (C) and evidence (E) against the full papers in the [source manifest](../manifest.json). I inspected the plotted axes, captions and table headings visually. The [records](records.json) link each field to PDF pages. All six questions are reconstructions. The workbook labels apply to papers. The verdicts below apply to specific predictions and remain unchanged.
+**AI-assisted source and interpretation review complete · 17 December 2026. Independent scientific sign-off pending for all six tests.** OpenAI Codex rechecked the four fields of each record against the [source editions](../manifest.json). The original review covered version 1.2.0. The release review includes the evidence display and survey figure checks. All six judgments stand.
+
+The [reviewed dataset](../processed/studies.json) has SHA-256 `b3daefdeb7b51fbda83ebf424849e608d201f54e548d956fee5ee8b0642b9cf9`. This is also the dataset used by the frozen extraction pilot. Recheck affected records if the data, source editions or displayed interpretation change.
+
+| Test | Judgment and scope | Main unresolved question |
+|---|---|---|
+| Capers · lakes | Neutral for richness among already invaded lakes | Does richness prevent first establishment? |
+| Capers · plots | Neutral because significant directions vary among lakes | What explains the variation across lakes? |
+| Capers · density | Neutral for a consistent decline across species, with support for three individual declines | Does richness itself matter at a given density? |
+| Gu · growth | Supports lower two-week growth under the tested treatments | Can richness be separated from species identity and shared tanks? |
+| Gu · catch | Supports an association with lower catches across 16 surveys | Would it persist after accounting for repeated sites? |
+| Leprieur · basins | Neutral for the adjusted relationship with established species counts | What happens at a local introduction site? |
+
+All six predictions are reconstructions. The workbook annotations refer to publications and their coded outcomes. The checks cover transcription, plotted direction, inference and consistency. No new observations were collected or individual-level models refitted.
 
 ## Capers et al. (2007)
 
@@ -19,6 +32,8 @@ I checked the hypothesis (H), operationalization (O), context (C) and evidence (
 Seven combinations with three reported replicates imply 21 nominal observations, consistent with the ANOVA degrees of freedom. The methods describe seven tanks with three compartments each and averaging by mesocosm. The allocation and dependence of replicates remain unclear. Do not treat 21 as the number of independent tanks. Species identity also changes. Support applies to growth under these treatments.
 
 **Survey · Supports · 07p3–7 and 07p9, PDF 3–7 and 9.** The 16 two-day surveys include repeated visits to five sites. Keep the two regressions together. Figure 4 uses the natural log of tilapia mass divided by all fish mass (R² = 0.798, p < 0.001). Figure 5 uses kilograms of tilapia (R² = 0.458, p = 0.004). Both slopes descend. R² alone has no sign. Hybrids count as tilapia. The five-site Figure 3 is a different aggregation. Native-only filtering and adjustment for repeated sites are unclear. Catch is a proxy for biomass.
+
+**Figure consistency check · 17 December 2026.** The [AI-assisted marker check](../../docs/gu-figures.md) recovers both survey trends within 0.001 of reported R². Figure 3 concerns five sites. Its plotted slope differs in sign from a calculation using ratios of the printed mean catches. The aggregation remains unresolved. We exclude that comparison from the verdict and retain the original survey findings. Independent review remains pending.
 
 ## Leprieur et al. (2008)
 

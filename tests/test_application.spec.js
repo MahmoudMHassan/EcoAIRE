@@ -21,7 +21,32 @@ async function checkSurveyRows(figure) {
   ], "Gu Figures 4–5 must retain their measurement, R² and p-value");
 }
 
+// Read what a reviewer sees without opening the panel. Keep these expectations
+// independent of the interface so a stale qualifier after a switch fails.
+const scopes = {
+  lakes: ["Inconclusive in invaded lakes", "First establishment was unmeasured"],
+  plots: ["Mixed across lakes", "37 no clear trend"],
+  density: ["Partial evidence for density", "Density alone cannot isolate a richness effect"],
+  growth: ["Growth in this experiment", "Establishment was unmeasured"],
+  survey: ["Catch association", "same five sites repeatedly"],
+  basins: ["Inconclusive across basins", "individual introductions"]
+};
+
+async function checkFindings(page, records) {
+  const visible = await page.locator("#view .finding:visible").evaluateAll(items =>
+    items.map(item => [".verdict", ".verdict-scope", ".verdict-limit"].map(selector =>
+      item.querySelector(selector).innerText)));
+  assert.equal(visible.length, records.length);
+  for (const [i, record] of records.entries()) {
+    const [scope, limitation] = scopes[record.id];
+    assert.equal(visible[i][0], record.E.verdict);
+    assert.equal(visible[i][1], scope);
+    assert(visible[i][2].includes(limitation), record.id + ": " + visible[i][2]);
+  }
+}
+
 async function checkCharts(page, records) {
+  await checkFindings(page, records);
   const charts = page.locator("#view figure");
   assert.deepEqual(await charts.locator("figcaption").allTextContents(), records.map(r=>r.E.plot.label));
   for (const [i,record] of records.entries()) {
@@ -49,6 +74,7 @@ async function checkGraph(page, records) {
   assert((await page.innerText(".graph-root")).includes(data.canonical));
   assert.equal(await page.locator(".graph-root a").last().getAttribute("href"),data.studies[0].pdf+"#page=1");
   assert.equal(await page.locator(".branch.manipulated").count(), records[1].id==="growth"?1:0);
+  await checkFindings(page, records);
   const branches = page.locator(".branch");
   assert.equal(await branches.count(),3);
   for (const [i,record] of records.entries()) {
@@ -68,6 +94,12 @@ async function checkGraph(page, records) {
   assert((await page.innerText(".graph-insight")).includes(records[1].id==="growth"?"Slower growth":"smaller catch"));
 }
 
+const alternatives = {
+  capers: ["PubMed abstract", "https://pubmed.ncbi.nlm.nih.gov/18229847/"],
+  gu: ["FAO AGRIS abstract", "https://agris.fao.org/search/en/providers/122436/records/67599e1bc7a957febdfe9068"],
+  leprieur: ["PLOS full text (HTML)", "https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0060028"]
+};
+
 async function checkLayouts(page, t) {
   for (const tab of ["comparison","plots","graph","differences"]) {
     await page.click("#"+tab);
@@ -84,12 +116,17 @@ async function checkLayouts(page, t) {
         await page.keyboard.press("Escape");
       }
       if (tab === "comparison" && width === 320) {
-        const picker = page.getByLabel("Dimension to compare");
+        const picker = page.getByRole("radiogroup", {name: "Compare by"});
+        assert.equal(await picker.getByRole("radio").count(), 4);
+        await picker.locator("input:checked").press("ArrowRight");
+        assert(await picker.locator("input[value=O]").isChecked());
         for (const key of "HOCE") {
-          await picker.selectOption(key);
+          await picker.locator(`input[value="${key}"]`).check();
+          assert.equal(await page.locator(".current-row .row-title .letter").innerText(),key);
           assert.equal(await page.locator(`#view [data-key="${key}"]:visible`).count(),3);
           assert.equal(await page.locator("#view .cell:visible").count(),3);
         }
+        await checkFindings(page, data.studies.map(study => study.tests.at(-1)));
         await page.locator('#view [data-detail="capers"][data-key="E"]:visible').click();
         await page.click(".values summary");
         assert(await page.locator("#panel-content").evaluate(el=>el.scrollWidth <= el.clientWidth), "mobile evidence panel overflow");
@@ -181,6 +218,8 @@ test("static explorer", async t => {
       await page.click("#comparison");
       await select("capers",plant.id);
       await select("gu",fish.id);
+      await checkFindings(page, [plant, fish, data.studies[2].tests[0]]);
+      assert((await page.locator("#status").textContent()).includes(scopes[fish.id][0]));
       for (const [i,record] of [plant,fish,data.studies[2].tests[0]].entries()) {
         const study = data.studies[i];
         for (const key of "HOCE") {
@@ -200,7 +239,10 @@ test("static explorer", async t => {
             const entry = page.locator(".primary-evidence");
             assert((await page.innerText(".reason")).includes(evidence.reason));
             assert((await page.innerText(".limit")).includes(evidence.limitation));
-            const anchors = entry.locator("a");
+            const anchors = entry.locator("a:not(.alternate)");
+            const fallback = entry.locator(".alternate");
+            assert.equal(await fallback.innerText(), alternatives[study.id][0]);
+            assert.equal(await fallback.getAttribute("href"), alternatives[study.id][1]);
             assert.equal(await anchors.first().getAttribute("href"),study.pdf+"#page="+source.page);
             assert.equal(await anchors.last().getAttribute("href"),"https://doi.org/"+study.doi);
             assert((await anchors.first().innerText()).includes(source.where+" · PDF p. "+source.page));
@@ -223,9 +265,21 @@ test("static explorer", async t => {
           }
           if (key === "E" && study.comparisons && record.id !== "density") {
             const control = page.locator(".check-choice");
+            const result = page.locator("#panel-content [role=status]");
+            const initial = {lakes:"Invaded lakes", plots:"Within each lake", basins:"Biotic resistance"};
+            assert.equal(await control.locator("option:checked").innerText(),initial[record.id]);
+            if (record.id==="plots") {
+              assert((await result.innerText()).includes(record.E.reason));
+            } else {
+              assert((await result.innerText()).includes("n = " + record.E.plot.n));
+            }
             for (const [index,row] of study.comparisons.entries()) {
               await control.selectOption(String(index));
-              assert((await page.innerText("#panel-content [role=status]")).includes(String(row.r)));
+              assert((await result.innerText()).includes(String(row.r)));
+            }
+            if (record.id==="plots") {
+              await control.selectOption("within");
+              assert((await result.innerText()).includes(record.E.reason));
             }
           }
           await page.keyboard.press("Escape");
@@ -269,6 +323,7 @@ test("static explorer", async t => {
   await page.locator("#graph-layout").press("Enter");
   await page.reload();
   await page.locator("#graph-paths.linear").waitFor();
+  await checkFindings(page, data.studies.map(study => study.tests.at(-1)));
   const node = page.locator(".graph-node[data-detail=capers][data-key=O]");
   await node.press("Enter");
   await page.getByRole("dialog",{name:"Study detail"}).waitFor();
@@ -291,7 +346,7 @@ test("static explorer", async t => {
       assert.equal(await page.locator(".field-guide dt").count(),4);
     } else {
       assert.deepEqual(await page.locator(".publication a").evaluateAll(links=>links.map(a=>a.href)),
-        data.studies.flatMap(s=>[s.pdf,"https://doi.org/"+s.doi]));
+        data.studies.flatMap(s=>[s.pdf,"https://doi.org/"+s.doi,alternatives[s.id][1]]));
     }
     await page.keyboard.press("Escape");
   }
@@ -315,9 +370,28 @@ test("static explorer", async t => {
   await page.keyboard.press("Escape");
   await page.click("#comparison");
   await page.reload();
-  assert.equal(await page.getByLabel("Dimension to compare").inputValue(),"E");
+  assert(await page.getByRole("radio",{name:"Evidence"}).isChecked());
   assert.equal(await page.locator('select[data-study="gu"]:visible').inputValue(),"growth");
   assert(await page.locator("#show-sources").isChecked());
+  await page.click("#differences");
+  assert(await page.getByText("Gu’s separate river survey").isVisible());
+  for (let i=0; i<4; i++) await slider.press("ArrowRight");
+  await page.getByRole("button",{name:"Switch Gu to River survey"}).press("Enter");
+  assert.equal(await page.locator('select[data-study="gu"]:visible').inputValue(), "survey");
+  assert.match(await page.innerText(".catch-example output"), /10 kg ÷ 40 kg = 25%/);
+  assert(await page.locator("[data-catch-action]").evaluate(el=>el===document.activeElement));
+  await page.keyboard.press("Enter");
+  await page.locator("#plots[aria-selected=true]").waitFor();
+  assert(await page.locator("#plot-gu").evaluate(el => el === document.activeElement));
+  assert(await page.locator("#plot-gu figure").evaluate(el => {
+    const rect = el.getBoundingClientRect();
+    return rect.top >= 0 && rect.bottom <= innerHeight;
+  }), "The survey shortcut brings both regressions into view");
+  await checkSurveyRows(page.locator("#plot-gu"));
+  await page.goBack();
+  await page.locator("#differences[aria-selected=true]").waitFor();
+  await page.goBack();
+  await page.getByText("Gu’s separate river survey").waitFor();
   await page.goto(page.url().split("#")[0]+"#view=invalid&gu=missing");
   await page.locator("#comparison[aria-selected=true]").waitFor();
   assert.equal(await page.locator('select[data-study="gu"]:visible').inputValue(), "growth");
