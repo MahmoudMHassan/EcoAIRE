@@ -1,0 +1,9 @@
+{
+  "titledRows": 170,
+  "sha256": {
+    "manifest.json": "50120a94099be34c7609e84f9a46618b2d21872b283945a35734eca3308e1d7e",
+    "selection.json": "4bc5c5c0acba1d35e8c0e54bb41f1d826c9640aa6240ef011624ea0e0ac291d8",
+    "candidates.csv": "a6931d73cb56221c559234e4f5f0f6dbdf91758ceeec9180c093d333aad49e99",
+    "source_locations.json": "167cfe48ea673c4d99d5987be70fd890376a375d1fd72191f70caca7cd8e4ef1"
+  }
+}

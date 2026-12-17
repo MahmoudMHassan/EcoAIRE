@@ -1,0 +1,253 @@
+{
+  "capers": {
+    "pages": 9,
+    "sources": {
+      "prediction": {
+        "page": 1,
+        "where": "p. 3135",
+        "label": "Introduction",
+        "note": "Competition for space and resources could limit invasion at small scales.",
+        "anchor": "confer resistance",
+        "visualReview": false
+      },
+      "questions": {
+        "page": 2,
+        "where": "p. 3136",
+        "label": "Research questions",
+        "note": "The authors compare the direction of the relationship within and among lakes and counties.",
+        "anchor": "following questions",
+        "visualReview": false
+      },
+      "survey": {
+        "page": 2,
+        "where": "p. 3136",
+        "label": "Methods · Surveys",
+        "note": "Site selection, transects, circular plots and the five-point plant abundance scale.",
+        "anchor": "selected nonrandomly",
+        "visualReview": false
+      },
+      "analysis": {
+        "page": 3,
+        "where": "p. 3137",
+        "label": "Methods · Analysis",
+        "note": "Pearson correlations across scales and separate logistic regressions for presence and density.",
+        "anchor": "Bonferroni adjustment",
+        "visualReview": false
+      },
+      "counts": {
+        "page": 3,
+        "where": "p. 3137",
+        "label": "Results · Spatial scales",
+        "note": "The survey covered 103 lakes. Invasives occurred in plot samples from 60 lakes and in three additional lake inventories.",
+        "anchor": "total of 63 lakes",
+        "visualReview": false
+      },
+      "plots": {
+        "page": 3,
+        "where": "p. 3137",
+        "label": "Results · Within lakes",
+        "note": "The first paragraph under native–invasive correlation reports 16 negative and seven positive associations in 60 lakes. Subtracting these 23 from 60 leaves 37 inconclusive results. The last paragraph starts the pooled analysis of 5,644 samples.",
+        "anchor": "16 lakes",
+        "visualReview": false,
+        "excerpt": "significantly correlated in 23 of the 60 lakes"
+      },
+      "lakeResult": {
+        "page": 4,
+        "where": "p. 3138",
+        "label": "Results · Lake totals",
+        "note": "The left column gives the unrounded lake correlation and the number of invaded lakes. The first paragraph also reports 1,654 sampling locations with invaders.",
+        "anchor": "0.006",
+        "visualReview": false
+      },
+      "lakeFigure": {
+        "page": 5,
+        "where": "p. 3139",
+        "label": "Figure 2C",
+        "note": "Each point compares native and invasive species counts for a whole lake. The caption rounds r to 0.01.",
+        "anchor": "Fig. 2.",
+        "visualReview": true,
+        "excerpt": "Total richness in lakes where invasive species occurred"
+      },
+      "densityTable": {
+        "page": 6,
+        "where": "p. 3140",
+        "label": "Table 1B",
+        "note": "The lower half of the table gives the six species-specific regressions for native density.",
+        "anchor": "2980 sites",
+        "visualReview": true
+      },
+      "densityFigure": {
+        "page": 7,
+        "where": "p. 3141",
+        "label": "Figure 3A–F",
+        "note": "Panels B, C and E show declining occurrence with higher density. Panels A, D and F show no significant trend.",
+        "anchor": "Fig. 3.",
+        "visualReview": true
+      },
+      "discussion": {
+        "page": 6,
+        "where": "p. 3140",
+        "label": "Discussion",
+        "note": "The authors distinguish possible resistance through vegetation density from resistance through species richness.",
+        "anchor": "high density of",
+        "visualReview": false
+      }
+    }
+  },
+  "gu": {
+    "pages": 11,
+    "sources": {
+      "theory": {
+        "page": 2,
+        "where": "07p2",
+        "label": "Introduction",
+        "note": "The authors extend resistance to the growth and biomass of invaders after establishment.",
+        "anchor": "biomass and growth",
+        "visualReview": false
+      },
+      "focus": {
+        "page": 3,
+        "where": "07p3",
+        "label": "Study aim",
+        "note": "The final paragraph before Methods identifies already established tilapia as the focus.",
+        "anchor": "been established, rather",
+        "visualReview": false
+      },
+      "sites": {
+        "page": 3,
+        "where": "07p3",
+        "label": "Methods · Experiment 1",
+        "note": "Field sites in two river systems, survey dates and sampling effort.",
+        "anchor": "Fish were sampled 16 times",
+        "visualReview": false
+      },
+      "catch": {
+        "page": 4,
+        "where": "07p4",
+        "label": "Methods · Weight ratio",
+        "note": "Tilapia catch mass divided by all fish catch mass, with a log transformation for regression. Hybrids were counted as Nile tilapia.",
+        "anchor": "weight ratio of Nile tilapia",
+        "visualReview": false
+      },
+      "growth": {
+        "page": 4,
+        "where": "07p4",
+        "label": "Methods · Experiment 2",
+        "note": "Species combinations, outdoor mesocosms, replication, timing and the relative growth formula.",
+        "anchor": "Seven mesocosms",
+        "visualReview": false
+      },
+      "analysis": {
+        "page": 5,
+        "where": "07p5",
+        "label": "Methods · Growth analysis",
+        "note": "The paragraph below Figure 2 describes the one-way ANOVA and regressions for relative growth.",
+        "anchor": "one-way analysis",
+        "visualReview": false
+      },
+      "surveyResults": {
+        "page": 6,
+        "where": "07p6",
+        "label": "Results · Experiment 1",
+        "note": "The last two paragraphs before Experiment 2 report separate regressions for catch share and total mass across 16 surveys.",
+        "anchor": "55.14",
+        "visualReview": false,
+        "excerpt": "The total catch of Nile tilapia was also negatively related to the number of species"
+      },
+      "experimentResults": {
+        "page": 6,
+        "where": "07p6",
+        "label": "Results · Experiment 2",
+        "note": "Five treatment means, the ANOVA and the growth regression appear together. The paragraph gives units as grams.",
+        "anchor": "39.02",
+        "visualReview": false,
+        "excerpt": "Species richness had significant negative effects on the growth of Nile tilapia"
+      },
+      "ratio": {
+        "page": 7,
+        "where": "07p7",
+        "label": "Figure 4",
+        "note": "The vertical axis shows the natural log of tilapia’s share of total catch mass.",
+        "anchor": "Figure 4",
+        "visualReview": true
+      },
+      "mass": {
+        "page": 7,
+        "where": "07p7",
+        "label": "Figure 5",
+        "note": "The same surveys use the total kilograms of tilapia caught as the response.",
+        "anchor": "Figure 5",
+        "visualReview": true
+      },
+      "experiment": {
+        "page": 8,
+        "where": "07p8",
+        "label": "Figure 6",
+        "note": "The horizontal axis is total species richness. The vertical axis gives relative growth in g/g.",
+        "anchor": "Figure 6",
+        "visualReview": true
+      },
+      "conclusion": {
+        "page": 9,
+        "where": "07p9",
+        "label": "Discussion",
+        "note": "The concluding paragraphs interpret both the field and experimental results.",
+        "anchor": "Figures 3",
+        "visualReview": false
+      }
+    }
+  },
+  "leprieur": {
+    "pages": 7,
+    "sources": {
+      "prediction": {
+        "page": 1,
+        "where": "p. 404",
+        "label": "Abstract",
+        "note": "The three hypotheses and the prediction about establishment in species-rich basins.",
+        "anchor": "readily impede",
+        "visualReview": false
+      },
+      "results": {
+        "page": 2,
+        "where": "p. 405",
+        "label": "Results",
+        "note": "The expected negative relationship was inconclusive after adjustment.",
+        "anchor": "negative correlation",
+        "visualReview": false
+      },
+      "discussion": {
+        "page": 3,
+        "where": "p. 406",
+        "label": "Discussion",
+        "note": "The authors discuss human activity and the lack of regional support for resistance.",
+        "anchor": "no negative",
+        "visualReview": false
+      },
+      "table": {
+        "page": 4,
+        "where": "p. 407",
+        "label": "Table 1",
+        "note": "Use the final row, biotic resistance. The other row for native species tests biotic acceptance with a different adjustment.",
+        "anchor": "Biotic resistance hypothesis Number of native species",
+        "visualReview": true
+      },
+      "databases": {
+        "page": 5,
+        "where": "p. 408",
+        "label": "Methods · Databases",
+        "note": "Global coverage, complete basin checklists and the definition of self-reproducing non-native populations.",
+        "anchor": "Only complete",
+        "visualReview": false
+      },
+      "model": {
+        "page": 6,
+        "where": "p. 409",
+        "label": "Methods · Modelling",
+        "note": "The final model paragraph in the right column describes the six adjustment variables and the Spearman test.",
+        "anchor": "Spearman rank correlation",
+        "visualReview": false
+      }
+    }
+  }
+}
