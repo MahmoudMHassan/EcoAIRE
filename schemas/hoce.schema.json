@@ -1,0 +1,419 @@
+{
+  "type": "object",
+  "required": [
+    "version",
+    "canonical",
+    "selection",
+    "studies"
+  ],
+  "properties": {
+    "version": {
+      "type": "string",
+      "minLength": 1
+    },
+    "canonical": {
+      "type": "string",
+      "minLength": 1
+    },
+    "selection": {
+      "type": "object"
+    },
+    "studies": {
+      "type": "array",
+      "minItems": 3,
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "doi",
+          "pdf",
+          "tests",
+          "sources",
+          "title",
+          "authors",
+          "journal",
+          "year",
+          "short",
+          "conclusion",
+          "conclusionSource",
+          "expert"
+        ],
+        "properties": {
+          "id": {
+            "type": "string",
+            "minLength": 1
+          },
+          "doi": {
+            "type": "string",
+            "minLength": 1
+          },
+          "pdf": {
+            "type": "string",
+            "minLength": 1
+          },
+          "tests": {
+            "type": "array",
+            "minItems": 1,
+            "items": {
+              "type": "object",
+              "required": [
+                "id",
+                "name",
+                "title",
+                "H",
+                "O",
+                "C",
+                "E"
+              ],
+              "properties": {
+                "id": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "name": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "title": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "H": {
+                  "type": "object",
+                  "required": [
+                    "refs",
+                    "detail",
+                    "text",
+                    "stage",
+                    "wording",
+                    "expectedDirection"
+                  ],
+                  "properties": {
+                    "refs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "stage": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "wording": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "expectedDirection": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "O": {
+                  "type": "object",
+                  "required": [
+                    "refs",
+                    "detail",
+                    "predictor",
+                    "outcome"
+                  ],
+                  "properties": {
+                    "refs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "predictor": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "outcome": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "C": {
+                  "type": "object",
+                  "required": [
+                    "refs",
+                    "detail",
+                    "text",
+                    "design",
+                    "inference"
+                  ],
+                  "properties": {
+                    "refs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "design": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "inference": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                },
+                "E": {
+                  "type": "object",
+                  "required": [
+                    "refs",
+                    "detail",
+                    "text",
+                    "limitation",
+                    "directness",
+                    "conclusiveness",
+                    "verdict",
+                    "plot",
+                    "primarySource",
+                    "reason"
+                  ],
+                  "properties": {
+                    "refs": {
+                      "type": "array",
+                      "minItems": 1,
+                      "items": {
+                        "type": "string",
+                        "minLength": 1
+                      },
+                      "uniqueItems": true
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "text": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "limitation": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "directness": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "conclusiveness": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "verdict": {
+                      "enum": [
+                        "Supports",
+                        "Neutral",
+                        "Contradicts"
+                      ]
+                    },
+                    "plot": {
+                      "type": "object",
+                      "required": [
+                        "type",
+                        "label",
+                        "origin",
+                        "unit"
+                      ],
+                      "properties": {
+                        "type": {
+                          "enum": [
+                            "correlation",
+                            "counts",
+                            "growth",
+                            "regressions"
+                          ]
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "origin": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "unit": {
+                          "type": "string",
+                          "minLength": 1
+                        },
+                        "values": {
+                          "type": "array",
+                          "minItems": 1,
+                          "items": {
+                            "type": "object"
+                          }
+                        },
+                        "n": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "value": {
+                          "type": "number",
+                          "minimum": -1,
+                          "maximum": 1
+                        }
+                      },
+                      "allOf": [
+                        {
+                          "if": {
+                            "properties": {
+                              "type": {
+                                "const": "correlation"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "value",
+                              "p",
+                              "n",
+                              "source"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "type": {
+                                "const": "growth"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "values",
+                              "regression",
+                              "anova",
+                              "uncertaintyType",
+                              "meansSource",
+                              "x"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "type": {
+                                "const": "counts"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "values"
+                            ]
+                          }
+                        },
+                        {
+                          "if": {
+                            "properties": {
+                              "type": {
+                                "const": "regressions"
+                              }
+                            }
+                          },
+                          "then": {
+                            "required": [
+                              "values",
+                              "n"
+                            ]
+                          }
+                        }
+                      ]
+                    },
+                    "primarySource": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "reason": {
+                      "type": "string",
+                      "minLength": 1
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "sources": {
+            "type": "object",
+            "additionalProperties": {
+              "type": "object",
+              "required": [
+                "page",
+                "where",
+                "label",
+                "note",
+                "anchor",
+                "visualReview"
+              ],
+              "properties": {
+                "page": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "where": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "label": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "note": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "anchor": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "visualReview": {
+                  "type": "boolean"
+                },
+                "excerpt": {
+                  "type": "string",
+                  "minLength": 1
+                }
+              }
+            }
+          }
+        }
+      },
+      "maxItems": 3
+    }
+  },
+  "$schema": "https://json-schema.org/draft/2020-12/schema"
+}

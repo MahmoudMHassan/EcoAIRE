@@ -15,6 +15,7 @@ function correlationPlot(plot) {
 }
 
 function growthPlot(plot) {
+  const { r2, p } = plot.regression;
   const bars = plot.values.map(point => `
     <div class="growth-group" style="--height: ${point.mean / 2.2 * 100}%">
       <div class="growth-bar"><b>${point.mean.toFixed(2)}</b></div>
@@ -23,7 +24,7 @@ function growthPlot(plot) {
   return `
     <div class="growth">${bars}</div>
     <div class="x-label">${plot.x}</div>
-    <div class="plot-stat">${plot.statistic}</div>`;
+    <div class="plot-stat">Bars show five published means · 07p6<br>Authors’ regression on experimental observations<br>Figure 6 · R² = ${r2} · p ${p}</div>`;
 }
 
 function horizontalPlot(plot) {
