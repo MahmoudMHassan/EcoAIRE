@@ -7,6 +7,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 
 from .extract_sources import extract, verify_files
+from .results import extract_results, resolve
 from .screen_workbook import key, screen, summary
 from .review_controls import check_manifest
 from .validate_evidence import validate
@@ -15,7 +16,7 @@ from .verify_statistics import expect
 ROOT = Path(__file__).resolve().parents[1]
 DATA = ROOT / "data"
 OUT = DATA / "processed"
-EXTRACTS = ("candidates.csv", "source_locations.json", "screening.json")
+EXTRACTS = ("candidates.csv", "source_locations.json", "results.json", "screening.json")
 OUTPUTS = ("studies.json", "studies.js")
 
 
@@ -29,7 +30,7 @@ def dump(path, obj):
 
 def fingerprints(inputs):
     paths = [DATA/"manifest.json", DATA/"annotations/selection.json",
-             inputs/"candidates.csv", inputs/"source_locations.json"]
+             inputs/"candidates.csv", inputs/"source_locations.json", inputs/"results.json"]
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in paths}
 
 
@@ -48,10 +49,13 @@ def build(tmp, full=False, *, extracts=OUT):
         files = verify_files(DATA/"raw", manifest)
         count = screen(files["workbook"], choices, tmp/"candidates.csv")
         locations = {}
+        results = {}
         for study in data["studies"]:
             sid = study["id"]
             locations[sid] = dict(pages=extract(study, files[sid]), sources=study["sources"])
+            results[sid] = extract_results(study, files[sid])
         dump(tmp/"source_locations.json",locations)
+        dump(tmp/"results.json", results)
         dump(tmp/"screening.json",dict(titledRows=count, sha256=fingerprints(tmp)))
     inputs = tmp if full else extracts
     screening = read(inputs/"screening.json")
@@ -62,8 +66,13 @@ def build(tmp, full=False, *, extracts=OUT):
         rows = list(csv.DictReader(file))
     data["selection"] = summary(rows, screening["titledRows"])
     locations = read(inputs/"source_locations.json")
+    results = read(inputs/"results.json")
     for study in data["studies"]:
         sid = study["id"]
+        for test in study["tests"]:
+            test["E"]["plot"] = resolve(test["E"]["plot"], results[sid])
+        if "comparisons" in study:
+            study["comparisons"] = resolve(study["comparisons"], results[sid])
         expect(sid+" PDF", study["pdf"], manifest[sid]["url"])
         expect(sid+" DOI", study["doi"], manifest[sid]["doi"])
         expect(sid+" sources", study["sources"], locations[sid]["sources"])

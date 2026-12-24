@@ -159,9 +159,15 @@
             "plot": {
               "type": "correlation",
               "label": "Pearson’s r",
-              "value": 0.006,
-              "p": "0.96",
-              "n": 63,
+              "value": {
+                "$result": "whole.r"
+              },
+              "p": {
+                "$result": "whole.p"
+              },
+              "n": {
+                "$result": "whole.n"
+              },
               "unit": "lakes",
               "origin": "Reported",
               "source": "lakeResult"
@@ -223,16 +229,24 @@
               "values": [
                 {
                   "label": "Negative",
-                  "value": 16
+                  "value": {
+                    "$result": "within.negative"
+                  }
                 },
                 {
                   "label": "Inconclusive",
-                  "value": 37,
-                  "calculation": "60 − 16 − 7"
+                  "value": {
+                    "$result": "within.inconclusive"
+                  },
+                  "calculation": {
+                    "$result": "within.calculation"
+                  }
                 },
                 {
                   "label": "Positive",
-                  "value": 7
+                  "value": {
+                    "$result": "within.positive"
+                  }
                 }
               ],
               "origin": "Reported and derived"
@@ -295,54 +309,25 @@
               "values": [
                 {
                   "label": "Lower occurrence",
-                  "value": 3
+                  "value": {
+                    "$result": "density.declines"
+                  }
                 },
                 {
                   "label": "Inconclusive",
-                  "value": 3
+                  "value": {
+                    "$result": "density.inconclusive"
+                  }
                 }
               ],
               "origin": "Derived",
               "calculation": "Count significant declines in Table 1B (coefficient p < 0.05), checked against Figure 3.",
-              "sampleSize": 2980,
-              "coefficients": [
-                {
-                  "species": "Cabomba caroliniana",
-                  "estimate": 0.0858,
-                  "se": 0.0628,
-                  "p": "= 0.1716"
-                },
-                {
-                  "species": "Glossostigma cleistanthum",
-                  "estimate": -0.3482,
-                  "se": 0.1165,
-                  "p": "= 0.0028"
-                },
-                {
-                  "species": "Myriophyllum heterophyllum",
-                  "estimate": -0.1797,
-                  "se": 0.052,
-                  "p": "= 0.0006"
-                },
-                {
-                  "species": "Myriophyllum spicatum",
-                  "estimate": -0.0082,
-                  "se": 0.0413,
-                  "p": "= 0.8426"
-                },
-                {
-                  "species": "Najas minor",
-                  "estimate": -0.4315,
-                  "se": 0.0972,
-                  "p": "< 0.0001"
-                },
-                {
-                  "species": "Potamogeton crispus",
-                  "estimate": -0.0913,
-                  "se": 0.0946,
-                  "p": "= 0.3345"
-                }
-              ]
+              "sampleSize": {
+                "$result": "density.n"
+              },
+              "coefficients": {
+                "$result": "density.coefficients"
+              }
             },
             "refs": [
               "densityFigure",
@@ -360,25 +345,43 @@
       "comparisons": [
         {
           "label": "All pooled plots",
-          "n": 5644,
-          "r": 0.19,
-          "p": "< 0.0001",
+          "n": {
+            "$result": "pooled.n"
+          },
+          "r": {
+            "$result": "pooled.r"
+          },
+          "p": {
+            "$result": "pooled.comparisonP"
+          },
           "source": "plots",
           "note": "Empty plots can make both counts low together."
         },
         {
           "label": "Plots with invaders",
-          "n": 1654,
-          "r": 0.02,
-          "p": "= 0.40",
+          "n": {
+            "$result": "invadedPlots.n"
+          },
+          "r": {
+            "$result": "invadedPlots.r"
+          },
+          "p": {
+            "$result": "invadedPlots.comparisonP"
+          },
           "source": "lakeResult",
           "note": "Restricting the comparison to invaded plots changes which locations contribute."
         },
         {
           "label": "Invaded lakes",
-          "n": 63,
-          "r": 0.006,
-          "p": "= 0.96",
+          "n": {
+            "$result": "whole.n"
+          },
+          "r": {
+            "$result": "whole.r"
+          },
+          "p": {
+            "$result": "whole.comparisonP"
+          },
           "source": "lakeResult",
           "note": "Each lake now contributes one pair of total species counts."
         }
@@ -540,51 +543,28 @@
               "type": "growth",
               "label": "Mean relative growth (g/g)",
               "x": "Total fish species per treatment",
-              "values": [
-                {
-                  "species": 1,
-                  "mean": 1.98,
-                  "plusMinus": 0.11
-                },
-                {
-                  "species": 2,
-                  "mean": 1.02,
-                  "plusMinus": 0.27
-                },
-                {
-                  "species": 3,
-                  "mean": 0.89,
-                  "plusMinus": 0.19
-                },
-                {
-                  "species": 4,
-                  "mean": 0.64,
-                  "plusMinus": 0.09
-                },
-                {
-                  "species": 5,
-                  "mean": 0.38,
-                  "plusMinus": 0.05
-                }
-              ],
+              "values": {
+                "$result": "growth.means"
+              },
               "origin": "Reported",
               "unit": "g/g",
               "uncertaintyType": "Unreported",
               "meansSource": "experimentResults",
               "regression": {
-                "r2": 0.673,
-                "p": "< 0.001",
+                "r2": {
+                  "$result": "growth.r2"
+                },
+                "p": {
+                  "$result": "growth.p"
+                },
                 "population": "Experimental observations",
                 "source": "experiment",
-                "f": 39.02
+                "f": {
+                  "$result": "growth.f"
+                }
               },
               "anova": {
-                "df": [
-                  4,
-                  16
-                ],
-                "f": 25.56,
-                "p": "< 0.001"
+                "$result": "growth.anova"
               }
             },
             "refs": [
@@ -643,24 +623,38 @@
             "plot": {
               "type": "regressions",
               "label": "Variation explained (R²)",
-              "n": 16,
+              "n": {
+                "$result": "mass.n"
+              },
               "unit": "surveys",
               "values": [
                 {
                   "label": "Log catch share",
-                  "value": 0.798,
-                  "p": "< 0.001",
+                  "value": {
+                    "$result": "share.r2"
+                  },
+                  "p": {
+                    "$result": "share.p"
+                  },
                   "direction": "Negative",
                   "source": "ratio",
-                  "f": 55.14
+                  "f": {
+                    "$result": "share.f"
+                  }
                 },
                 {
                   "label": "Catch mass",
-                  "value": 0.458,
-                  "p": "= 0.004",
+                  "value": {
+                    "$result": "mass.r2"
+                  },
+                  "p": {
+                    "$result": "mass.p"
+                  },
                   "direction": "Negative",
                   "source": "mass",
-                  "f": 11.83
+                  "f": {
+                    "$result": "mass.f"
+                  }
                 }
               ],
               "origin": "Reported"
@@ -784,14 +778,22 @@
             "plot": {
               "type": "correlation",
               "label": "Spearman’s ρ",
-              "value": -0.034,
-              "p": "0.400",
-              "n": 597,
+              "value": {
+                "$result": "basins.resistance.rho"
+              },
+              "p": {
+                "$result": "basins.resistance.p"
+              },
+              "n": {
+                "$result": "basins.n"
+              },
               "unit": "basins",
               "origin": "Reported",
               "row": "Biotic resistance hypothesis",
               "source": "table",
-              "significanceRule": "p < 0.006"
+              "significanceRule": {
+                "$result": "basins.rule"
+              }
             },
             "refs": [
               "table",
@@ -809,17 +811,29 @@
       "comparisons": [
         {
           "label": "Biotic resistance",
-          "n": 597,
-          "r": -0.034,
-          "p": "= 0.400",
+          "n": {
+            "$result": "basins.n"
+          },
+          "r": {
+            "$result": "basins.resistance.rho"
+          },
+          "p": {
+            "$result": "basins.resistance.comparisonP"
+          },
           "source": "table",
           "note": "The model adjusts for human activity and environmental conditions. Resistance predicts a negative association."
         },
         {
           "label": "Biotic acceptance",
-          "n": 597,
-          "r": 0.093,
-          "p": "= 0.062",
+          "n": {
+            "$result": "basins.n"
+          },
+          "r": {
+            "$result": "basins.acceptance.rho"
+          },
+          "p": {
+            "$result": "basins.acceptance.comparisonP"
+          },
           "source": "table",
           "note": "The model adjusts for human activity. Acceptance predicts a positive association. The result remains inconclusive."
         }

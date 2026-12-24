@@ -1,0 +1,205 @@
+{
+  "capers": {
+    "whole": {
+      "source": "lakeResult",
+      "page": 4,
+      "first": 6,
+      "last": 9,
+      "sha256": "94ef372ffa1e441620c629fce8e548d2db3fc1f5916df6f9846e5fca063246f3",
+      "values": {
+        "n": 63,
+        "r": 0.006,
+        "p": "0.96",
+        "comparisonP": "= 0.96"
+      }
+    },
+    "invadedPlots": {
+      "source": "lakeResult",
+      "page": 4,
+      "first": 1,
+      "last": 4,
+      "sha256": "a505f67abdc864c5f16f05f339958a841170f0886a18d3c92f6b8db0ac14987d",
+      "values": {
+        "n": 1654,
+        "r": 0.02,
+        "p": "0.40",
+        "comparisonP": "= 0.40"
+      }
+    },
+    "pooled": {
+      "source": "plots",
+      "page": 3,
+      "first": 110,
+      "last": 112,
+      "sha256": "0b553157147f79158a80311ca955d2f240c7e3a9bd29f2001dc34f51087263fe",
+      "values": {
+        "n": 5644,
+        "r": 0.19,
+        "p": "0.0001",
+        "comparisonP": "< 0.0001"
+      }
+    },
+    "within": {
+      "source": "plots",
+      "page": 3,
+      "first": 97,
+      "last": 101,
+      "sha256": "c85182cac1ec2f73db7a4e649c35d3c0396c92140529e872c68a8be45081fa19",
+      "values": {
+        "n": 60,
+        "negative": 16,
+        "positive": 7,
+        "inconclusive": 37,
+        "calculation": "60 − 16 − 7"
+      }
+    },
+    "density": {
+      "source": "densityTable",
+      "page": 6,
+      "first": 71,
+      "last": 93,
+      "sha256": "658c11e7debb8c8842bfcf7f0f0f7fc46f3cea81db97db7a67839b3c02fe3739",
+      "values": {
+        "n": 2980,
+        "coefficients": [
+          {
+            "species": "Cabomba caroliniana",
+            "estimate": 0.0858,
+            "se": 0.0628,
+            "p": "= 0.1716"
+          },
+          {
+            "species": "Glossostigma cleistanthum",
+            "estimate": -0.3482,
+            "se": 0.1165,
+            "p": "= 0.0028"
+          },
+          {
+            "species": "Myriophyllum heterophyllum",
+            "estimate": -0.1797,
+            "se": 0.052,
+            "p": "= 0.0006"
+          },
+          {
+            "species": "Myriophyllum spicatum",
+            "estimate": -0.0082,
+            "se": 0.0413,
+            "p": "= 0.8426"
+          },
+          {
+            "species": "Najas minor",
+            "estimate": -0.4315,
+            "se": 0.0972,
+            "p": "< 0.0001"
+          },
+          {
+            "species": "Potamogeton crispus",
+            "estimate": -0.0913,
+            "se": 0.0946,
+            "p": "= 0.3345"
+          }
+        ],
+        "declines": 3,
+        "inconclusive": 3
+      }
+    }
+  },
+  "gu": {
+    "growth": {
+      "source": "experimentResults",
+      "page": 6,
+      "first": 17,
+      "last": 23,
+      "sha256": "df14330803412a0a189eaab3df672d5cf163615092cebe327df47488b4f96504",
+      "values": {
+        "means": [
+          {
+            "species": 1,
+            "mean": 1.98,
+            "plusMinus": 0.11
+          },
+          {
+            "species": 2,
+            "mean": 1.02,
+            "plusMinus": 0.27
+          },
+          {
+            "species": 3,
+            "mean": 0.89,
+            "plusMinus": 0.19
+          },
+          {
+            "species": 4,
+            "mean": 0.64,
+            "plusMinus": 0.09
+          },
+          {
+            "species": 5,
+            "mean": 0.38,
+            "plusMinus": 0.05
+          }
+        ],
+        "anova": {
+          "df": [
+            4,
+            16
+          ],
+          "f": 25.56,
+          "p": "< 0.001"
+        },
+        "r2": 0.673,
+        "p": "< 0.001",
+        "f": 39.02
+      }
+    },
+    "share": {
+      "source": "surveyResults",
+      "page": 6,
+      "first": 9,
+      "last": 13,
+      "sha256": "d287b3d61f8b3609d1b1c1510f4ee295878e6bddeeb86258b77afd3a06abb67f",
+      "values": {
+        "n": 16,
+        "r2": 0.798,
+        "p": "< 0.001",
+        "f": 55.14
+      }
+    },
+    "mass": {
+      "source": "surveyResults",
+      "page": 6,
+      "first": 14,
+      "last": 16,
+      "sha256": "754003bc18c32380c86bbfd296d7243378c6131aa0476ff18072af8abab531a0",
+      "values": {
+        "n": 16,
+        "r2": 0.458,
+        "p": "= 0.004",
+        "f": 11.83
+      }
+    }
+  },
+  "leprieur": {
+    "basins": {
+      "source": "table",
+      "page": 4,
+      "first": 49,
+      "last": 62,
+      "sha256": "83581bee0398cf17a5d971d19c59fa64ee5a5fe1bbcb70e892d5f18298ea9165",
+      "values": {
+        "n": 597,
+        "rule": "p < 0.006",
+        "resistance": {
+          "rho": -0.034,
+          "p": "0.400",
+          "comparisonP": "= 0.400"
+        },
+        "acceptance": {
+          "rho": 0.093,
+          "p": "0.062",
+          "comparisonP": "= 0.062"
+        }
+      }
+    }
+  }
+}

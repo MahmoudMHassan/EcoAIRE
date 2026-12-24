@@ -4,3 +4,4 @@ data/manifest.json text eol=lf
 data/annotations/*.json text eol=lf
 
 experiments/pilot/** text eol=lf
+scripts/passages.py text eol=lf

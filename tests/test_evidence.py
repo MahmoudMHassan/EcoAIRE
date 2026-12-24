@@ -42,7 +42,7 @@ class EvidenceTests(unittest.TestCase):
             stage = Path(tmp)
             for name in EXTRACTS:
                 shutil.copyfile(OUT/name, stage/name)
-            for name in ("candidates.csv", "source_locations.json"):
+            for name in ("candidates.csv", "source_locations.json", "results.json"):
                 with self.subTest(name=name):
                     path = stage/name
                     original = path.read_bytes()
