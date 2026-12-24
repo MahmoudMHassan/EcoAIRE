@@ -91,6 +91,8 @@ make check
 make test
 ```
 
+All three PDFs stay local in `data/raw/`. We could not confirm redistribution permission for the full set, so GitHub Actions uses the same archived evidence for every paper. For a full audit, obtain all three PDFs and the workbook using the [source instructions](docs/validation.md#source-audit) and run `make verify`.
+
 These checks work offline after setup. To use an existing Chrome installation, set `CHROME_PATH` to its executable. Run `make serve` for the local server. The app uses no API key.
 
 | Goal | Command | Inputs |

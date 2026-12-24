@@ -19,6 +19,7 @@ verify:
 	$(PYTHON) -m experiments.staged.studio_report --pinned --verify
 	$(PYTHON) -m experiments.staged.hybrid_report --verify
 	$(PYTHON) -m experiments.staged.validation_report --verify
+	ECOAIRE_VERIFY_SOURCES=1 $(PYTHON) -m unittest discover -s tests -p test_studio.py -v
 test: test-science test-browser
 test-science:
 	$(PYTHON) -m unittest discover -s tests -v

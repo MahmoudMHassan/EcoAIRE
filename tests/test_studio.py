@@ -1,9 +1,11 @@
-"""Reconstruct the archived local run through the Studio adapter, without network access."""
+"""Exercise the Studio adapter offline with archived locations and model replies."""
 import io
+import os
 import tempfile
 import unittest
 from contextlib import redirect_stdout
 from pathlib import Path
+from unittest.mock import patch
 
 from experiments.staged.studio import CHECKPOINTS, HERE, digest, experiment, load, verify_inventory
 
@@ -39,18 +41,30 @@ class StudioTests(unittest.TestCase):
 
     def test_replay_resume_and_model_isolation(self):
         baseline = load(HERE / "run.json")
+        full = os.environ.get("ECOAIRE_VERIFY_SOURCES") == "1"
+        if not full:
+            # Exercise the cache without copying passage text into Git.
+            spans = [
+                (key, {label: dict(span, text=span["sha256"]) for label, span in case["spans"].items()})
+                for key, case in baseline["cases"].items()
+            ]
+            self.enterContext(patch("experiments.staged.studio.inputs", return_value=spans))
         calls = iter(call for case in baseline["cases"].values()
                      for arm in case if arm != "spans" for call in case[arm]["calls"].values())
+        prompts = []
 
         def replay(payload, model):
+            prompts.append(digest(payload))
             call = next(calls)
-            self.assertEqual(call["prompt"], digest(payload))
+            if full:
+                self.assertEqual(call["prompt"], prompts[-1])
             return call
 
         with tempfile.TemporaryDirectory() as tmp, redirect_stdout(io.StringIO()):
             folder = Path(tmp)
             scores = experiment("fixture", folder, replay)
-            self.assertEqual(len(list(folder.glob("*.json"))), 24)
+            self.assertEqual(len(prompts), 24)
+            self.assertCountEqual(prompts, [load(p)["meta"]["prompt"] for p in folder.glob("*.json")])
             self.assertEqual(scores["single"]["All fields"], "17/54")
             self.assertEqual(scores["staged"]["All fields"], "22/54")
             self.assertEqual(experiment("fixture", folder), scores)

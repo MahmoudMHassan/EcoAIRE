@@ -4,6 +4,10 @@ The application uses curated records. The pipeline rebuilds the display from the
 
 ## Source audit
 
+We save the original editions locally so we can reproduce page references, numerical extraction and model prompts even if a publisher changes its download. We keep all three PDFs out of Git and the Pages site. [Leprieur et al.](https://doi.org/10.1371/journal.pbio.0060028) allow redistribution with attribution. We could not confirm equivalent permission for the [Capers article](https://esa.org/publications/our-policies/reusing-esa-journal-material/) or the [2014 Gu edition](https://doi.org/10.1051/kmae/2014018). Keeping the set together gives every paper the same verification process.
+
+GitHub Actions checks archived data and responses for all six cases without downloading any papers. The Studio cache test uses passage fingerprints as stand-ins for text to test saving, resuming and rejecting a different model. Only the full audit reconstructs the original prompts and checks their hashes against the archived calls. A missing or mismatched source fails the full audit.
+
 Run `make verify` to compare two fresh full builds, an offline build from the first extraction and the saved outputs. It writes only to temporary folders. It checks four extraction files, both study data files, and reconstructs the staged experiment's passages and requests using the archived replies. Run `make reproduce` to regenerate the six scientific data files after reviewing changes.
 
 Place the following four unmodified files in `data/raw/`. Follow the publisher links in the [manifest](../data/manifest.json) and save each download with its listed filename. If the journal rejects automated requests, download the PDF through a browser. The manifest records the edition by SHA-256. A changed hash requires checking the source and page locators before updating the record.
