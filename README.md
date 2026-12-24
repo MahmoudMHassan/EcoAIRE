@@ -4,7 +4,7 @@
 
 **GitHub Pages** · Publication pending at `https://mahmoudmhassan.github.io/EcoAIRE/`. For now, [run the app locally](#run-and-reproduce) by opening `index.html` after downloading the repository.
 
-[Walkthrough](#try-the-comparison) · [Methodology](#methodology) · [Trace a result](#trace-a-value) · [Publications](#publications) · [Reproduce](#run-and-reproduce) · [AI disclosure](#ai-assistance)
+[Walkthrough](#try-the-comparison) · [Methodology](#methodology) · [Trace a result](#trace-a-value) · [Publications](#publications) · [Reproduce](#run-and-reproduce) · [Extraction trials](#extraction-trials) · [AI disclosure](#ai-assistance)
 
 ![Study comparison showing native plants in lakes, a tilapia growth experiment and fish establishment in river basins](screenshots/comparison.png)
 
@@ -34,7 +34,7 @@ The graph links the shared hypothesis to each test. The dashed line marks a prop
 
 **Selection.** The [Hi Knowledge network](https://www.hi-knowledge.org/tools/hypothesis-networks) proposes that biodiversity can increase resistance to invasion. We chose [biotic resistance](https://v2020.hi-knowledge.org/invasion-biology/) because resistance can mean limiting establishment, coexistence or growth. In the [expert workbook](https://v2020.hi-knowledge.org/invasion-biology/excel/Hi-K_Biotic_resistance.xlsx), we screened 170 titled rows in *Relevant papers* by habitat (AF). Grouping by title and year gave 14 freshwater-only papers from 15 rows and five mixed-habitat papers. We selected three freshwater papers for contrasts in scale, measurement and design.
 
-**Extraction.** Following the [ORKG ecology templates](https://www.hi-knowledge.org/tools/ORKG), we reconstructed directional predictions and checked the measurements, samples and results against the original text, tables and figures. The six tests share data and represent three publications. They cannot estimate how often the hypothesis holds across the literature.
+**Extraction.** We identified six tests with AI assistance. We split records when the predictor, outcome, spatial comparison or design changed. We marked all six predictions as reconstructions. The four fields below follow the screening framework and draw on the [ORKG ecology templates](https://www.hi-knowledge.org/tools/ORKG).
 
 | Dimension | What the explorer records |
 |---|---|
@@ -43,15 +43,22 @@ The graph links the shared hypothesis to each test. The dashed line marks a prop
 | C · Context | Which organisms, design, spatial scale and sample enter the analysis? |
 | E · Evidence | What estimate, uncertainty and source support the assessment? |
 
-**Interpretation.** A clear result in the predicted direction **supports** the prediction. Clear evidence in the opposite direction **contradicts** it. Mixed or inconclusive evidence is **neutral**. We use each paper’s statistical criteria and separate our judgment from the authors’ conclusion and workbook label. Observational associations cannot isolate causation. Gu’s experiment varied species identity alongside richness, limiting attribution to richness alone.
+**Source to display.** Python parses numbers from selected PDF passages and table rows. We check units, denominators, directions and figure axes. The build inserts the [extracted values](data/processed/results.json) into the [annotations](data/annotations/records.json), checks the resulting records and packages them for the explorer. In **Methodology → From paper to plot**, expand a selected test to see the source, analysis choice, judgment and a separate extraction trial.
+
+**Comparison.** Gu’s catch share and mass measure the same biomass question with different denominators. Growth and establishment concern different biological processes. Capers changes the spatial comparison from patches to lakes. The six tests share data, so we compare them individually and avoid pooling or counting votes.
+
+**Interpretation.** Apply each paper’s statistical criteria. A clear result in the predicted direction **supports** the prediction. Clear reverse evidence **contradicts** it. Mixed or inconclusive evidence is **neutral**. We report the authors’ conclusion and workbook label alongside each judgment. Gu varied species identity with richness, limiting causal attribution.
 
 [Extraction protocol](docs/methodology.md) · [Selection decisions](docs/selection.md) · [Scientific review log](data/annotations/review.md)
 
 ## Trace a value
 
-Select **Download data** or open [studies.json](data/processed/studies.json). In study `leprieur`, test `basins`, inspect `E.plot`. The Spearman correlation is **ρ = −0.034, p = 0.400, n = 597**. Follow `E.primarySource` to `sources.table` and open [Table 1, printed p. 407, PDF page 4](https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.0060028&type=printable#page=4).
+Follow Leprieur’s basin comparison from workbook row 95 to **Neutral**.
 
-The final row tests resistance after adjustment for human and environmental factors. The other native-richness row tests acceptance. Of 1,055 mapped basins, 597 entered the analysis. The weak negative result leaves the prediction unresolved, which explains the **Neutral** assessment even though the workbook marks the paper **Questioned**.
+1. **Define the test.** The prediction is fewer established invaders in basins with higher native fish richness. The authors adjust for six environmental and human factors. Of 1,055 mapped basins, 597 enter this analysis. [Methods, PDF p. 6](https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.0060028&type=printable#page=6)
+2. **Read the right row.** The final resistance row gives **ρ = −0.034, p = 0.400**. The other native-richness row tests acceptance under different controls. The parser reads both and preserves the Bonferroni criterion. [Table 1, printed p. 407](https://journals.plos.org/plosbiology/article/file?id=10.1371/journal.pbio.0060028&type=printable#page=4) · [PDF readers](scripts/results.py)
+3. **Follow the number.** In the [extracted results](data/processed/results.json), follow `leprieur → basins → values → resistance → rho`. The [annotation](data/annotations/records.json) refers to it as `basins.resistance.rho`. Select **Download data** and inspect `E.plot.value` in the `basins` test. [Packaged records](data/processed/studies.json)
+4. **Interpret the sign.** The direction fits the prediction, but p = 0.400 exceeds the 0.006 threshold. The test is inconclusive. The workbook’s **Questioned** label describes the paper. [Decision log](data/annotations/review.md#leprieur-et-al-2008)
 
 ## Publications
 
@@ -92,11 +99,13 @@ These checks work offline after setup. To use an existing Chrome installation, s
 | Replay [Gu’s figure consistency check](docs/gu-figures.md) | `make check-gu` | Python and transcribed marker positions |
 | Run browser tests on the packaged site | `make test-browser` | Node.js, Playwright and Chromium or Chrome |
 | Verify saved app data without changing files | `make check` | Reviewed extracts |
+| Replay the paired extraction trial | `make staged-score` | Saved responses and reviewed records |
+| Prepare a blank H/O/C/E review with retrieved passages | `.venv/bin/python -m experiments.staged.worksheet` | Three original PDFs |
 | Rebuild JSON and JavaScript after editing the evidence | `make build` | Reviewed extracts |
 | Check reproducibility without changing files | `make verify` | [Four original files](docs/validation.md#source-audit) and saved outputs |
 | Regenerate extracts and app data after reviewing source changes | `make reproduce` | Four original files |
 
-`make verify` runs the full extraction twice in separate temporary folders, packages the first extraction offline and compares the results with the saved files byte for byte.
+`make verify` runs the full extraction twice, packages the first extraction offline and compares the results with the saved files byte for byte. It reconstructs the trial’s excerpts and prompts from the PDFs and saved drafts. Fresh inference is optional. [Reuse the workflow on a new paper](experiments/staged/README.md#review-another-publication)
 
 ### Project files
 
@@ -106,21 +115,30 @@ These checks work offline after setup. To use an existing Chrome installation, s
 | [Manifest](data/manifest.json), [candidates](data/processed/candidates.csv), [screening hashes](data/processed/screening.json) | Source editions, original workbook rows and provenance. |
 | [Selection](data/annotations/selection.json), [records](data/annotations/records.json), [schema](schemas/hoce.schema.json) | Reviewed inputs and structural requirements. Edit these inputs before rebuilding. |
 | [Build script](scripts/build_dataset.py), [JSON](data/processed/studies.json), [browser data](data/studies.js) | The build produces the same collection that the app exports as `biotic-resistance.json`. |
+| [Passage readers](scripts/results.py), [numbers](data/processed/results.json), [trial summary](data/methods.js) | Source line ranges, values and separate model comparison shown in Methodology. |
 | [Scientific and browser tests](tests/), [validation workflow](.github/workflows/validate.yml) | Offline checks on pushes and pull requests. The [Pages workflow](.github/workflows/deploy.yml) is manual. |
 | [Assets](assets/) | Local illustrations and the [DM Sans](assets/fonts/dm-sans-OFL.txt) and [STIX Two Text](assets/fonts/stix-two-text-OFL.txt) font licenses. |
 
 ### Validation
 
-Local checks for dataset **1.3.0** passed all 27 Python tests and the Chromium suite. The browser suite exercises all six study combinations and checks four views at 29 widths from 320 to 1,920 px. Full and offline builds produced byte-identical app data. These checks cover transcription, consistency and interface behavior. Independent scientific review remains pending. See the [validation protocol](docs/validation.md) for scope and limitations.
+Local checks for dataset **1.3.0** passed all 40 Python tests and the Chromium suite. The browser suite exercises all six study combinations and checks four views at 29 widths from 320 to 1,920 px. Full and offline builds produced byte-identical app data. These checks cover transcription, consistency and interface behavior. Independent scientific review remains pending. See the [validation protocol](docs/validation.md) for scope and limitations.
 
-## AI extraction pilot
+## Extraction trials
 
-Would a worked example help a small language model extract the right result? We ran six guided questions on the three papers with and without a separate worked example. Qwen2.5-1.5B-Instruct ran locally. The one-shot condition filled more expected fields (48/50 versus 40/50) but matched fewer fields overall (26/54 versus 30/54, including required nulls). Neither condition produced an entirely correct record. Both recovered Gu’s growth R² of 0.673 and gave the wrong unit.
+[Phi-3 Mini compatibility trial](experiments/staged/README.md#phi-3-mini-compatibility-trial) · [Same source corrections across models](experiments/staged/README.md#comparing-the-same-source-corrections)
 
-These exploratory scores measure agreement with AI-assisted records pending independent review. The live explorer uses curated data. Run `make pilot-score` to replay the comparison offline from saved responses.
+**Source validation.** We repeated the Qwen and Mistral pipeline with analysis-specific PDF checks and a narrower interpretation prompt. Nine Python corrections raised field agreement from 42/54 to 51/54. Mistral reproduced both Gu regressions correctly in its explanations. Verdict agreement remained 4/6, with both disagreements in Capers. These checks use previously selected passages and do not establish performance on unseen papers. [Comparison and explanations](experiments/staged/validated.md) · [Validation method](experiments/staged/README.md#source-validation)
 
-[Protocol and prompts](experiments/pilot/README.md) · [Results by paper and field](experiments/pilot/results.md) · [Disagreement review](experiments/pilot/review.md)
+**Qwen extraction and Mistral interpretation.** In 18 fresh calls the hybrid matched 42/54 fields, compared with 40 for staged Qwen2.5 7B and 36 for staged Mistral 7B v0.3. All six numerical targets matched. Mistral alone matched five verdicts and the hybrid matched four. For Gu’s growth experiment the hybrid returned the expected verdict but cited a different regression in its explanation. [Comparison](experiments/staged/hybrid.md) · [Methods and error review](experiments/staged/README.md#hybrid-experiment)
+
+**Four identified Windows checkpoints.** We ran 96 calls using Llama 3.2 3B, Mistral 7B Instruct v0.3 and Qwen2.5 Instruct at 1.5B and 7B, all Q4_K_M. Staged Qwen2.5 7B matched all six target values and 40/54 fields. Three interpretations reached the output limit. Staged Mistral matched five verdicts out of six. No record matched all nine fields. [Four-model comparison](experiments/staged/checkpoints.md) · [Reproduction steps](experiments/staged/README.md#four-identified-q4_k_m-checkpoints)
+
+**Earlier Windows comparison.** Across 72 calls on three installed Unsloth Studio models, `qwen3.8:latest` with reasoning disabled recovered all six target values in both conditions. One call matched 45/54 fields and three stages matched 42/54. Both overinterpreted the 16 negative associations in Capers. The tasks were known in advance and the model tags may change. [Scores and replies](experiments/staged/windows.md) · [Setup and limitations](experiments/staged/README.md#repeat-on-windows-with-unsloth-studio)
+
+**Staged extraction.** Keyword search found all six target results and three of six additional context passages. Qwen received the same excerpts in a single request and in three stages covering scope, results and interpretation. Staging raised field agreement from **17/54 to 22/54** but reduced verdict agreement from **4/6 to 1/6**. For Gu’s growth experiment it recovered R² = 0.673 and reversed the verdict. One single-call response hit the token limit. Neither strategy matched all nine fields for any test. [Results by test](experiments/staged/results.md) · [Protocol, error review and reuse](experiments/staged/README.md)
+
+**Earlier prompting pilot.** With hand-selected passages, adding one example filled more expected fields (48/50 versus 40/50) but matched fewer fields overall (26/54 versus 30/54). The two trials use different questions, fields and inputs. Compare strategies within each trial. Run `make pilot-score` and `make staged-score` to replay them offline. [Pilot](experiments/pilot/README.md) · [Pilot results](experiments/pilot/results.md) · [Error review](experiments/pilot/review.md)
 
 ## AI assistance
 
-OpenAI Codex (GPT-6) assisted with planning, workbook screening, selecting the three papers, extracting and checking the records against the primary texts, interpreting evidence, writing the application, browser testing, pipeline implementation, validation scripts and documentation. These checks were AI-assisted. The test assessments remain open to independent review. OpenAI image generation supplied the decorative landscape and study illustrations. The app renders fixed records locally and makes no AI calls. The separate extraction pilot used Qwen for the paired responses and Codex for protocol design, scoring code and disagreement review.
+OpenAI Codex (GPT-6) assisted with planning, workbook screening, paper selection, extraction, source checks, scientific interpretation, application code, testing and documentation. OpenAI image generation supplied the landscape and study illustrations. The original trials used local Qwen2.5-1.5B-Instruct. Windows trials used Llama 3.2, Mistral v0.3, Qwen2.5 and the installed qwen and qwen3.8 tags. Codex assisted with protocol design, scoring code and disagreement review. The app reads fixed data locally. Its scientific judgments come from the AI-assisted annotations and remain open to independent review.

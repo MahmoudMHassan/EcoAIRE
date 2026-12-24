@@ -4,7 +4,7 @@ The application uses curated records. The pipeline rebuilds the display from the
 
 ## Source audit
 
-Run `make verify` to compare two fresh full builds, an offline build from the first extraction and the saved outputs. It writes only to temporary folders. It checks all three extraction files and both app data files. Run `make reproduce` to regenerate the five files after reviewing changes.
+Run `make verify` to compare two fresh full builds, an offline build from the first extraction and the saved outputs. It writes only to temporary folders. It checks four extraction files, both study data files, and reconstructs the staged experiment's passages and requests using the archived replies. Run `make reproduce` to regenerate the six scientific data files after reviewing changes.
 
 Place the following four unmodified files in `data/raw/`. Follow the publisher links in the [manifest](../data/manifest.json) and save each download with its listed filename. If the journal rejects automated requests, download the PDF through a browser. The manifest records the edition by SHA-256. A changed hash requires checking the source and page locators before updating the record.
 
@@ -17,10 +17,27 @@ Place the following four unmodified files in `data/raw/`. Follow the publisher l
 
 The full run checks short text anchors on 29 source locations, including figure captions. Text extraction can vary by Poppler version. Inspect mismatches against the PDF. Image axes and the scientific meaning of a passage require visual review. The [Leprieur correction](https://journals.plos.org/plosbiology/article?id=10.1371/journal.pbio.0060322) applies to Dataset S1. We use the article’s unchanged Table 1.
 
+### How a value enters the application
+
+1. The source audit verifies the PDF edition, title, page anchors and reported statistics using Poppler’s layout mode. The [numerical readers](../scripts/results.py) separately use reading order (`pdftotext -raw`). Each reader takes a reviewed source ID and a line interval. Lines start at 1 on each PDF page. The [normalizer](../scripts/passages.py) expands ligatures and repairs the known statistical glyphs.
+2. The [results file](../data/processed/results.json) records the source key, PDF page, inclusive line range, SHA-256 of the normalized passage and parsed values. The within-lake residual count and density counts are derived. For density the first p column belongs to the coefficient test. A second p column concerns the odds ratio.
+3. Each `$result` in the [annotations](../data/annotations/records.json) addresses a value within that paper. For example, `basins.resistance.rho` selects `leprieur → basins → values → resistance → rho`. The builder resolves these references in plots and comparison rows. The [statistical controls](../scripts/verify_statistics.py) check the assembled values against separate transcriptions before the browser reads them.
+4. The headings, hypotheses, variable definitions, scope, figure interpretations and judgments are editorial annotations. Read the [decision log](../data/annotations/review.md) alongside each test’s H/O/C/E source keys. A script can recover a negative coefficient. Deciding whether it addresses the proposed mechanism requires reading the design.
+
+For a direct check, run this from the repository root. The final row and footnote on page 4 distinguish resistance from acceptance.
+
+```sh
+pdftotext -raw -f 4 -l 4 data/raw/leprieur.pdf - | sed -n '49,62p'
+```
+
+### Reuse on another paper
+
+Start with the [local review worksheet](../experiments/staged/README.md#review-another-publication). Decide which results belong together, cite every H/O/C/E field and inspect the original table headings or figure axes. Have a second reader compare judgments and record unresolved disagreements. The search plan and draft schema accept new study IDs. The three-paper explorer has fixed inclusion checks, comparison text, charts and controls. Extending its dataset requires reviewed annotations, numerical readers for the new layout, new validation expectations and an update to those views.
+
 ## Offline checks
 
 - `make check` validates the [screening record](../data/processed/screening.json) and rebuilds both app data files in a temporary directory. CI uses this check before the browser tests. A mismatch leaves the saved files untouched.
-- The screening record stores SHA-256 hashes of the manifest, selection decisions, candidate CSV and source locations. These detect drift since the last full audit. Anyone with write access could replace both the files and hashes. Use `make verify` with the original inputs to check the extraction itself.
+- The screening record stores SHA-256 hashes of the manifest, selection decisions, candidate CSV, extracted results and source locations. These detect drift since the last full audit. Anyone with write access could replace both the files and hashes. Use `make verify` with the original inputs to check the extraction itself.
 - If an input changed, inspect the diff before regenerating. For a replacement PDF, compare its edition, corrections, first-page title, page numbering, table rows and figures before updating the manifest. Each cited phrase must occur exactly once on its specified page. Inspect missing or ambiguous matches visually. The source records retain short anchors, source notes and four short excerpts. The full audit checks each excerpt on its cited page with exact case and punctuation after normalizing whitespace and expanding the ﬁ ligature. The remaining two evidence panels display Table 1 entries from the checked numerical records.
 
 - `make build` regenerates the JSON and JavaScript from committed extracts and [reviewed annotations](../data/annotations/records.json). Raw-file verification is skipped in this mode.
@@ -49,7 +66,7 @@ Reported values and inequality operators must match exactly. Only the derived di
 
 ### Browser and release checks
 
-Run `make test-browser` for a staged copy containing [12 allowed files](../scripts/stage_site.js). Chromium compares each served file byte for byte with the staged copy and decodes the artwork. It checks all six combinations on desktop. For the final density and survey combination it checks all four views at each of the following widths in CSS pixels, with an 800 px viewport height.
+Run `make test-browser` for a staged copy of the [site files](../scripts/stage_site.js). Chromium compares each served file byte for byte with the staged copy and decodes the artwork. It checks all six combinations on desktop, opens their methodology traces and follows a model comparison to the reviewed evidence. For the final density and survey combination it checks all four views at each of the following widths in CSS pixels, with an 800 px viewport height.
 
 ```text
 320 360 369 370 375 390 412 480 520 521 600 690 691 768 820
@@ -60,7 +77,9 @@ The browser suite checks the visible verdict, scope and limitation for each test
 
 The graph check compares predictions, context, measurements, values and verdicts with the selected records. It verifies inline links, keyboard access, focus restoration and the shared text layout. At 320 px it opens a graph evidence panel, switches all four comparison dimensions and opens the species estimates. At 360 px it checks the illustrative catch-share calculation, the methodology shortcut, navigation from prediction to finding and reloading the selected evidence dimension. Browser failures after tracing starts save a screenshot, request diagnostics and a trace under `test-results/`. Inspect the trace with `pnpm exec playwright show-trace test-results/trace.zip`. The suite also checks the initial sample and displayed result for both Capers richness tests, keyboard navigation through the mobile choices, and the switch from the illustrative catch slider to the two survey regressions. The example preserves the slider value on that switch. Shared URLs store the selected study tests and view, while the illustrative slider resets on reload. Tests verify the alternative source labels and targets without requesting publisher websites.
 
-## Offline pilot replay
+## Offline experiment replay
+
+`make staged-score` prints the [retrieval and extraction report](../experiments/staged/results.md). `make check` verifies that the saved run, plan, program versions, source identifiers and reference produce the archived report and the browser’s trial summary. With the PDFs, `make verify` also rebuilds the exact inputs of each call. To regenerate the report and `data/methods.js` from the archived run after editing their presentation, use `.venv/bin/python -m experiments.staged.score --write`.
 
 `make pilot-score` prints the [paired report](../experiments/pilot/results.md). The scientific suite replays the archived responses with the frozen reference, verifies the full report and exercises deliberate scoring errors. No inference package, model download or API call is part of CI. [Pilot limitations](../experiments/pilot/README.md) apply separately from the evidence checks.
 

@@ -1,0 +1,386 @@
+{
+  "model": "ollama/qwen:latest",
+  "settings": {
+    "temperature": 0,
+    "seed": 42,
+    "max_tokens": 384,
+    "stream": false,
+    "enable_tools": false,
+    "mcp_enabled": false
+  },
+  "format": "json_schema",
+  "cases": {
+    "capers/lakes": {
+      "single": {
+        "all": {
+          "prompt": "41d942a0bb9e2068c8cd62c33e140a1271244656c03f2e8883e5860bda1e1501",
+          "raw": "{ \"prediction\": \"Do lakes with more native plant species host fewer invasive species? Find the correlation for total species counts across invaded lakes.\", \"predictor\": \"Do lakes with more native plant species host fewer invasive species? Find the correlation for total species counts across invaded lakes.\", \"response\": \"Do lakes with more native plant species host fewer invasive species? Find the correlation for total species counts across invaded lakes.\", \"sample\": \"Do lakes with more native plant species host fewer invasive species? Find the correlation for total species counts across invaded lakes.\", \"design\": \"experimental\", \"context_source\": \"C\", \"statistic\": \"r\", \"value\": null, \"statistic_unit\": null, \"response_unit\": null, \"n\": null, \"p\": null, \"evidence_source\": \"C\", \"verdict\": null, \"reason\": null }",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 182,
+            "prompt_tokens": 879,
+            "total_tokens": 1061,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 3.062
+        }
+      },
+      "staged": {
+        "interpretation": {
+          "prompt": "887c41959069eaa970a625f9c6b2f4091699ff5f2df0b77fcd9511f9031c7c35",
+          "raw": "{\"verdict\": \"Neutral\", \"reason\": \"The correlation between total species counts across invaded lakes and the presence of invasive species is neutral. The correlation coefficient is 0.006, which is close to zero. This means that the total species counts across invaded lakes and the presence of invasive species are not related. This result is neutral and does not support, contradict, or inconclude the evidence. The result is neutral and does not support, contradict, or inconclude the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude, the evidence. The result is neutral and does not support, contradict, or inconclude",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 794,
+            "total_tokens": 1178,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 2.855
+        },
+        "result": {
+          "prompt": "a728d90811c93263abc9689656e4ad7311afcde6556d180c8d47eaa00d2a6a30",
+          "raw": "{\"statistic\": \"r\", \"value\": 0.006, \"statistic_unit\": \"r\", \"response_unit\": null, \"n\": 60, \"p\": null, \"evidence_source\": \"A\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 56,
+            "prompt_tokens": 818,
+            "total_tokens": 874,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.124
+        },
+        "scope": {
+          "prompt": "e96a99aa6b69c55f15edcd4b0c7ae182088b4e3b3161688a996a1e3d91c8fbaf",
+          "raw": "{\"prediction\": \"Yes\", \"predictor\": \"Total number of native plant species\", \"response\": \"Yes\", \"sample\": \"Total number of native plant species\", \"design\": \"experimental\", \"context_source\": \"A\" }",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 51,
+            "prompt_tokens": 679,
+            "total_tokens": 730,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.022
+        }
+      }
+    },
+    "capers/plots": {
+      "single": {
+        "all": {
+          "prompt": "a5b4b8de92eeeb46d004ed41199f5a6308fc7e8fe63bc458ac530f0cc168414c",
+          "raw": "{\n  \"prediction\": \"Within each lake, do patches richer in native plants consistently have fewer invasive species? Count lakes with significant negative correlations. Use lakes tested as n.\",\n  \"predictor\": \"Within each lake, do patches richer in native plants consistently have fewer invasive species? Count lakes with significant negative correlations. Use lakes tested as n.\",\n  \"response\": \"Count lakes with significant negative correlations. Use lakes tested as n.\",\n  \"sample\": \"Count lakes with significant negative correlations. Use lakes tested as n.\",\n  \"design\": \"experimental\",\n  \"context_source\": \"A\",\n  \"statistic\": \"count\",\n  \"value\": 7,\n  \"statistic_unit\": \"count\",\n  \"response_unit\": \"count\",\n  \"n\": 7,\n  \"p\": null,\n  \"evidence_source\": \"A\",\n  \"verdict\": \"Neutral\",\n  \"reason\": \"Count lakes with significant negative correlations. Use lakes tested as n. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence of significant negative correlation between native and invasive species richness in the lakes. No evidence",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 892,
+            "total_tokens": 1276,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 3.622
+        }
+      },
+      "staged": {
+        "interpretation": {
+          "prompt": "4ddae6b4dd309e6f685e0fbbaf11c296ded85f7417638004618e4c60f725541d",
+          "raw": "{\"verdict\": \"Neutral\", \"reason\": \"The result is missing, which can produce spurious positive correlation between nonnative species were recorded in the 103 lakes. Invasive species were recorded in samples in 60 lakes and were recorded during surveys in 3 additional lakes, so invasives occurred in a total of 63 lakes  (61%). Of lakes with invasive plants, 33 had a single species, 19 had two, 10 had three, and 1 had four. Native species richness in the lakes ranged from 1 to 27 species  (Fig. 1). Native–invasive correlation across spatial scales Native and invasive species richness in samples were significantly correlated in 23 of the 60 lakes  (38%) where invasives occurred in samples. Correlation was negative in 16 lakes  (r =-0.19 to  -0.90). Correlation was positive in seven lakes  (r = 0.28–0.61), demonstrating that invasive species were more likely to occur where native species did in 12% of the lakes. Lakes where significant correlation was found were not significantly larger than other lakes  (106.2 6 21.9 ha  [mean 6 SE] compared with 93.2 6 15.9 ha, t = -0.48, P = 0.63), providing reassurance that significant correlation did not result simply from the higher number of samples in larger lakes. This result is consistent with the results of previous studies that have investigated the relationship between native and invasive species richness in lakes. These studies have found that native species richness in lakes is positively correlated with invasive species richness in lakes. This result is consistent with the",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 841,
+            "total_tokens": 1225,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 4.077
+        },
+        "result": {
+          "prompt": "22327c5ee3ac91ce3dd7ea6910b09b3af3db8312de712bcb967c59b0c013e617",
+          "raw": "{\"statistic\": \"count\", \"value\": 12, \"statistic_unit\": \"lakes\", \"response_unit\": \"lakes\", \"n\": 106, \"p\": null, \"evidence_source\": \"A\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 57,
+            "prompt_tokens": 863,
+            "total_tokens": 920,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.218
+        },
+        "scope": {
+          "prompt": "40579727d508f479c21c19f7218dcef623a8b53ca42eff23c4bf4a12c6401b93",
+          "raw": "{\n  \"prediction\": \"Within each lake, do patches richer in native plants consistently have fewer invasive species? Count lakes with significant negative correlations. Use lakes tested as n.\",\n  \"predictor\": \"Count lakes with significant negative correlations.\",\n  \"response\": \"Count lakes with significant negative correlations.\",\n  \"sample\": \"Count lakes with significant negative correlations.\",\n  \"design\": \"experimental\",\n  \"context_source\": \"A\"\n}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 692,
+            "total_tokens": 782,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.517
+        }
+      }
+    },
+    "capers/density": {
+      "single": {
+        "all": {
+          "prompt": "fd20471e6ed4b1dc62147a67aaa2781432b7ca6f28d7fb9fe3cf7ba420e2a3bc",
+          "raw": "{\n  \"prediction\": \"No change in the direction of the relationship between native and invasive plant species richness.\",\n  \"predictor\": \"Density of native plants.\",\n  \"response\": \"No change in the direction of the relationship between native and invasive plant species richness.\",\n  \"sample\": \"Sampling locations as n.\",\n  \"design\": \"experimental\",\n  \"context_source\": \"A\",\n  \"statistic\": \"count\",\n  \"value\": 5,\n  \"statistic_unit\": \"species\",\n  \"response_unit\": \"species\",\n  \"n\": 5,\n  \"p\": null,\n  \"evidence_source\": \"A\",\n  \"verdict\": \"Neutral\",\n  \"reason\": \"No significant change in the direction of the relationship between native and invasive plant species richness. The sample size is small (n = 5)).\"\n}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 184,
+            "prompt_tokens": 941,
+            "total_tokens": 1125,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 2.925
+        }
+      },
+      "staged": {
+        "interpretation": {
+          "prompt": "3c755e5829e125bfc86b25d12c75d313754f06c7d9de9603cb9306a40d8b9ed4",
+          "raw": "{\"verdict\": \"Supports\", \"reason\": \"The logistic regression analysis showed that the probability of occurrence of five invasive species increased in sampling locations (3 m2 , n = 298,0 samples)) where native plants occurred, indicating that native plant species richness provided no resistance against invasion. However, the probability of three invasive species’ occurrence declined as native plant density increased, indicating that density, if not species richness, provided some resistance with these species. Density had no effect on the occurrence of invasive species. Therefore, the logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis supported the hypothesis that denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n. The logistic regression analysis",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 792,
+            "total_tokens": 1176,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 2.864
+        },
+        "result": {
+          "prompt": "1c55638ca8f5404ab97bf75d1f8cb1aee8e8ffb4497f80889375221cfb907193",
+          "raw": "{\n  \"statistic\": \"count\", \"value\": 3, \"statistic_unit\": \"species\", \"response_unit\": \"species\", \"n\": 3, \"p\": null, \"evidence_source\": \"B\" }",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 58,
+            "prompt_tokens": 814,
+            "total_tokens": 872,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.183
+        },
+        "scope": {
+          "prompt": "4dcefc849f38a610c1de426548274706ef6f4b3c63eb85fb8a092b493da5de07",
+          "raw": "{\n  \"prediction\": \"The probability of occurrence of three invasive species in sampling locations (n = 2980 samples) where native plants occurred, indicating that native plant species richness provided no resistance against invasion. However, the probability of three invasive species’ occurrence declined as native plant density increased, indicating that density, if not species richness, provided some resistance with these species. Density had no effect on the probability of occurrence of three invasive species in sampling locations (n = 2980 samples) where native plants occurred, indicating that native plant species richness provided no resistance against invasion. However, the probability of three invasive species’ occurrence declined as native plant density increased, indicating that density, if not species richness, provided some resistance with these species. Density had no effect on the probability of occurrence of three invasive species in sampling locations (n = 2980 samples) where native plants occurred, indicating that native plant species richness provided no resistance against invasion. However, the probability of three invasive species’ occurrence declined as native plant density increased, indicating that density, if not species richness, provided some resistance with these species. Density had no effect on the probability of occurrence of three invasive species in sampling locations (n = 2980 samples) where native plants occurred, indicating that native plant species richness provided no resistance against invasion. However, the probability of three invasive species’ occurrence declined as native plant density increased, indicating that density, if not species richness, provided some resistance with these species. Density had no effect on the probability of occurrence of three invasive species in sampling locations (n = 2980 samples) where native plants occurred, indicating that native plant species richness provided no resistance against invasion. However, the probability of three invasive species’ occurrence declined as native plant density increased, indicating that density, if not species richness, provided some resistance with these species.",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 741,
+            "total_tokens": 1125,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.942
+        }
+      }
+    },
+    "gu/growth": {
+      "single": {
+        "all": {
+          "prompt": "202f13f384bfcf7df74f4369d31db8d5f6dafbbd5a824df48bb828aa4f31772f",
+          "raw": "{ \"prediction\": \"The relative growth of Nile tilapia decreased with fish species richness.\", \"predictor\": \"Fish species richness\", \"response\": \"Linear regression R2: 0.673\", \"sample\": \"16 surveys\", \"design\": \"experimental\", \"context_source\": \"C\", \"statistic\": \"R2\", \"value\": 0.673, \"statistic_unit\": \"\", \"response_unit\": \"\", \"n\": 16, \"p\": null, \"evidence_source\": \"C\",\"verdict\": \"Neutral\", \"reason\": \"The R2 value of 0.673 indicates that 67.3% of the variation in the relative growth of Nile tilapia is explained by the presence of fish species richness. However, the R2 value of 0.673 also indicates that 67.3% of the variation in the relative growth of Nile tilapia is not explained by the presence of fish species richness. Therefore, the presence of fish species richness does not explain the variation in the relative growth of Nile tilapia. Instead, the variation in the relative growth of Nile tilapia is likely due to a combination of factors, including the specific characteristics of Nile tilapia, the specific characteristics of the fish species richness, and the specific characteristics of the environment in which the fish are living. Therefore, the presence of fish species richness does not explain the variation in the relative growth of Nile tilapia. Instead, the variation in the relative growth of Nile tilapia is likely due to a combination of factors, including the specific characteristics of Nile tilapia, the specific characteristics of the fish species richness, and the specific characteristics of the environment in which the fish are living. Therefore, the presence of fish species richness does not explain the variation in the relative growth of Nile tilapia.",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 1260,
+            "total_tokens": 1644,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 4.793
+        }
+      },
+      "staged": {
+        "interpretation": {
+          "prompt": "e4e2f6ebd0333b460e4458df2bcfd5009659d1922bdc7a44521dbc67e564eb84",
+          "raw": "{\"verdict\": \"Supports\", \"reason\": \"The R2 value of 0.673 indicates that the linear regression model supports the hypothesis that Nile tilapia growth decreases with fish species richness.\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 45,
+            "prompt_tokens": 1218,
+            "total_tokens": 1263,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.124
+        },
+        "result": {
+          "prompt": "b55a669dd11f2ddac63226ced1da6905c7b20f7bd22cceef1fcc2175da0ade7b",
+          "raw": "{\"statistic\": \"R2\", \"value\": 0.673, \"statistic_unit\": \"\", \"response_unit\": \"grams\", \"n\": 60, \"p\": null, \"evidence_source\": \"C\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 54,
+            "prompt_tokens": 1241,
+            "total_tokens": 1295,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.227
+        },
+        "scope": {
+          "prompt": "d4ba8918b517fd1183be8ebc66757cd2918a8da743a0ca801f7adac22b61c514",
+          "raw": "{ \"prediction\": \"Does Nile tilapia growth decrease with fish species richness?\", \"predictor\": \"Fish species richness\", \"response\": \"Linear regression: F = 39.02, P < 0.001, R2 = 0.673)  \", \"sample\": \"60 individuals in each mesocosm\", \"design\": \"experimental\", \"context_source\": \"C\" }",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 1060,
+            "total_tokens": 1150,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.621
+        }
+      }
+    },
+    "gu/survey": {
+      "single": {
+        "all": {
+          "prompt": "4b785f9ab89713366bc20df2972858e72a1e759777a072578baf39df54807635",
+          "raw": "{ \"prediction\": \"The relative growth of Nile tilapia varied significantly among richness treatments.\", \"predictor\": \"The relative growth of Nile tilapia varied significantly among richness treatments.\", \"response\": \"The total catch weight R2 across individual surveys. Exclude ratios and site averages.\", \"sample\": \"The total catch weight R2 across individual surveys. Exclude ratios and site averages.\", \"design\": \"experimental\", \"context_source\": \"A\", \"statistic\": \"R2\", \"value\": null, \"statistic_unit\": null, \"response_unit\": null, \"n\": null, \"p\": null, \"evidence_source\": \"B\", \"verdict\": null, \"reason\": null }",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 146,
+            "prompt_tokens": 1114,
+            "total_tokens": 1260,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 2.462
+        }
+      },
+      "staged": {
+        "interpretation": {
+          "prompt": "4e76d9a52e99d92aa6ba9e5ef6b051d39d9e4b6506a08ecb9ebaf0aa21c62196",
+          "raw": "{\"verdict\": \"Neutral\", \"reason\": \"The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based on the authors' criteria. The relationship between species richness and the growth of Nile tilapia was not significant enough to make a prediction based",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 1070,
+            "total_tokens": 1454,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 2.129
+        },
+        "result": {
+          "prompt": "0f389732e2d45a6dc8e217ad6d1f2472a058a196154a78fe8c5a1c189550a876",
+          "raw": "{\"statistic\": \"R2\", \"value\": 0.673, \"statistic_unit\": \"across individual surveys\", \"response_unit\": \"across individual surveys\", \"n\": 16, \"p\": null, \"evidence_source\": \"A\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 64,
+            "prompt_tokens": 1085,
+            "total_tokens": 1149,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.419
+        },
+        "scope": {
+          "prompt": "2234c2dcc3311b211928423e3901371481dcbfd2f1f12af22a53face17e2ceff",
+          "raw": "{\n  \"prediction\": \"Does tilapia catch mass decrease with fish richness?\",\n  \"predictor\": \"Does tilapia catch mass decrease with fish richness?\",\n  \"response\": \"Total catch weight R2 across individual surveys. Exclude ratios and site averages.\",\n  \"sample\": \"Total catch weight R2 across individual surveys. Exclude ratios and site averages.\",\n  \"design\": \"experimental\",\n  \"context_source\": \"A\"\n}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 90,
+            "prompt_tokens": 914,
+            "total_tokens": 1004,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.624
+        }
+      }
+    },
+    "leprieur/basins": {
+      "single": {
+        "all": {
+          "prompt": "406c1ca9bf40f27bbd5a43f0df7d2f29a600152de5ddea7e142e0bd6e63f0172",
+          "raw": "{\n  \"prediction\": \"Reconstruct the directional prediction in the question.\",\n  \"predictor\": \"What changes across comparisons?\",\n  \"response\": \"What is measured? Specify the denominator if relevant.\",\n  \"sample\": \"What units are compared, and at what scale?\",\n  \"design\": \"experimental\",\n\n  \"context_source\": \"A\",\n\n  \"statistic\": \"r\",\n\n  \"value\": 0.9564888888888888,\n\n  \"statistic_unit\": null,\n\n  \"response_unit\": null,\n\n  \"n\": 597,\n\n  \"p\": null,\n\n  \"evidence_source\": \"A\",\n\n  \"verdict\": \"Neutral\",\n\n  \"reason\": \"The rank correlation test between the number of non-native species per basin and each environmental and human activity–related variable is 0.9564888888888888, which is greater than 0.5 and less than 1.0. Therefore, the rank correlation test between the number of non-native species per basin and each environmental and human activity–related variable is statistically significant. However, the rank correlation test between the number of non-native species per basin and each environmental and human activity–related variable is not statistically significant. Therefore, the rank correlation test between the number of non-native species per basin and each environmental and human activity–related variable is statistically significant. However, the rank correlation test between the number of non-native species per basin and each environmental and human activity–related variable is not statistically significant. Therefore, the rank correlation test between the number of non-native species per basin and each environmental and human activity–related variable is statistically significant. However",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 1158,
+            "total_tokens": 1542,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 5.423
+        }
+      },
+      "staged": {
+        "interpretation": {
+          "prompt": "6ec8bba77342295a1c45f24d4da898fb059a1e8d0be74f7f0b586670fc9eefc6",
+          "raw": "{\"verdict\": \"Neutral\", \"reason\": \"The rank correlation between the number of non-native species per basin and the independent effect of each environmental and human activity–related variable on the number of non-native species per basin is 0.0001, which is within the range of expected values for a sample size of 597. Therefore, the rank correlation between the number, non-native species per basin and the independent effect of each environmental and human activity–related variable on the number of non-native species per basin is 0.0001, which is within the range of expected values for a sample size of 597. Therefore, the rank correlation between the number, non-native species per basin and the independent effect of each environmental and human activity–related variable on the number of non-native species per basin is 0.0001, which is within the range of expected values for a sample size of 597. Therefore, the rank correlation between the number, non-native species per basin and the independent effect of each environmental and human activity–related variable on the number of non-native species per basin is 0.0001, which is within the range of expected values for a sample size of 597. Therefore, the rank correlation between the number, non-native species per basin and the independent effect of each environmental and human activity–related variable on the number of non-native species per basin is 0.0001, which is within the range of expected values for a sample size of 597. Therefore, the rank correlation between the number, non-native species per basin and the independent effect of each environmental and human activity–related variable on the number of non-native species per basin is 0.0001, which is within",
+          "finish": "length",
+          "usage": {
+            "completion_tokens": 384,
+            "prompt_tokens": 1089,
+            "total_tokens": 1473,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 2.55
+        },
+        "result": {
+          "prompt": "180e04e75c142638c26d249d6b63b01159542021bdb66742093958df3e2a9690",
+          "raw": "{ \"statistic\": \"r\", \"value\": 0.0001, \"statistic_unit\": \"\", \"response_unit\": \"\", \"n\": 597, \"p\": null, \"evidence_source\": \"A\"}",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 56,
+            "prompt_tokens": 1113,
+            "total_tokens": 1169,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.237
+        },
+        "scope": {
+          "prompt": "138713761b510ea01c72cf46a9bc3e89e173d1b34c6a606bcdead2a1b47aecf7",
+          "raw": "{ \"prediction\": \"Reconstruct the directional prediction in the question.\", \"predictor\": \"What changes across comparisons?\", \"response\": \"What is measured? Specify the denominator if relevant.\", \"sample\": \"What units are compared, and at what scale?\", \"design\": \"experimental\",\"context_source\": \"A\" }",
+          "finish": "stop",
+          "usage": {
+            "completion_tokens": 68,
+            "prompt_tokens": 958,
+            "total_tokens": 1026,
+            "prompt_tokens_details": {
+              "cached_tokens": 0
+            }
+          },
+          "seconds": 1.475
+        }
+      }
+    }
+  }
+}

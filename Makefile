@@ -7,10 +7,18 @@ build:
 check:
 	$(PYTHON) -m scripts.build_dataset --check
 	$(PYTHON) -m experiments.staged.score --check
+	$(PYTHON) -m experiments.staged.studio_report --check
+	$(PYTHON) -m experiments.staged.studio_report --pinned --check
+	$(PYTHON) -m experiments.staged.hybrid_report --check
+	$(PYTHON) -m experiments.staged.validation_report --check
 verify:
 	$(PYTHON) -m scripts.build_dataset --full --check
 	$(PYTHON) -m experiments.staged.run --verify experiments/staged/run.json
 	$(PYTHON) -m experiments.staged.score --check
+	$(PYTHON) -m experiments.staged.studio_report --verify
+	$(PYTHON) -m experiments.staged.studio_report --pinned --verify
+	$(PYTHON) -m experiments.staged.hybrid_report --verify
+	$(PYTHON) -m experiments.staged.validation_report --verify
 test: test-science test-browser
 test-science:
 	$(PYTHON) -m unittest discover -s tests -v

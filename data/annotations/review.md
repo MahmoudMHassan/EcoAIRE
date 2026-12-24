@@ -43,6 +43,12 @@ Seven combinations with three reported replicates imply 21 nominal observations,
 
 OpenAI Codex, 17 December 2026. Each record now carries an interpretation in `E.reason` and a source key in `E.primarySource`. The two richness comparisons in Capers and both Gu records use short excerpts checked against the original PDFs. The density example uses the Najas minor coefficient and its first p column in Table 1B. The basin comparison uses the final row of Table 1. The slider in Key differences uses hypothetical catch weights to explain the denominator and contributes no data to either regression. No scientific verdict changed.
 
+## Extraction audit · 21 December 2026
+
+OpenAI Codex re-extracted the numerical fields from the three local PDF editions and compared the assembled collection with the release hash above. The [nine source passages](../processed/results.json) feed all six plots and the comparison rows. The [source checks](../../scripts/extract_sources.py) use a separate layout-preserving text pass. The original paper-level labels and test judgments predate the [paired extraction trial](../../experiments/staged/).
+
+The visual check covered Capers’ Figure 2C, Table 1B and Figure 3, Gu’s Figures 4–6 and Leprieur’s Table 1. It confirmed the rounding of the lake correlation, the three marked density declines, the distinct response units and negative slopes in Gu, and the negative sign and adjusted criterion in Leprieur. The growth sample size, possible dependence between observations and Gu’s five-site discrepancy remain unresolved. This was an AI-assisted check. Independent review is pending.
+
 ## Independent review procedure
 
 A second reader should first record the prediction, sample, measurement, estimate, uncertainty and judgment directly from each paper. Compare with the corresponding H/O/C/E fields afterwards. Prioritize the two p columns in Capers, the experimental unit in Gu and the adjustment sets in Leprieur. For each record append the reader’s name, actual review date, field and page, agreement or discrepancy, resolution and remaining uncertainty. Preserve unresolved disagreements. Rebuild and test any corrections before using the records as evaluation references.

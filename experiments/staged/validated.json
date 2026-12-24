@@ -1,0 +1,499 @@
+{
+  "config": {
+    "models": {
+      "scope": "ollama/qwen2.5:7b-instruct-q4_K_M",
+      "result": "ollama/qwen2.5:7b-instruct-q4_K_M",
+      "interpretation": "ollama/mistral:7b-instruct-v0.3-q4_K_M"
+    },
+    "digests": {
+      "scope": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "result": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+      "interpretation": "6577803aa9a036369e481d648a2baebb381ebc6e897f2bb9a766a2aa7bfbc1cf"
+    },
+    "settings": {
+      "temperature": 0,
+      "seed": 42,
+      "max_tokens": 384,
+      "stream": false,
+      "enable_tools": false,
+      "mcp_enabled": false
+    },
+    "format": "json_schema"
+  },
+  "cases": {
+    "capers/lakes": {
+      "scope": {
+        "raw": "{\n  \"prediction\": \"Lakes with more native plant species should host fewer invasive species.\",\n  \"predictor\": \"native species' presence or density\",\n  \"response\": \"The correlation between native and invasive species richness in samples was not significant (r = 0.006, P = 0.96).\",\n  \"sample\": \"63 lakes with invasive species\",\n  \"design\": \"observational\",\n  \"context_source\": \"A\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 99,
+          "prompt_tokens": 653,
+          "total_tokens": 752,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 3.542,
+        "prompt": "e96a99aa6b69c55f15edcd4b0c7ae182088b4e3b3161688a996a1e3d91c8fbaf"
+      },
+      "result": {
+        "raw": "{\n  \"statistic\": \"r\",\n  \"value\": 0.006,\n  \"statistic_unit\": \"unitless\",\n  \"response_unit\": null,\n  \"n\": 63,\n  \"p\": \"= 0.96\",\n  \"evidence_source\": \"B\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 67,
+          "prompt_tokens": 814,
+          "total_tokens": 881,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.455,
+        "prompt": "706c19f9bc072298c06cff401a23861907671e2338aed858f827736fb40c0cbe"
+      },
+      "interpretation": {
+        "raw": "{\n  \"verdict\": \"Neutral\",\n  \"reason\": \"The total richness of native species was not correlated with invasive species richness in the analyzed lakes (n = 63), with a correlation coefficient of r = 0.006 and a p-value of 0.96, indicating no significant relationship between the two variables (Fig. 2C).\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 91,
+          "prompt_tokens": 358,
+          "total_tokens": 449,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 3.584,
+        "prompt": "16130b07ba5da7d7fa2529876fce223a1ab4fe07c057fe172724c136e9bbebfe"
+      }
+    },
+    "capers/plots": {
+      "scope": {
+        "raw": "{\n  \"prediction\": \"Within each lake, native plant richness patches have fewer invasive species.\",\n  \"predictor\": \"Native plant richness\",\n  \"response\": \"Lakes with significant negative correlations\",\n  \"sample\": \"60 lakes where invasive species were recorded in samples\",\n  \"design\": \"observational\",\n  \"context_source\": \"A\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 75,
+          "prompt_tokens": 662,
+          "total_tokens": 737,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.659,
+        "prompt": "40579727d508f479c21c19f7218dcef623a8b53ca42eff23c4bf4a12c6401b93"
+      },
+      "result": {
+        "raw": "{\n  \"statistic\": \"count\",\n  \"value\": 16,\n  \"statistic_unit\": \"lakes\",\n  \"response_unit\": null,\n  \"n\": 60,\n  \"p\": null,\n  \"evidence_source\": \"A\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 59,
+          "prompt_tokens": 799,
+          "total_tokens": 858,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.443,
+        "prompt": "f658457e5d4fe1d9b7533419a98d336a3ae2b1066e467a35f936b26d39bf4963"
+      },
+      "interpretation": {
+        "raw": "{\n  \"verdict\": \"Supports\",\n  \"reason\": \"Within the 60 lakes tested, 16 (26.7%) showed a significant negative correlation between the richness of native plants and invasive species, while only 7 lakes showed a positive correlation. The remaining 37 lakes showed inconclusive evidence or no correlation between the two factors.\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 86,
+          "prompt_tokens": 398,
+          "total_tokens": 484,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 3.15,
+        "prompt": "3d13f0f7e0740919d8c7af9ca7a7cab894b4d1be0e9c11213e7a23bfaa046efc"
+      }
+    },
+    "capers/density": {
+      "scope": {
+        "raw": "{\n  \"prediction\": \"Denser stands of native plants predict lower occurrence of some invasive species.\",\n  \"predictor\": \"Density of native plants\",\n  \"response\": \"Probability of occurrence of invasive species\",\n  \"sample\": \"2980 sites\",\n  \"design\": \"experimental\",\n  \"context_source\": \"C\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 71,
+          "prompt_tokens": 712,
+          "total_tokens": 783,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.559,
+        "prompt": "4dcefc849f38a610c1de426548274706ef6f4b3c63eb85fb8a092b493da5de07"
+      },
+      "result": {
+        "raw": "{\n  \"statistic\": \"count\",\n  \"value\": 3,\n  \"statistic_unit\": \"species\",\n  \"response_unit\": \"Probability of occurrence of invasive species\",\n  \"n\": 2980,\n  \"p\": null,\n  \"evidence_source\": \"C\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 65,
+          "prompt_tokens": 845,
+          "total_tokens": 910,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.456,
+        "prompt": "bd51e14ab917f07db460d683e2c543d6f64c37762ec61cdf9568a42a0da36095"
+      },
+      "interpretation": {
+        "raw": "{\n  \"verdict\": \"Supports\",\n  \"reason\": \"Increasing density of native plants resulted in a significant reduction in the probability of occurrence of three invasive species in sampling locations (n = 2980) in Connecticut lakes: Glossostigma cleistanthum, Myriophyllum heterophyllum, and Najas minor. However, three other invasives were unaffected by native plants, even when growing at high density: Cabomba caroliniana, Myriophyllum spicatum, and Potamogeton crispus. The exact p-value is not provided, but the count of affected species (3) out of the total species (6) suggests a statistically significant result. The R² value is not provided, but the direction of the result is clear and the F-value is not necessary for a count statistic.\"\n  }",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 194,
+          "prompt_tokens": 446,
+          "total_tokens": 640,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 6.468,
+        "prompt": "78bac1b3135666a3a1b97cb4430f0a1a2cb992c8e5e65ed9e7d7dda0d6460f68"
+      }
+    },
+    "gu/growth": {
+      "scope": {
+        "raw": "{\n  \"prediction\": \"Nile tilapia growth decreases with increasing fish species richness.\",\n  \"predictor\": \"fish species richness\",\n  \"response\": \"relative growth of Nile tilapia\",\n  \"sample\": \"Nile tilapia in mesocosms with different species richness\",\n  \"design\": \"experimental\",\n  \"context_source\": \"B\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 75,
+          "prompt_tokens": 1017,
+          "total_tokens": 1092,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.778,
+        "prompt": "d4ba8918b517fd1183be8ebc66757cd2918a8da743a0ca801f7adac22b61c514"
+      },
+      "result": {
+        "raw": "{\n  \"statistic\": \"R2\",\n  \"value\": 0.673,\n  \"statistic_unit\": \"unitless\",\n  \"response_unit\": \"grams\",\n  \"n\": 20,\n  \"p\": \"< 0.001\",\n  \"evidence_source\": \"B\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 70,
+          "prompt_tokens": 1154,
+          "total_tokens": 1224,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.919,
+        "prompt": "999120c7d0a16023b73e210141ec54b8cdaeefeedf8b7b62941720d629d9dc77"
+      },
+      "interpretation": {
+        "raw": "{\n  \"verdict\": \"Supports\",\n  \"reason\": \"The linear regression shows a significant negative relationship between Nile tilapia growth and fish species richness, with an R² value of 0.673, indicating that 67.3% of the variation in Nile tilapia growth can be explained by fish species richness (F = 39.02, P < 0.001).\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 101,
+          "prompt_tokens": 369,
+          "total_tokens": 470,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 3.734,
+        "prompt": "e81dd15e129686dcbc2d46192d3a7709bd7e73f68264301c1aa42c7fff3b31b3"
+      }
+    },
+    "gu/survey": {
+      "scope": {
+        "raw": "{\n  \"prediction\": \"Tilapia catch mass decreases with increasing fish species richness.\",\n  \"predictor\": \"Fish species richness\",\n  \"response\": \"Total catch weight\",\n  \"sample\": \"16 surveys\",\n  \"design\": \"observational\",\n  \"context_source\": \"A\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 64,
+          "prompt_tokens": 865,
+          "total_tokens": 929,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.395,
+        "prompt": "2234c2dcc3311b211928423e3901371481dcbfd2f1f12af22a53face17e2ceff"
+      },
+      "result": {
+        "raw": "{\n  \"statistic\": \"R2\",\n  \"value\": 0.458,\n  \"statistic_unit\": \"unitless\",\n  \"response_unit\": \"grams\",\n  \"n\": 16,\n  \"p\": \"< 0.001\",\n  \"evidence_source\": \"A\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 70,
+          "prompt_tokens": 991,
+          "total_tokens": 1061,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.71,
+        "prompt": "748ac5fc16afcf30c5c4423272b477a41b6e8597bde9e452cba6cef588443714"
+      },
+      "interpretation": {
+        "raw": "{\n  \"verdict\": \"Supports\",\n  \"reason\": \"The total catch of Nile tilapia was negatively related to the number of species in all 16 surveys, with an R² of 0.458, indicating that a higher fish richness is associated with a decrease in tilapia catch weight (F = 11.83, P = 0.004).\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 95,
+          "prompt_tokens": 385,
+          "total_tokens": 480,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 3.532,
+        "prompt": "f7a6b8469dca18992b20c1a2a353214fcff6d6da1abc3b462c8df31e1aa59b67"
+      }
+    },
+    "leprieur/basins": {
+      "scope": {
+        "raw": "{\n  \"prediction\": \"Basins with higher native fish richness will have fewer established non-native species.\",\n  \"predictor\": \"Number of native species\",\n  \"response\": \"Number of non-native fish species\",\n  \"sample\": \"597 basins\",\n  \"design\": \"observational\",\n  \"context_source\": \"C\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 74,
+          "prompt_tokens": 897,
+          "total_tokens": 971,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.721,
+        "prompt": "138713761b510ea01c72cf46a9bc3e89e173d1b34c6a606bcdead2a1b47aecf7"
+      },
+      "result": {
+        "raw": "{\n  \"statistic\": \"rho\",\n  \"value\": -0.034,\n  \"statistic_unit\": \"unitless\",\n  \"response_unit\": \"Number of non-native fish species\",\n  \"n\": 597,\n  \"p\": \"0.400\",\n  \"evidence_source\": \"C\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 74,
+          "prompt_tokens": 1032,
+          "total_tokens": 1106,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 2.967,
+        "prompt": "1ca6ac57404203e87b311cb745b73deddecf866e2fe4944edd9e979464b6069c"
+      },
+      "interpretation": {
+        "raw": "{\n  \"verdict\": \"Neutral\",\n  \"reason\": \"The Spearman rank correlation (rho) between the number of non-native fish species and the number of native species is -0.034, which indicates a weak negative correlation, but the p-value (= 0.400) suggests that the relationship is not statistically significant at the 0.006 level (Bonferroni correction).\"\n}",
+        "finish": "stop",
+        "usage": {
+          "completion_tokens": 100,
+          "prompt_tokens": 493,
+          "total_tokens": 593,
+          "prompt_tokens_details": {
+            "cached_tokens": 0
+          }
+        },
+        "seconds": 3.683,
+        "prompt": "88dff0d143d9a4b2d71bdbb06c4a199ee5fd18b5e40a6a6589ba678152a7aaba"
+      }
+    }
+  },
+  "evidence": {
+    "capers/lakes": {
+      "result": {
+        "n": 63,
+        "statistic_unit": "unitless",
+        "response_unit": null,
+        "evidence_source": "A",
+        "p": "= 0.96",
+        "statistic": "r",
+        "value": 0.006
+      },
+      "changes": {
+        "evidence_source": {
+          "before": "B",
+          "after": "A"
+        }
+      },
+      "context": {},
+      "source": "lakeResult",
+      "focal": [
+        4,
+        6,
+        9
+      ],
+      "additional": []
+    },
+    "capers/plots": {
+      "result": {
+        "n": 60,
+        "statistic_unit": "lakes",
+        "response_unit": null,
+        "evidence_source": "A",
+        "p": null,
+        "statistic": "count",
+        "value": 16
+      },
+      "changes": {},
+      "context": {
+        "positive": 7,
+        "inconclusive": 37
+      },
+      "source": "plots",
+      "focal": [
+        3,
+        98,
+        100
+      ],
+      "additional": [
+        [
+          3,
+          97,
+          101
+        ]
+      ]
+    },
+    "capers/density": {
+      "result": {
+        "n": 2980,
+        "statistic_unit": "species",
+        "response_unit": null,
+        "evidence_source": "A",
+        "p": null,
+        "statistic": "count",
+        "value": 3
+      },
+      "changes": {
+        "response_unit": {
+          "before": "Probability of occurrence of invasive species",
+          "after": null
+        },
+        "evidence_source": {
+          "before": "C",
+          "after": "A"
+        }
+      },
+      "context": {
+        "total_species": 6,
+        "inconclusive": 3
+      },
+      "source": "densityTable",
+      "focal": [
+        7,
+        31,
+        32
+      ],
+      "additional": [
+        [
+          7,
+          31,
+          34
+        ]
+      ]
+    },
+    "gu/growth": {
+      "result": {
+        "n": null,
+        "statistic_unit": "unitless",
+        "response_unit": "g/g",
+        "evidence_source": "B",
+        "p": "< 0.001",
+        "statistic": "R2",
+        "value": 0.673
+      },
+      "changes": {
+        "n": {
+          "before": 20,
+          "after": null
+        },
+        "response_unit": {
+          "before": "grams",
+          "after": "g/g"
+        }
+      },
+      "context": {
+        "F": 39.02
+      },
+      "source": "experimentResults",
+      "focal": [
+        6,
+        21,
+        23
+      ],
+      "additional": [
+        [
+          4,
+          51,
+          52
+        ]
+      ]
+    },
+    "gu/survey": {
+      "result": {
+        "n": 16,
+        "statistic_unit": "unitless",
+        "response_unit": "kg",
+        "evidence_source": "A",
+        "p": "= 0.004",
+        "statistic": "R2",
+        "value": 0.458
+      },
+      "changes": {
+        "response_unit": {
+          "before": "grams",
+          "after": "kg"
+        },
+        "p": {
+          "before": "< 0.001",
+          "after": "= 0.004"
+        }
+      },
+      "context": {
+        "F": 11.83
+      },
+      "source": "surveyResults",
+      "focal": [
+        6,
+        14,
+        16
+      ],
+      "additional": [
+        [
+          5,
+          19,
+          21
+        ]
+      ]
+    },
+    "leprieur/basins": {
+      "result": {
+        "n": 597,
+        "statistic_unit": "unitless",
+        "response_unit": null,
+        "evidence_source": "C",
+        "p": "= 0.400",
+        "statistic": "rho",
+        "value": -0.034
+      },
+      "changes": {
+        "response_unit": {
+          "before": "Number of non-native fish species",
+          "after": null
+        },
+        "p": {
+          "before": "0.400",
+          "after": "= 0.400"
+        }
+      },
+      "context": {
+        "criterion": "p < 0.006"
+      },
+      "source": "table",
+      "focal": [
+        4,
+        59,
+        59
+      ],
+      "additional": [
+        [
+          4,
+          49,
+          50
+        ],
+        [
+          4,
+          60,
+          62
+        ]
+      ]
+    }
+  }
+}
