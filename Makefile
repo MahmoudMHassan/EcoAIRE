@@ -6,8 +6,11 @@ build:
 	$(PYTHON) -m scripts.build_dataset
 check:
 	$(PYTHON) -m scripts.build_dataset --check
+	$(PYTHON) -m experiments.staged.score --check
 verify:
 	$(PYTHON) -m scripts.build_dataset --full --check
+	$(PYTHON) -m experiments.staged.run --verify experiments/staged/run.json
+	$(PYTHON) -m experiments.staged.score --check
 test: test-science test-browser
 test-science:
 	$(PYTHON) -m unittest discover -s tests -v
@@ -16,9 +19,11 @@ test-browser:
 serve:
 	$(PYTHON) -m http.server 8077 --bind 127.0.0.1
 
-.PHONY: pilot-score
+.PHONY: pilot-score staged-score
 pilot-score:
 	@$(PYTHON) -m experiments.pilot.score
+staged-score:
+	@$(PYTHON) -m experiments.staged.score
 
 .PHONY: check-gu
 check-gu:

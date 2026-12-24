@@ -1,7 +1,9 @@
 data/processed/* text eol=lf
 data/studies.js text eol=lf
+data/methods.js text eol=lf
 data/manifest.json text eol=lf
 data/annotations/*.json text eol=lf
 
 experiments/pilot/** text eol=lf
+experiments/staged/** text eol=lf
 scripts/passages.py text eol=lf

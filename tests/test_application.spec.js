@@ -5,6 +5,7 @@ const { pathToFileURL } = require("node:url");
 const fs = require("node:fs");
 const http = require("node:http");
 const data = require("../data/processed/studies.json");
+const reference = require("../experiments/pilot/reference.json");
 
 const path = require("node:path");
 const os = require("node:os");
@@ -43,6 +44,34 @@ async function checkFindings(page, records) {
     assert.equal(visible[i][1], scope);
     assert(visible[i][2].includes(limitation), record.id + ": " + visible[i][2]);
   }
+}
+
+async function checkTraces(page, records) {
+  await page.click('nav [data-open="methods"]');
+  const traces = page.locator("#panel-content .trace");
+  assert.equal(await traces.count(), records.length);
+  for (const [i, record] of records.entries()) {
+    const study = data.studies[i];
+    const trace = traces.nth(i);
+    await trace.locator("summary").press("Enter");
+    const body = await trace.innerText();
+    assert(body.includes(record.H.text) && body.includes(record.E.reason));
+    const target = reference[study.id + "/" + record.id];
+    assert((await trace.locator("caption").innerText()).includes(String(target.value).replace("-", "−")));
+    const plotPages = {lakes: 4, plots: 3, density: 6, growth: 6, survey: 6, basins: 4};
+    assert.equal(await trace.locator("a").first().getAttribute("href"),study.pdf + "#page=" + plotPages[record.id]);
+    assert.equal(await trace.locator("tbody tr").count(), 2);
+    if (record.id === "growth") {
+      const staged = trace.locator("tbody tr").last();
+      assert((await staged.innerText()).includes("0.673"));
+      assert.equal(await staged.locator("span").innerText(), "Contradicts");
+      assert.equal(await staged.locator("td").last().innerText(), "5/9");
+    }
+    assert(await page.locator("#panel-content").evaluate(el=>el.scrollWidth <= el.clientWidth));
+  }
+  await traces.nth(1).getByRole("button",{name:"Inspect the evidence"}).click();
+  assert((await page.innerText(".reason")).includes(records[1].E.reason));
+  await page.keyboard.press("Escape");
 }
 
 async function checkCharts(page, records) {
@@ -131,6 +160,7 @@ async function checkLayouts(page, t) {
         await page.click(".values summary");
         assert(await page.locator("#panel-content").evaluate(el=>el.scrollWidth <= el.clientWidth), "mobile evidence panel overflow");
         await page.keyboard.press("Escape");
+        await checkTraces(page, data.studies.map(study => study.tests.at(-1)));
       }
     }
     t.diagnostic(tab+" widths: "+widths.join(", "));
@@ -219,6 +249,7 @@ test("static explorer", async t => {
       await select("capers",plant.id);
       await select("gu",fish.id);
       await checkFindings(page, [plant, fish, data.studies[2].tests[0]]);
+      await checkTraces(page, [plant, fish, data.studies[2].tests[0]]);
       assert((await page.locator("#status").textContent()).includes(scopes[fish.id][0]));
       for (const [i,record] of [plant,fish,data.studies[2].tests[0]].entries()) {
         const study = data.studies[i];

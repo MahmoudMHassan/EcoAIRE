@@ -1,0 +1,32 @@
+{
+  "capers/lakes": {
+    "question": "Do lakes with more native plant species host fewer invasive species? Find the correlation for total species counts across invaded lakes.",
+    "context": "survey lakes samples transects invasive species recorded total",
+    "evidence": "total richness native invasive species correlated lakes included"
+  },
+  "capers/plots": {
+    "question": "Within each lake, do patches richer in native plants consistently have fewer invasive species? Count lakes with significant negative correlations. Use lakes tested as n.",
+    "context": "correlation within lake samples plots Pearson Bonferroni",
+    "evidence": "native invasive species significantly correlated lakes samples correlation negative positive"
+  },
+  "capers/density": {
+    "question": "Do denser stands of native plants consistently predict lower occurrence across invasive species? Count species with significant declines. Use sampling locations as n.",
+    "context": "native plant density abundance scale samples logistic regression",
+    "evidence": "density native plants probability occurrence invasive species sampling locations significant"
+  },
+  "gu/growth": {
+    "question": "Does Nile tilapia growth decrease with fish species richness? Extract the published linear regression R2 for relative growth.",
+    "context": "relative growth initial final mesocosm richness treatments experiment",
+    "evidence": "relative growth richness Nile tilapia linear regression treatments R2"
+  },
+  "gu/survey": {
+    "question": "Does tilapia catch mass decrease with fish richness? Extract the total catch weight R2 across individual surveys. Exclude ratios and site averages.",
+    "context": "surveys total weight species richness biomass collected fish",
+    "evidence": "total catch Nile tilapia number species all surveys regression R2"
+  },
+  "leprieur/basins": {
+    "question": "Do basins with higher native fish richness have fewer established non-native species after adjustment? Extract the rank correlation testing biotic resistance.",
+    "context": "basins established fish species biotic resistance residuals explanatory variables",
+    "evidence": "biotic resistance hypothesis native species Spearman correlation residuals number Bonferroni"
+  }
+}

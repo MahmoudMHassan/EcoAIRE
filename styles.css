@@ -337,6 +337,14 @@ dialog::backdrop { background: #14303355; }
 .values table { margin-top: 10px; width: 100%; border-collapse: collapse; }
 .values th, .values td { text-align: right; padding: 7px; border-bottom: 1px solid var(--line); }
 .values th:first-child, .values td:first-child { text-align: left; }
+.trace summary { padding-block: 5px; font-size: .94rem; }
+.trace summary:hover { text-decoration: underline; }
+.trace p { font-size: .93rem; }
+.trace caption { text-align: left; padding-block: 8px; font-weight: 620; }
+.trace tbody th { font-weight: 500; }
+.trace td span { display: block; color: var(--muted); margin-top: 2px; }
+.trace td, .trace th { overflow-wrap: anywhere; }
+.trace .see-result { margin-block: 12px 4px; }
 .density-table th, .density-table td { padding: 6px 3px; overflow-wrap: anywhere; }
 .density-table td { white-space: nowrap; }
 .density-table tbody th { font-weight: 400; }

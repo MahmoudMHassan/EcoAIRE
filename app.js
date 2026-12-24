@@ -537,6 +537,37 @@ function paperDetails(study) {
     </section>${workbookNote(study)}`;
 }
 
+function extractionTrace(study) {
+  const test = selected.get(study.id);
+  const trace = extraction[study.id + "/" + test.id];
+  const citations = trace.sources.map(({source, first, last}) => {
+    const page = study.sources[source].page;
+    return outside(study.pdf + "#page=" + page, `PDF p. ${page} · text lines ${first}–${last}`, "citation");
+  });
+  const symbols = {r: "r", rho: "ρ", R2: "R²", count: "Count", percent: "Percent"};
+  const display = (statistic, value) => {
+    if (value == null) return "Missing";
+    return `${symbols[statistic] || "Unspecified"} = ${String(value).replace("-", "−")}`;
+  };
+  const trial = (label, run) => `<tr><th scope="row">${label}</th>
+    <td>${run.incomplete ? "Incomplete" : display(run.statistic, run.value)}
+      ${run.verdict ? `<span>${run.verdict}</span>` : ""}</td>
+    <td>${run.correct}/${trace.fields}</td></tr>`;
+  return `<details class="values trace">
+    <summary>${study.short} · ${test.name}</summary>
+    <p><strong>${test.H.text}</strong></p>
+    <p>${trace.choice}</p>
+    <div class="evidence-links">${citations.join("")}</div>
+    <p><strong>${test.E.verdict}.</strong> ${test.E.reason}</p>
+    <table>
+      <caption>Extraction trial · target ${display(trace.statistic, trace.expected)}</caption>
+      <thead><tr><th scope="col">Qwen</th><th scope="col">Model answer</th><th scope="col">Matches</th></tr></thead>
+      <tbody>${trial("One call", trace.single)}${trial("Three stages", trace.staged)}</tbody>
+    </table>
+    <button class="text-action see-result" data-detail="${study.id}" data-key="E">Inspect the evidence ${icon("next")}</button>
+  </details>`;
+}
+
 function methods() {
   const selection = collection.selection;
   const candidates = selection.distinctByTitleAndYear;
@@ -545,6 +576,13 @@ function methods() {
     <p>For each test we reconstruct a prediction, identify what the researchers measured and ask whether the result points in the predicted direction. We use the paper’s statistical criteria and explain what the design leaves unresolved.</p>
     <p>For example, slower tilapia growth supports a prediction about performance. It cannot tell us whether the fish could establish a population.</p>
     <button class="text-action see-result" data-pick="growth" data-paper-id="gu">Switch to Gu’s growth experiment ${icon("next")}</button>
+  </section>
+  <section class="panel-section">
+    <h3>From paper to plot</h3>
+    <p>We chose the tests and checked the methods, tables and figures. A script reads numbers from selected lines of PDF text, counted from the start of each page. We combine them with our interpretation to build each comparison.</p>
+    <p>In a separate trial, Qwen read excerpts selected by keyword search. We compared one call with three stages covering study design, results and interpretation.</p>
+    <p>The app’s verdict comes from the source review. Matches count agreement on design, statistic, value, statistic unit, response unit, sample size, p-value, citation and verdict.</p>
+    ${studies.map(extractionTrace).join("")}
   </section>
   <section class="panel-section">
     <h3>Choosing the studies</h3>
@@ -559,7 +597,7 @@ function methods() {
     <dl class="field-guide">${Object.entries(dimensions).map(([key, field]) =>
       `<div><dt>${letter(key)}${field.title}</dt><dd>${field.hint}</dd></div>`).join("")}
     </dl>
-    <p>We checked predictions against introductions, variables and settings against methods, and findings against results, tables and figure axes. The record structure draws on the ${outside("https://www.hi-knowledge.org/tools/ORKG", "ORKG ecology templates", "citation")}.</p>
+    <p>We split tests when the predictor, outcome, design or spatial comparison changes. Gu’s two catch measures share the same surveys and biomass question. We keep them together. The record structure draws on the ${outside("https://www.hi-knowledge.org/tools/ORKG", "ORKG ecology templates", "citation")}.</p>
   </section>
   <section class="panel-section">
     <h3>Interpreting the evidence</h3>

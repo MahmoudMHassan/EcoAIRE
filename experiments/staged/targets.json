@@ -1,0 +1,38 @@
+{
+  "capers/lakes": {
+    "result": [4, 6, 9],
+    "context": [3, 89, 92],
+    "check": "Which lakes entered the inventory comparison?",
+    "choice": "Use whole-lake totals in Figure 2C. The results text gives r to three decimal places. The caption rounds it to two. The other panels use plots, means or counties."
+  },
+  "capers/plots": {
+    "result": [3, 98, 100],
+    "context": [3, 17, 21],
+    "check": "Which correlations received the Bonferroni adjustment?",
+    "choice": "Count the signs of the correlations calculated separately in each lake. Pooling 5,644 plots changes the unit of analysis. Subtract the significant counts from 60 to recover the inconclusive group."
+  },
+  "capers/density": {
+    "result": [7, 31, 32],
+    "context": [3, 54, 57],
+    "check": "How did a plot receive its density rank?",
+    "choice": "Read the coefficient p-value beside t in Table 1B for each invader. Count negative estimates with p < 0.05 and check against Figure 3. Panel A asks about native presence."
+  },
+  "gu/growth": {
+    "result": [6, 21, 23],
+    "context": [4, 51, 52],
+    "check": "Which formula defines relative growth?",
+    "choice": "Use the authors’ linear regression for the trend. The ANOVA tests group differences. Dividing mass gained by starting mass gives g/g, consistent with Figure 6. The regression sample size is unclear."
+  },
+  "gu/survey": {
+    "result": [6, 14, 16],
+    "context": [5, 19, 21],
+    "check": "Which unit did the authors report for tilapia catch?",
+    "choice": "Keep the two regressions across 16 surveys together. The model question targets catch mass in Figure 5. Figure 4 divides by all fish caught and log-transforms that share. Figure 3 pools by site."
+  },
+  "leprieur/basins": {
+    "result": [4, 59, 59],
+    "context": [6, 81, 87],
+    "check": "Which covariates entered the resistance model?",
+    "choice": "Use the final resistance row of Table 1 and its Bonferroni footnote. The acceptance row also names native richness, but uses different controls. Only basins with complete data entered this analysis."
+  }
+}

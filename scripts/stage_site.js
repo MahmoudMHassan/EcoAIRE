@@ -3,7 +3,7 @@ const fs = require("node:fs");
 const path = require("node:path");
 
 const files = [
-  "index.html", "styles.css", "app.js", "plots.js", "data/studies.js",
+  "index.html", "styles.css", "app.js", "plots.js", "data/studies.js", "data/methods.js",
   "assets/mark.svg", "assets/lake.webp", "assets/studies.webp",
   "assets/fonts/dm-sans.woff2", "assets/fonts/stix-two-text.woff2",
   "assets/fonts/dm-sans-OFL.txt", "assets/fonts/stix-two-text-OFL.txt"
