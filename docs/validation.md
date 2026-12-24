@@ -10,7 +10,13 @@ GitHub Actions checks archived data and responses for all six cases without down
 
 Run `make verify` to compare two fresh full builds, an offline build from the first extraction and the saved outputs. It writes only to temporary folders. It checks four extraction files, both study data files, and reconstructs the staged experiment's passages and requests using the archived replies. Run `make reproduce` to regenerate the six scientific data files after reviewing changes.
 
-Place the following four unmodified files in `data/raw/`. Follow the publisher links in the [manifest](../data/manifest.json) and save each download with its listed filename. If the journal rejects automated requests, download the PDF through a browser. The manifest records the edition by SHA-256. A changed hash requires checking the source and page locators before updating the record.
+### Download and verify the originals
+
+Run `make download-sources` or `python3 -m scripts.download_sources` from the repository root with Python 3.12. The script uses the standard library and reads the URLs, filenames and SHA-256 hashes from the [manifest](../data/manifest.json). It saves verified downloads to `data/raw/`, checks existing files without network requests and exits unsuccessfully if any source fails. Verified files remain in place for the next run. GitHub Actions uses no live downloads for the source audit.
+
+- **Publisher blocks automation.** Open the reported source URL in your browser. For example, if the [Gu PDF](https://www.kmae-journal.org/articles/kmae/pdf/2014/03/kmae140013.pdf) returns HTTP 403, try the [article page](https://doi.org/10.1051/kmae/2014018) and save the original PDF as `data/raw/gu.pdf`. Avoid printing to PDF, which changes the bytes.
+- **Hash mismatch.** The script discards a mismatched download and leaves any existing local copy untouched. Move an incorrect local copy aside before retrying. If the publisher changed editions, obtain the recorded edition or review the source and page references before updating any hashes.
+- **Resume.** Run `make download-sources && make verify` again. The first command must verify all four files before the second starts. This replays saved responses without running a model.
 
 | Local file | Checks in `make reproduce` |
 |---|---|

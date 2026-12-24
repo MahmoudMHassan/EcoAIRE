@@ -1,10 +1,10 @@
 # EcoAIRE Evidence Explorer
 
-**Can native biodiversity help freshwater communities resist invasion?** Explore six tests across three papers. Compare what each study measured, see why the findings differ and trace a result to the original paper.
+**Can native biodiversity help freshwater communities resist invasion?**
 
-**GitHub Pages** · Publication pending at `https://mahmoudmhassan.github.io/EcoAIRE/`. For now, [run the app locally](#run-and-reproduce) by opening `index.html` after downloading the repository.
+[Open the EcoAIRE Evidence Explorer on GitHub Pages](https://mahmoudmhassan.github.io/EcoAIRE/) to compare six tests across three papers. See how each study measured resistance, explore why the findings differ and trace each result to the published evidence.
 
-[Walkthrough](#try-the-comparison) · [Methodology](#methodology) · [Trace a result](#trace-a-value) · [Publications](#publications) · [Reproduce](#run-and-reproduce) · [Extraction trials](#extraction-trials) · [AI disclosure](#ai-assistance)
+[Walkthrough](#try-the-comparison) · [Methodology](#methodology) · [Trace a result](#trace-a-value) · [Publications](#publications) · [Reproduce](#run-and-reproduce) · [Extraction trials](experiments/README.md) · [AI disclosure](#ai-assistance)
 
 ![Study comparison showing native plants in lakes, a tilapia growth experiment and fish establishment in river basins](screenshots/comparison.png)
 
@@ -19,7 +19,7 @@ Each verdict names the specific outcome and shows a limit on its interpretation.
 
 On narrow screens, use **Compare by** in **Study comparison** to choose Hypothesis, Measures, Context or Evidence to inspect all three papers. Use Tab to move between controls, arrow keys to switch tabs, Enter to open a finding and Escape to return. Copy the address to share the selected view and tests.
 
-<details>
+<details open>
 <summary>Evidence panel and hypothesis graph screenshots</summary>
 
 ![Gu’s evidence panel showing the verdict rationale, limitations, original excerpt and reported growth means](screenshots/evidence-detail.png)
@@ -91,9 +91,15 @@ make check
 make test
 ```
 
-All three PDFs stay local in `data/raw/`. We could not confirm redistribution permission for the full set, so GitHub Actions uses the same archived evidence for every paper. For a full audit, obtain all three PDFs and the workbook using the [source instructions](docs/validation.md#source-audit) and run `make verify`.
+All three PDFs stay local in `data/raw/`. We could not confirm redistribution permission for the full set, so GitHub Actions uses the same archived evidence for every paper. After setup, download and verify the four originals, then replay the full audit with the archived model replies.
 
-These checks work offline after setup. To use an existing Chrome installation, set `CHROME_PATH` to its executable. Run `make serve` for the local server. The app uses no API key.
+```sh
+make download-sources && make verify
+```
+
+The downloader checks SHA-256 against the [manifest](data/manifest.json) and reuses matching files. If a publisher blocks automatic downloads, follow the [manual fallback](docs/validation.md#download-and-verify-the-originals) and rerun the command.
+
+Once the originals are in place, the verification checks work offline. To use an existing Chrome installation, set `CHROME_PATH` to its executable. Run `make serve` for the local server. The app uses no API key.
 
 | Goal | Command | Inputs |
 |---|---|---|
@@ -123,24 +129,10 @@ These checks work offline after setup. To use an existing Chrome installation, s
 
 ### Validation
 
-Local checks for dataset **1.3.0** passed all 40 Python tests and the Chromium suite. The browser suite exercises all six study combinations and checks four views at 29 widths from 320 to 1,920 px. Full and offline builds produced byte-identical app data. These checks cover transcription, consistency and interface behavior. Independent scientific review remains pending. See the [validation protocol](docs/validation.md) for scope and limitations.
-
-## Extraction trials
-
-[Phi-3 Mini compatibility trial](experiments/staged/README.md#phi-3-mini-compatibility-trial) · [Same source corrections across models](experiments/staged/README.md#comparing-the-same-source-corrections)
-
-**Source validation.** We repeated the Qwen and Mistral pipeline with analysis-specific PDF checks and a narrower interpretation prompt. Nine Python corrections raised field agreement from 42/54 to 51/54. Mistral reproduced both Gu regressions correctly in its explanations. Verdict agreement remained 4/6, with both disagreements in Capers. These checks use previously selected passages and do not establish performance on unseen papers. [Comparison and explanations](experiments/staged/validated.md) · [Validation method](experiments/staged/README.md#source-validation)
-
-**Qwen extraction and Mistral interpretation.** In 18 fresh calls the hybrid matched 42/54 fields, compared with 40 for staged Qwen2.5 7B and 36 for staged Mistral 7B v0.3. All six numerical targets matched. Mistral alone matched five verdicts and the hybrid matched four. For Gu’s growth experiment the hybrid returned the expected verdict but cited a different regression in its explanation. [Comparison](experiments/staged/hybrid.md) · [Methods and error review](experiments/staged/README.md#hybrid-experiment)
-
-**Four identified Windows checkpoints.** We ran 96 calls using Llama 3.2 3B, Mistral 7B Instruct v0.3 and Qwen2.5 Instruct at 1.5B and 7B, all Q4_K_M. Staged Qwen2.5 7B matched all six target values and 40/54 fields. Three interpretations reached the output limit. Staged Mistral matched five verdicts out of six. No record matched all nine fields. [Four-model comparison](experiments/staged/checkpoints.md) · [Reproduction steps](experiments/staged/README.md#four-identified-q4_k_m-checkpoints)
-
-**Earlier Windows comparison.** Across 72 calls on three installed Unsloth Studio models, `qwen3.8:latest` with reasoning disabled recovered all six target values in both conditions. One call matched 45/54 fields and three stages matched 42/54. Both overinterpreted the 16 negative associations in Capers. The tasks were known in advance and the model tags may change. [Scores and replies](experiments/staged/windows.md) · [Setup and limitations](experiments/staged/README.md#repeat-on-windows-with-unsloth-studio)
-
-**Staged extraction.** Keyword search found all six target results and three of six additional context passages. Qwen received the same excerpts in a single request and in three stages covering scope, results and interpretation. Staging raised field agreement from **17/54 to 22/54** but reduced verdict agreement from **4/6 to 1/6**. For Gu’s growth experiment it recovered R² = 0.673 and reversed the verdict. One single-call response hit the token limit. Neither strategy matched all nine fields for any test. [Results by test](experiments/staged/results.md) · [Protocol, error review and reuse](experiments/staged/README.md)
-
-**Earlier prompting pilot.** With hand-selected passages, adding one example filled more expected fields (48/50 versus 40/50) but matched fewer fields overall (26/54 versus 30/54). The two trials use different questions, fields and inputs. Compare strategies within each trial. Run `make pilot-score` and `make staged-score` to replay them offline. [Pilot](experiments/pilot/README.md) · [Pilot results](experiments/pilot/results.md) · [Error review](experiments/pilot/review.md)
+Local checks for dataset **1.3.0** passed the Python tests and the Chromium suite. The browser suite exercises all six study combinations and checks four views at 29 widths from 320 to 1,920 px. Full and offline builds produced byte-identical app data. These checks cover transcription, consistency and interface behavior. Independent scientific review remains pending. See the [validation protocol](docs/validation.md) for scope and limitations.
 
 ## AI assistance
 
-OpenAI Codex (GPT-6) assisted with planning, workbook screening, paper selection, extraction, source checks, scientific interpretation, application code, testing and documentation. OpenAI image generation supplied the landscape and study illustrations. The original trials used local Qwen2.5-1.5B-Instruct. Windows trials used Llama 3.2, Mistral v0.3, Qwen2.5 and the installed qwen and qwen3.8 tags. Codex assisted with protocol design, scoring code and disagreement review. The app reads fixed data locally. Its scientific judgments come from the AI-assisted annotations and remain open to independent review.
+OpenAI Codex (GPT-6) assisted with planning, workbook screening, paper selection, extraction, source checks, scientific interpretation, code, testing and documentation. OpenAI image generation supplied the landscape and study illustrations. We also [tested open-weight models](experiments/README.md) to see how reliably they could extract and interpret evidence from the three papers.
+
+We reviewed and checked all AI-assisted outputs. For the scientific records, we checked reported values, units and citations against the papers and [documented disagreements](data/annotations/review.md). The explorer displays the reviewed records. Its scientific judgments remain open to domain expert reviews.

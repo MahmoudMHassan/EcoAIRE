@@ -1,5 +1,7 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
-.PHONY: reproduce build check verify test test-science test-browser serve
+.PHONY: download-sources reproduce build check verify test test-science test-browser serve
+download-sources:
+	$(PYTHON) -m scripts.download_sources
 reproduce:
 	$(PYTHON) -m scripts.build_dataset --full
 build:
