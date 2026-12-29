@@ -23,18 +23,18 @@ jobs:
       site: ${{ steps.deploy.outputs.page_url }}
     steps:
       - id: deploy
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5
   smoke:
     needs: publish
     # Match the Playwright runner used to validate the staged site.
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - uses: pnpm/action-setup@v4
+      - uses: pnpm/action-setup@v6
         with:
           version: 10
       - run: pnpm install --frozen-lockfile
@@ -45,7 +45,7 @@ jobs:
           make test-browser
         env:
           SITE_URL: ${{ needs.publish.outputs.site }}
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         if: failure()
         with:
           name: hosted-browser-diagnostics
