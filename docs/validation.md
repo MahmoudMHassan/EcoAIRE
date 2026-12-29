@@ -2,13 +2,27 @@
 
 The application uses curated records. The pipeline rebuilds the display from these decisions. It cannot independently reproduce each paper’s analysis from raw observations.
 
+## Public verification
+
+The [repository and README](https://github.com/MahmoudMHassan/EcoAIRE) and the [live explorer](https://mahmoudmhassan.github.io/EcoAIRE/) opened without signing in. All four desktop screenshots appeared directly in the README. The walkthrough worked in Chromium at desktop and phone widths, including the highlighted excerpts, the change from growth to establishment and the catch example. The JSON-LD download contained all six tests.
+
+The [validation workflow](../.github/workflows/validate.yml) checks the saved evidence, runs the scientific tests and exercises a staged copy of the site. The [Pages workflow](../.github/workflows/deploy.yml) publishes those tested files and repeats the browser checks against the public URL. Both workflows passed. Every hosted file matched its staged copy byte for byte.
+
+To repeat the hosted check after [setup](../README.md#rebuild-and-test), run this command from the repository root with the same files as the published site.
+
+```sh
+SITE_URL=https://mahmoudmhassan.github.io/EcoAIRE/ make test-browser
+```
+
+The hosted check covers the explorer and its own assets. Publisher access can vary. The explorer includes the cited excerpts and page references so readers can inspect the evidence even when a publisher blocks a PDF request. The [scientific review](../data/annotations/review.md) describes how the judgments were made and where uncertainty remains.
+
 ## Source audit
 
 We save the original editions locally so we can reproduce page references, numerical extraction and model prompts even if a publisher changes its download. We keep all three PDFs out of Git and the Pages site. [Leprieur et al.](https://doi.org/10.1371/journal.pbio.0060028) allow redistribution with attribution. We could not confirm equivalent permission for the [Capers article](https://esa.org/publications/our-policies/reusing-esa-journal-material/) or the [2014 Gu edition](https://doi.org/10.1051/kmae/2014018). Keeping the set together gives every paper the same verification process.
 
 GitHub Actions checks archived data and responses for all six cases without downloading any papers. The Studio cache test uses passage fingerprints as stand-ins for text to test saving, resuming and rejecting a different model. Only the full audit reconstructs the original prompts and checks their hashes against the archived calls. A missing or mismatched source fails the full audit.
 
-Run `make verify` to compare two fresh full builds, an offline build from the first extraction and the saved outputs. It writes only to temporary folders. It checks four extraction files, both study data files, and reconstructs the staged experiment's passages and requests using the archived replies. Run `make reproduce` to regenerate the six scientific data files after reviewing changes.
+For dataset **1.3.1**, two builds from the original sources and an offline build from saved extracts produced identical app data. `make verify` repeats the comparison in temporary directories, checks the four extraction files and the JSON, JSON-LD and JavaScript outputs, and reconstructs the staged experiment’s passages and requests from the archived replies. `make reproduce` regenerates the extracts and app data from the originals.
 
 ### Download and verify the originals
 
@@ -46,11 +60,10 @@ Start with the [local review worksheet](../experiments/staged/README.md#review-a
 
 ## Offline checks
 
-- `make check` validates the [screening record](../data/processed/screening.json) and rebuilds both app data files in a temporary directory. CI uses this check before the browser tests. A mismatch leaves the saved files untouched.
+- `make check` validates the [screening record](../data/processed/screening.json) and rebuilds the JSON, JSON-LD and JavaScript outputs in a temporary directory. CI uses this check before the browser tests. A mismatch leaves the saved files untouched.
 - The screening record stores SHA-256 hashes of the manifest, selection decisions, candidate CSV, extracted results and source locations. These detect drift since the last full audit. Anyone with write access could replace both the files and hashes. Use `make verify` with the original inputs to check the extraction itself.
 - If an input changed, inspect the diff before regenerating. For a replacement PDF, compare its edition, corrections, first-page title, page numbering, table rows and figures before updating the manifest. Each cited phrase must occur exactly once on its specified page. Inspect missing or ambiguous matches visually. The source records retain short anchors, source notes and four short excerpts. The full audit checks each excerpt on its cited page with exact case and punctuation after normalizing whitespace and expanding the ﬁ ligature. The remaining two evidence panels display Table 1 entries from the checked numerical records.
-
-- `make build` regenerates the JSON and JavaScript from committed extracts and [reviewed annotations](../data/annotations/records.json). Raw-file verification is skipped in this mode.
+- `make build` regenerates the JSON, JSON-LD and JavaScript from saved extracts and [reviewed annotations](../data/annotations/records.json). Raw-file verification is skipped in this mode.
 - `make test` runs the [scientific tests](../tests/test_evidence.py) and [browser suite](../tests/test_application.spec.js). Each damaged fixture should fail for its stated reason. Checks include sign reversal, the wrong analytical sample, confusion between acceptance and resistance, incorrect units and unjustified causal labels.
 - For Gu, the regression through the five rounded means yields R² ≈ 0.863. The authors report 0.673 for their original regression. The plot displays the authors’ statistic. The independent arithmetic check uses the two survey F statistics and residual degrees of freedom to verify the reported R² values.
 - The browser suite opens a local file, then a project subpath. It checks all six test combinations, citations, accessible keyboard interactions, history, sample comparisons, the downloaded JSON and horizontal overflow at 29 widths. Failure traces are saved under `test-results/`.
@@ -62,7 +75,7 @@ Start with the [local review worksheet](../experiments/staged/README.md#review-a
 | Passed | The command completed successfully for the inputs and environment tested. |
 | Failed | A mismatch or unexpected error stopped the check. Inspect the reported field, source or file before regenerating anything. |
 | Skipped | The check did not run. Offline CI skips original PDFs and the workbook. The hosted check runs only after a manual deployment. |
-| Manually reviewed | A reader inspected the source or interpretation. Record who performed the review, including AI assistance, in the [review log](../data/annotations/review.md). Independent review is pending. |
+| Manually reviewed | A reader inspected the source or interpretation. The [review log](../data/annotations/review.md) identifies the role of AI assistance and the limits of the review. |
 
 ### Scientific controls
 
@@ -92,12 +105,6 @@ The graph check compares predictions, context, measurements, values and verdicts
 `make staged-score` prints the [retrieval and extraction report](../experiments/staged/results.md). `make check` verifies that the saved run, plan, program versions, source identifiers and reference produce the archived report and the browser’s trial summary. With the PDFs, `make verify` also rebuilds the exact inputs of each call. To regenerate the report and `data/methods.js` from the archived run after editing their presentation, use `.venv/bin/python -m experiments.staged.score --write`.
 
 `make pilot-score` prints the [paired report](../experiments/pilot/results.md). The scientific suite replays the archived responses with the frozen reference, verifies the full report and exercises deliberate scoring errors. No inference package, model download or API call is part of CI. [Pilot limitations](../experiments/pilot/README.md) apply separately from the evidence checks.
-
-## Release status
-
-Local full-source and offline checks were exercised for data version 1.3.1. [Independent scientific review](../data/annotations/review.md) and signed-out public verification remain pending. A passing offline run says nothing about reachability of external publishers.
-
-The [validation workflow](../.github/workflows/validate.yml) checks saved outputs and runs scientific tests before the browser job. The [manual Pages workflow](../.github/workflows/deploy.yml) on main deploys the exact directory that passed browser testing. A separate read-only job checks the published URL. A failed hosted check needs attention because deployment has already occurred. Record the release commit and the local `make verify` result separately. The [previous GitHub validation run](https://github.com/MahmoudMHassan/EcoAIRE/actions/runs/50107420611) passed at `321beab`. The updated candidate still needs its own remote validation and a hosted check. To restore a previous release, revert the problematic changes on main, validate the restored version and rerun the workflow.
 
 ## Publication highlights
 

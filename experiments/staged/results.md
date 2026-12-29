@@ -1,6 +1,6 @@
 # Can Qwen recover the result behind each comparison?
 
-One combined request and three successive requests received the same excerpts per test. The reference is the AI-assisted EcoAIRE 1.3.0 dataset. Independent review is pending.
+One combined request and three successive requests received the same excerpts per test. The scores measure agreement with the AI-assisted EcoAIRE 1.3.0 dataset, which has no independent scientific review.
 
 ## Retrieval
 

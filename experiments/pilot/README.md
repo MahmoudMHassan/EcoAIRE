@@ -1,6 +1,6 @@
 # Does one example help extract freshwater evidence?
 
-This exploratory pilot compares two prompts on six targeted questions from three papers. The reference is a frozen projection of the AI-assisted [v1.3.0 records](../../data/processed/studies.json). Independent scientific review remains pending. Keep these results separate from the app’s scientific judgments.
+This exploratory pilot compares two prompts on six targeted questions from three papers. The [scoring reference](reference.json) uses selected fields from the frozen [v1.3.0 records](studies-1.3.0.json). These AI-assisted judgments have no independent scientific assessment. Scores measure agreement with those records.
 
 [Scores and every disagreement](results.md) · [Error review](review.md) · [Raw responses](outputs/) · [Evaluation targets](reference.json)
 
@@ -33,14 +33,16 @@ For Capers, the two summaries target counts of negative within-lake correlations
 
 ## Optional fresh local run
 
-Use the three original PDFs in [data/raw](../../docs/validation.md#source-audit), the exact [model revision](model.json) and Python 3.12. The tested Linux setup compiled the runtime from source with a C++ compiler and OpenMP. Two prebuilt wheels failed to load against the local C library before any evaluation call. The working environment uses llama-cpp-python 0.3.16. Model weights require about 1.12 GB on disk. Inference uses local CPU time and electricity with no API charges. The table at the end of the report records tokens and elapsed inference time excluding setup.
+Use the three original PDFs in [data/raw](../../docs/validation.md#source-audit), the weights specified in the [model manifest](model.json) and Python 3.12. The tested Linux setup compiled the runtime from source with a C++ compiler and OpenMP. Two prebuilt wheels failed to load against the local C library before any evaluation call. The working environment uses llama-cpp-python 0.3.16. Model weights require about 1.12 GB on disk. Inference uses local CPU time and electricity with no API charges. The table at the end of the report records tokens and elapsed inference time excluding setup.
 
 ```sh
 python3 -m venv data/raw/pilot-env
 CMAKE_BUILD_PARALLEL_LEVEL=6 CMAKE_ARGS="-DGGML_NATIVE=OFF -DGGML_AVX2=ON -DGGML_OPENMP=ON -DLLAMA_CURL=OFF" \
   data/raw/pilot-env/bin/python -m pip install --no-binary llama-cpp-python -r experiments/pilot/requirements.txt
 mkdir -p data/raw/models
-curl -fL 'https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct-GGUF/resolve/91cad51170dc346986eccefdc2dd33a9da36ead9/qwen2.5-1.5b-instruct-q4_k_m.gguf' -o data/raw/models/qwen.gguf
+model_url=$(python3 -c 'import json, sys
+print("https://huggingface.co/{repo}/resolve/{revision}/{file}".format(**json.load(sys.stdin)))' < experiments/pilot/model.json)
+curl -fL "$model_url" -o data/raw/models/qwen.gguf
 data/raw/pilot-env/bin/python -m experiments.pilot.infer data/raw/pilot-rerun
 .venv/bin/python -m experiments.pilot.score --outputs data/raw/pilot-rerun
 ```

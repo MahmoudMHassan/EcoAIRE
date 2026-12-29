@@ -1,7 +1,8 @@
 /BACKLOG.md
 /TIB_EcoAIRE*pdf
-/Hi-K_Enemy_release.xlsx
 /data/raw/
+/.agents/
+/.codex/
 .env*
 .venv/
 __pycache__/

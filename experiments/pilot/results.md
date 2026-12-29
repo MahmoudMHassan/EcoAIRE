@@ -1,6 +1,6 @@
 # Paired extraction scores
 
-Exploratory comparison against six AI-assisted records. Independent sign-off is pending.
+This exploratory comparison measures agreement with six AI-assisted records that lack independent scientific review.
 Each pair shows **zero-shot / one-shot** as separate fractions. A dash means no eligible fields.
 Counts include correct nulls. Missed, unsupported and invalid count errors. Lower is better for these three.
 

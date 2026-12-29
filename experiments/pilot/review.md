@@ -6,7 +6,7 @@ One-shot returned Supports on all six tasks, the verdict in the example. Only tw
 
 ## Disagreement review
 
-OpenAI Codex compared the saved outputs with the supplied passages and the [reviewed scientific decisions](../../data/annotations/review.md). This is an AI-assisted error analysis. Independent human adjudication remains pending.
+OpenAI Codex compared the saved outputs with the supplied passages and the [reviewed scientific decisions](../../data/annotations/review.md). This error analysis used AI assistance and had no independent human adjudication.
 
 | Task | Check against the paper | What went wrong |
 |---|---|---|
@@ -21,4 +21,4 @@ OpenAI Codex compared the saved outputs with the supplied passages and the [revi
 
 All 12 outputs satisfied the constrained schema. Structural checks alone caught none of the 52 field disagreements. Comparison with the frozen reference flagged every difference listed in the [report](results.md). Several are formatting errors, including omitted equality signs. Others change the scientific meaning. A matching numeral can receive credit even with an incorrect unit. The per-field score must be read with the complete-record count.
 
-Keep the curated records in the application. Check the population, statistic, sign, units, p-value operator and citation together before accepting a candidate extraction. For a follow-up, independently adjudicate the targets and test multiple balanced demonstrations on fresh papers. Retain the null cases and nearby competing rows. Treat the observed differences as case findings for this specific local model and task design.
+The application uses the curated records. A reliable extraction has to identify the population, statistic, sign, units, p-value operator and citation together. This pilot used one demonstration and six known cases, including missing values and competing table rows. Its results cannot establish how other examples or unseen papers would affect performance.

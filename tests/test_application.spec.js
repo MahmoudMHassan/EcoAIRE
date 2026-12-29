@@ -305,7 +305,8 @@ test("static explorer", async t => {
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:"screenshots/comparison.png",fullPage:true});
     await page.click('#view [data-detail="gu"][data-key="E"]');
-    await page.locator("dialog[open]").screenshot({path:"screenshots/evidence-detail.png",animations:"disabled"});
+    await page.locator("dialog[open]").waitFor();
+    await page.screenshot({path:"screenshots/evidence-detail.png",animations:"disabled"});
     await page.keyboard.press("Escape");
   }
   await page.locator("#view .matrix").waitFor();
@@ -416,7 +417,8 @@ test("static explorer", async t => {
       await page.keyboard.press("ArrowRight");
       assert.equal(await page.getAttribute("#differences","aria-selected"),"true");
       if (process.env.CAPTURE_SCREENSHOTS && plant.id==="lakes" && fish.id==="growth") {
-        await page.locator(".sensitivity").screenshot({path:"screenshots/key-differences.png",animations:"disabled"});
+        await page.evaluate(() => window.scrollTo(0, 0));
+        await page.screenshot({path:"screenshots/key-differences.png",animations:"disabled"});
       }
       const [c,g,l] = data.studies.map(s=>s.pdf+"#page=");
       assert.deepEqual(await page.locator(".insights a").evaluateAll(links=>links.map(a=>a.href)), [

@@ -1,16 +1,8 @@
 # Scientific review of the six focal tests
 
-## Scope clarification · dataset 1.3.1
+## Scope of the review
 
-Gu measured growth for two weeks after stocking across five richness levels and seven species combinations (07p4 and 07p6). Leprieur measured established species counts directly (Table 1). Those counts provide indirect evidence for establishment per introduction because the number of attempts is unknown. All six verdicts and numerical results remain unchanged. Independent review remains pending.
-
-The [current records](../processed/studies.json) have SHA-256 `7cf00ca481f6f833aded3c2e17ff5881e03e83de5209223b670d1fb94826d9de`. The staged scorer verifies the original trial file against the frozen hash and compares the current evaluation fields with the original reference.
-
-## Release review · dataset 1.3.0
-
-**AI-assisted source and interpretation review complete · 17 December 2026. Independent scientific sign-off pending for all six tests.** OpenAI Codex rechecked the four fields of each record against the [source editions](../manifest.json). The original review covered version 1.2.0. The release review includes the evidence display and survey figure checks. All six judgments stand.
-
-The [original trial dataset](../../experiments/pilot/studies-1.3.0.json) has SHA-256 `b3daefdeb7b51fbda83ebf424849e608d201f54e548d956fee5ee8b0642b9cf9`. This is also the dataset used by the frozen extraction pilot. Recheck affected records if the data, source editions or displayed interpretation change.
+OpenAI Codex checked each prediction, measurement, context and result against the [source editions](../manifest.json). The review covered the six judgments, the evidence displayed in the explorer and Gu’s survey figures. **None of the six judgments has received independent scientific review.** The checks below explain what supports each judgment and what each study leaves open.
 
 | Test | Judgment and scope | Main unresolved question |
 |---|---|---|
@@ -33,27 +25,32 @@ All six predictions are reconstructions. The workbook annotations refer to publi
 
 ## Gu et al. (2014)
 
-**Growth · Supports · 07p3–6 and 07p8–9, PDF 3–6 and 8–9.** All assemblages contained tilapia. One to five total species correspond to zero to four native companions. The two-week ratio and Figure 6 support g/g despite the results prose using grams. The ± type remains unspecified for the growth means. Figure 2 labels a separate catch measure. The omnibus ANOVA F(4, 16) = 25.56 tests group differences. Direction comes from the declining regression in Figure 6 (F = 39.02, R² = 0.673). Both report p < 0.001.
+**Growth · Supports · 07p3–6 and 07p8–9, PDF 3–6 and 8–9.** Gu measured growth for two weeks after stocking across five richness levels and seven species combinations. All assemblages contained tilapia, so the experiment cannot test establishment. One to five total species correspond to zero to four native companions. The two-week ratio and Figure 6 support g/g despite the results prose using grams. The ± type remains unspecified for the growth means. Figure 2 labels a separate catch measure. The omnibus ANOVA F(4, 16) = 25.56 tests group differences. Direction comes from the declining regression in Figure 6 (F = 39.02, R² = 0.673). Both report p < 0.001.
 
 Seven combinations with three reported replicates imply 21 nominal observations, consistent with the ANOVA degrees of freedom. The methods describe seven tanks with three compartments each and averaging by mesocosm. The allocation and dependence of replicates remain unclear. Do not treat 21 as the number of independent tanks. Species identity also changes. Support applies to growth under these treatments.
 
 **Survey · Supports · 07p3–7 and 07p9, PDF 3–7 and 9.** The 16 two-day surveys include repeated visits to five sites. Keep the two regressions together. Figure 4 uses the natural log of tilapia mass divided by all fish mass (R² = 0.798, p < 0.001). Figure 5 uses kilograms of tilapia (R² = 0.458, p = 0.004). Both slopes descend. R² alone has no sign. Hybrids count as tilapia. The five-site Figure 3 is a different aggregation. Native-only filtering and adjustment for repeated sites are unclear. Catch is a proxy for biomass.
 
-**Figure consistency check · 17 December 2026.** The [AI-assisted marker check](../../docs/gu-figures.md) recovers both survey trends within 0.001 of reported R². Figure 3 concerns five sites. Its plotted slope differs in sign from a calculation using ratios of the printed mean catches. The aggregation remains unresolved. We exclude that comparison from the verdict and retain the original survey findings. Independent review remains pending.
+**Figure consistency check · 17 December 2026.** The [AI-assisted marker check](../../docs/gu-figures.md) recovers both survey trends within 0.001 of reported R². Figure 3 concerns five sites. Its plotted slope differs in sign from a calculation using ratios of the printed mean catches. The aggregation remains unresolved. Only the survey results from Figures 4 and 5 inform the verdict.
 
 ## Leprieur et al. (2008)
 
-**Basins · Neutral · pp. 404–409, PDF 1–6.** The paper maps 1,055 basins. Table 1 uses 597 with complete covariates. The final row correlates native richness with residual established non-native counts after environmental and human adjustments. Spearman ρ = −0.034, p = 0.400 fails the table’s Bonferroni criterion of p < 0.006. The acceptance row (ρ = 0.093, p = 0.062) uses different controls. The workbook’s Questioned label is compatible with a lack of support. The result gives little evidence for either direction and cannot resolve local competition. The [correction](../../docs/validation.md#source-audit) concerns Dataset S1.
+**Basins · Neutral · pp. 404–409, PDF 1–6.** The paper maps 1,055 basins. Table 1 uses 597 with complete covariates. The final row correlates native richness with residual established non-native counts after environmental and human adjustments. Spearman ρ = −0.034, p = 0.400 fails the table’s Bonferroni criterion of p < 0.006. The acceptance row (ρ = 0.093, p = 0.062) uses different controls. The workbook’s Questioned label is compatible with a lack of support. The result gives little evidence for either direction and cannot resolve local competition. The counts measure established species directly. They provide only indirect evidence for the probability of establishment per introduction because the number of attempts is unknown. The [correction](../../docs/validation.md#source-audit) concerns Dataset S1.
 
-## Evidence display in version 1.3.0
+## Data sources and review history
 
-OpenAI Codex, 17 December 2026. Each record now carries an interpretation in `E.reason` and a source key in `E.primarySource`. The two richness comparisons in Capers and both Gu records use short excerpts checked against the original PDFs. The density example uses the Najas minor coefficient and its first p column in Table 1B. The basin comparison uses the final row of Table 1. The slider in Key differences uses hypothetical catch weights to explain the denominator and contributes no data to either regression. No scientific verdict changed.
+The [current records](../processed/studies.json) clarify the scope of Gu’s growth experiment and Leprieur’s basin counts. The six verdicts and numerical results match the [frozen pilot dataset](../../experiments/pilot/studies-1.3.0.json). The staged scorer verifies the archived file against its checksum and compares the scored fields in the current dataset with the original reference.
 
-## Extraction audit · 21 December 2026
+| Dataset | Use | SHA-256 checksum |
+|---|---|---|
+| 1.3.1 | Explorer | `7cf00ca481f6f833aded3c2e17ff5881e03e83de5209223b670d1fb94826d9de` |
+| 1.3.0 | Extraction trial | `b3daefdeb7b51fbda83ebf424849e608d201f54e548d956fee5ee8b0642b9cf9` |
 
-OpenAI Codex re-extracted the numerical fields from the three local PDF editions and compared the assembled collection with the release hash above. The [nine source passages](../processed/results.json) feed all six plots and the comparison rows. The [source checks](../../scripts/extract_sources.py) use a separate layout-preserving text pass. The original paper-level labels and test judgments predate the [paired extraction trial](../../experiments/staged/).
+**Evidence display · 17 December 2026.** OpenAI Codex rechecked the four fields in version 1.3.0 after the initial review of version 1.2.0. Each record carries an interpretation in `E.reason` and a source key in `E.primarySource`. The two richness comparisons in Capers and both Gu records use short excerpts checked against the original PDFs. The density example uses the Najas minor coefficient and its first p column in Table 1B. The basin comparison uses the final row of Table 1. The slider in Key differences uses hypothetical catch weights to explain the denominator and contributes no data to either regression. No scientific verdict changed.
 
-The visual check covered Capers’ Figure 2C, Table 1B and Figure 3, Gu’s Figures 4–6 and Leprieur’s Table 1. It confirmed the rounding of the lake correlation, the three marked density declines, the distinct response units and negative slopes in Gu, and the negative sign and adjusted criterion in Leprieur. The growth sample size, possible dependence between observations and Gu’s five-site discrepancy remain unresolved. This was an AI-assisted check. Independent review is pending.
+**Extraction audit · 21 December 2026.** OpenAI Codex re-extracted the numerical fields from the three local PDF editions and checked the assembled collection against the checksum for version 1.3.0. The [nine source passages](../processed/results.json) feed all six plots and the comparison rows. The [source checks](../../scripts/extract_sources.py) use a separate layout-preserving text pass. The original paper-level labels and test judgments predate the [paired extraction trial](../../experiments/staged/).
+
+The visual check covered Capers’ Figure 2C, Table 1B and Figure 3, Gu’s Figures 4–6 and Leprieur’s Table 1. It confirmed the rounding of the lake correlation, the three marked density declines, the distinct response units and negative slopes in Gu, and the negative sign and adjusted criterion in Leprieur. The growth sample size, possible dependence between observations and Gu’s five-site discrepancy remain unresolved.
 
 ## Independent review procedure
 

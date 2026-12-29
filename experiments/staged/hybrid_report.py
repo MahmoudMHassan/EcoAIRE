@@ -59,7 +59,7 @@ def render(record):
     lines += ["", "## Hybrid field agreement", ""]
     for field in next(iter(rows.values()))["expected"]:
         lines.append(f"- {field} {sum(row['Hybrid']['matches'][field] for row in rows.values())}/6")
-    lines += ["", "The reference is AI-assisted and awaits independent review. The six cases share data, "
+    lines += ["", "The reference uses AI-assisted judgments without independent scientific review. The six cases share data, "
               "and model selection used earlier results on these same cases. No free-text rationale receives a score.",
               "", "[Recorded calls and flags](hybrid.json) · [Protocol](README.md#hybrid-experiment)"]
     return "\n".join(lines) + "\n"

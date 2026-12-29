@@ -26,7 +26,7 @@ Run `make check-gu` offline to replay the [marker readings and calculations](../
    printf '%s\n' "$images"
    ```
 
-3. Inspect the centers of the open circles in original image pixels, measured from the top left. Ignore the printed fit lines. Compare against `PIXELS`. Codex read the centers manually during the AI-assisted review. Independent verification is pending.
+3. Inspect the centers of the open circles in original image pixels, measured from the top left. Ignore the printed fit lines. Compare against `PIXELS`. Codex estimated these positions visually. No second reader independently checked the coordinates.
 4. The script maps two labeled ticks per axis to linear coordinates and reverses the downward image y-axis. It uses unrounded coordinates for simple linear fits with an intercept. Only the comparison of the two survey richness distributions rounds x to whole species. Matching distributions do not identify individual surveys.
 5. The checks require distinct markers, the expected counts, a negative slope and absolute R² differences at most 0.001. This tolerance was chosen after reading these figures to accommodate pixel placement and printed rounding. It is a regression check for this transcription, without inferential significance. Dropping each marker in turn preserves the negative slope. This sensitivity check cannot account for repeated sites or recover original observations.
 

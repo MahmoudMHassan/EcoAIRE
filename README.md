@@ -1,37 +1,32 @@
 # EcoAIRE Evidence Explorer
 
-**Can native biodiversity help freshwater communities resist invasion?**
+[**Open the live application**](https://mahmoudmhassan.github.io/EcoAIRE/) · [Methodology](#methodology) · [Trace a result](#trace-a-value) · [Publications](#publications) · [Reproduce](#run-and-reproduce) · [AI assistance](#ai-assistance)
 
-[Open the EcoAIRE Evidence Explorer on GitHub Pages](https://mahmoudmhassan.github.io/EcoAIRE/) to compare six tests across three papers. See how each study measured resistance, explore why the findings differ and trace each result to the published evidence.
+**Can an invader grow more slowly and still establish?** Gu and colleagues found that tilapia grew less in tanks with more native fish species. The researchers stocked every tank with tilapia, leaving establishment untested. Across invaded lakes and river basins, the other studies found no clear link between more native species and fewer invasive species.
 
-[Walkthrough](#try-the-comparison) · [Methodology](#methodology) · [Trace a result](#trace-a-value) · [Publications](#publications) · [Reproduce](#run-and-reproduce) · [Extraction trials](experiments/README.md) · [AI disclosure](#ai-assistance)
+Explore six tests of **biotic resistance** across three freshwater papers. Each finding links to the passage, figure or table behind it.
 
-![Study comparison showing native plants in lakes, a tilapia growth experiment and fish establishment in river basins](screenshots/comparison.png)
+![Comparison of Capers’ invaded lakes, Gu’s tilapia growth experiment and Leprieur’s river basins](screenshots/comparison.png)
 
 ## Try the comparison
 
-1. **Start with growth.** Open **Methodology** and select **Switch to Gu’s growth experiment**. Under **Reported treatment values**, mean relative growth falls from 1.98 to 0.38 g/g. Open the growth finding and select **Full excerpt**. Toggle **Highlights** to inspect the printed regression on 07p6. The page link opens the original PDF.
-2. **Compare establishment.** Close the panel and open **Hypothesis graph**. Select Leprieur’s **Established species count**. Tilapia can grow more slowly and still establish. The two studies ask different biological questions.
-3. **Change the definition.** In **Key differences**, switch from **Growth** to **Establishment**. Gu’s growth result falls outside the new question. Leprieur provides indirect evidence. Choose **Coexistence** to see two relevant but inconclusive Capers tests. Expand **Outside scope** to see why other tests are excluded. Open any test to check its sources without changing the comparison.
-4. **Change the measurement.** Open **Key differences**. In Gu’s separate river survey example, increase the catch of other fish from 10 to 30 kg. Tilapia stays at 10 kg while its share falls from 50% to 25%. Select **Switch Gu to River survey**, then **See both survey regressions**.
-5. **Change the scale.** In **Study comparison**, open Capers’ lake evidence. The sample selector starts with 63 invaded lakes. Compare them with 5,644 pooled plots. Then switch to **Within-lake survey** to see how the associations differ across 60 lakes. **Plant density** compares six invaders.
+1. **Check a finding.** [Open Study comparison](https://mahmoudmhassan.github.io/EcoAIRE/#view=comparison&dimension=E), select Gu’s **Supports** finding in the **Evidence** row and choose **Full excerpt**. Toggle **Highlights** to check the growth regression on page 07p6.
+2. **Change the question.** In [Key differences](https://mahmoudmhassan.github.io/EcoAIRE/#view=differences), switch from **Growth** to **Establishment**. Gu’s experiment falls outside the question. Leprieur counted established species, but the number of introduction attempts is unknown.
+3. **Change the measurement.** On the same page, move **Other fish** from 10 to 30 kg. In this example the tilapia catch stays at 10 kg while its share falls from 50% to 25%.
 
-**Reuse the evidence.** In **Hypothesis graph**, choose **JSON-LD · 6 tests** to download the [knowledge graph](data/processed/biotic-resistance.jsonld). [Run an example query](docs/knowledge-graph.md) to trace verdicts to measurements, limitations and original PDF pages. **Download data** still provides the original JSON records.
+![Key differences showing Gu’s growth test above the rules for comparing meaning, measurement and context](screenshots/key-differences.png)
 
-Each verdict names the specific outcome and shows a limit on its interpretation. For example, Gu measured growth after tilapia were present. Whether they could establish a population remains a separate question.
+### Highlighted evidence
 
-On narrow screens, use **Compare by** in **Study comparison** to choose Hypothesis, Measures, Context or Evidence to inspect all three papers. Use Tab to move between controls, arrow keys to switch tabs, Enter to open a finding and Escape to return. Copy the address to share the selected view and tests.
+On phones, choose **Compare by → Evidence**. Select a finding to inspect its reasoning, limits and original source. Press Escape to return.
 
-<details open>
-<summary>Evidence panel and hypothesis graph screenshots</summary>
+![Gu’s evidence panel open beside the study comparison, with the growth verdict, limitations and highlighted regression](screenshots/evidence-detail.png)
 
-![Gu’s evidence panel showing the verdict rationale, limitations, original excerpt and reported growth means](screenshots/evidence-detail.png)
+### Hypothesis graph
 
-The graph links the shared hypothesis to each test. The dashed line marks a proposed mechanism. Circles identify observations and squares identify manipulated treatments. **Text view** presents one study at a time.
+The [hypothesis graph](https://mahmoudmhassan.github.io/EcoAIRE/#view=graph) connects predictions to measurements and findings. Choose **Text view** to read one study at a time or **JSON-LD · 6 tests** to download the [graph](data/processed/biotic-resistance.jsonld). [Run an example query](docs/knowledge-graph.md) to trace a verdict to a PDF page.
 
-![Hypothesis graph showing how three predictions lead to different measurements and findings](screenshots/hypothesis-graph.png)
-
-</details>
+![Hypothesis graph connecting the three predictions, measurements and findings with the JSON-LD export](screenshots/hypothesis-graph.png)
 
 ## Methodology
 
@@ -73,13 +68,12 @@ The **Sources** menu and each evidence panel include alternative links. PubMed a
 
 ## Run and reproduce
 
-Download or clone the repository and open `index.html` locally. Keep the folder structure intact. To serve the app instead, run `make serve` or the command below from the repository root and visit [the local server](http://127.0.0.1:8077/). Stop it with Ctrl+C.
+Clone or download the repository and open `index.html`. The app, data and fonts work offline. For a local server, run `make serve` and visit [localhost](http://127.0.0.1:8077/).
 
-```sh
-python3 -m http.server 8077 --bind 127.0.0.1
-```
+The [validation protocol](docs/validation.md) covers the automated checks. The [Gu figure audit](docs/gu-figures.md) explains why we excluded the five-site comparison from the survey verdict.
 
-The app, data and fonts work offline. Following external links requires internet access.
+<details>
+<summary>Install dependencies, rebuild the data and run the tests</summary>
 
 ### Rebuild and test
 
@@ -119,6 +113,11 @@ Once the originals are in place, the verification checks work offline. To use an
 
 `make verify` runs the full extraction twice, packages the first extraction offline and compares the results with the saved files byte for byte. It reconstructs the trial’s excerpts and prompts from the PDFs and saved drafts. Fresh inference is optional. [Reuse the workflow on a new paper](experiments/staged/README.md#review-another-publication)
 
+</details>
+
+<details>
+<summary>Find the source code, reviewed records and generated files</summary>
+
 ### Project files
 
 | Files | Purpose |
@@ -131,12 +130,16 @@ Once the originals are in place, the verification checks work offline. To use an
 | [Scientific and browser tests](tests/), [validation workflow](.github/workflows/validate.yml) | Offline checks on pushes and pull requests. The [Pages workflow](.github/workflows/deploy.yml) is manual. |
 | [Assets](assets/) | Local illustrations, [cited PDF excerpts](assets/passages/) and the [DM Sans](assets/fonts/dm-sans-OFL.txt) and [STIX Two Text](assets/fonts/stix-two-text-OFL.txt) font licenses. |
 
+</details>
+
 ### Validation
 
-Local checks for dataset **1.3.1** passed the Python tests and the Chromium suite. The browser suite exercises all six study combinations and checks four views at 29 widths from 320 to 1,920 px. Full and offline builds produced byte-identical app data. These checks cover transcription, consistency and interface behavior. Independent scientific review remains pending. See the [validation protocol](docs/validation.md) for scope and limitations.
+The [public verification](docs/validation.md#public-verification) passed without signing in. The README walkthrough worked at desktop and phone widths. Chromium tested all six study combinations and checked four views at 29 widths from 320 to 1,920 px. The published files matched the tested build byte for byte.
+
+Dataset **1.3.1** passed the scientific regression tests. Rebuilding from the original sources and from the saved extracts produced identical app data.
 
 ## AI assistance
 
 OpenAI Codex (GPT-6) assisted with planning, workbook screening, paper selection, extraction, source checks, scientific interpretation, code, testing and documentation. OpenAI image generation supplied the landscape and study illustrations. We also [tested open-weight models](experiments/README.md) to see how reliably they could extract and interpret evidence from the three papers.
 
-We reviewed and checked all AI-assisted outputs. For the scientific records, we checked reported values, units and citations against the papers and [documented disagreements](data/annotations/review.md). The explorer displays the reviewed records. Its scientific judgments remain open to domain expert reviews.
+The [scientific review log](data/annotations/review.md) documents AI-assisted checks of values, units and source locations. For example, the Leprieur check distinguishes two rows of Table 1 with different statistical controls. The [extraction trials](experiments/README.md) measure agreement with these records on the same three papers. No independent reviewer has assessed the six scientific judgments.

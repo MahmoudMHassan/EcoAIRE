@@ -35,6 +35,6 @@ Qwen repeated 12/12 individual-run requests with identical prompt hashes, replie
 - evidence_source 4/6
 - verdict 4/6
 
-The reference is AI-assisted and awaits independent review. The six cases share data, and model selection used earlier results on these same cases. No free-text rationale receives a score.
+The reference uses AI-assisted judgments without independent scientific review. The six cases share data, and model selection used earlier results on these same cases. No free-text rationale receives a score.
 
 [Recorded calls and flags](hybrid.json) · [Protocol](README.md#hybrid-experiment)
