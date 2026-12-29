@@ -98,3 +98,18 @@ The graph check compares predictions, context, measurements, values and verdicts
 Local full-source and offline checks were exercised for data version 1.3.0. [Independent scientific review](../data/annotations/review.md) and signed-out public verification remain pending. A passing offline run says nothing about reachability of external publishers.
 
 The [validation workflow](../.github/workflows/validate.yml) checks saved outputs and runs scientific tests before the browser job. The [manual Pages workflow](../.github/workflows/deploy.yml) on main deploys the exact directory that passed browser testing. A separate read-only job checks the published URL. A failed hosted check needs attention because deployment has already occurred. Record the release commit and the local `make verify` result separately. The [previous GitHub validation run](https://github.com/MahmoudMHassan/EcoAIRE/actions/runs/50107420611) passed at `321beab`. The updated candidate still needs its own remote validation and a hosted check. To restore a previous release, revert the problematic changes on main, validate the restored version and rerun the workflow.
+
+## Publication highlights
+
+Each evidence panel includes a short, attributed excerpt of its primary source. The [region definitions](../scripts/source_highlights.py) specify each crop in PDF points from the top left. Poppler renders at 288 dpi. An independent SVG layer places the reviewer’s marks in a 144 dpi coordinate system over the untouched pixels. The default view groups portions of that crop under added labels, keeping each number in its original type. Select **Full excerpt** to verify column order and surrounding text or **Key values** to return. Switch off **Highlights** to hide the marks. On a narrow screen, scroll the full excerpt horizontally to inspect the entire line.
+
+| Test | Check against the linked PDF |
+|---|---|
+| Capers, lake survey | Page 5, Figure 2C caption. Follow the line break to the rounded correlation for 63 lakes. |
+| Capers, within lakes | Page 3, results. Check the significant count and both directions. |
+| Capers, density | Page 6, Table 1B. Check the estimate, SE, t and first P column for each species. |
+| Gu, growth | Page 6, Experiment 2. Check the direction and regression separately from the treatment comparison. |
+| Gu, survey | Page 6, Experiment 1. Check both regressions in order, catch share then mass. |
+| Leprieur | Page 4, Table 1. Check the resistance row and its coefficient and p-value. |
+
+`make check` checks the saved PNG hashes, dimensions, page assignments and highlight bounds without network access. For an exact local comparison, run `.venv/bin/python -m scripts.source_highlights --compare` with the verified PDFs and the same Poppler build (26.05.0). Rasterization can vary across builds. Inspect differences before using `make passages` to replace the crops and [metadata](../data/passages.js). The checks cannot establish whether a marked passage supports an interpretation. Confirm each crop visually against the full page.

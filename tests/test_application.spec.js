@@ -193,6 +193,28 @@ async function checkDimensionLinks(page) {
   await page.keyboard.press("Escape");
 }
 
+async function checkExcerptFallback(browser, base) {
+  // Isolate deliberate network failures from the normal no-errors smoke test.
+  for (const resource of ["data/passages.js", "assets/passages/growth.png"]) {
+    const page = await browser.newPage();
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    try {
+      await page.route(new URL(resource, base).href, route => route.abort());
+      await page.goto(base);
+      await page.click('.cell-H[data-detail="gu"]');
+      await page.click(".detail-controls .field-E");
+      await page.locator(".source-unavailable").waitFor({timeout:5000});
+      assert.match(await page.innerText(".primary-evidence q"), /growth of Nile tilapia/);
+      assert.match(await page.locator(".primary-evidence a").first().getAttribute("href"), /#page=6$/);
+      assert(await page.locator(".detail-text .plot").isVisible());
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  }
+}
+
 test("static explorer", async t => {
   const root = process.env.SITE_OUTPUT || fs.mkdtempSync(path.join(os.tmpdir(),"eco-site-"));
   if (process.env.SITE_OUTPUT) fs.mkdirSync(root);
@@ -229,7 +251,7 @@ test("static explorer", async t => {
   const server = http.createServer((req, res) => {
     const file = req.url.replace(/^\/EcoAIRE\//,"") || "index.html";
     if (!files.includes(file)) return res.writeHead(404).end();
-    const types = {js:"text/javascript",css:"text/css",html:"text/html",svg:"image/svg+xml"};
+    const types = {png:"image/png",js:"text/javascript",css:"text/css",html:"text/html",svg:"image/svg+xml"};
     res.setHeader("Cache-Control", "public, max-age=600");
     res.setHeader("Content-Type",types[file.split(".").pop()] || "application/octet-stream");
     res.end(fs.readFileSync(path.join(root,file)));
@@ -269,6 +291,7 @@ test("static explorer", async t => {
   await page.locator("#view .matrix").waitFor();
   assert.deepEqual(await page.locator("#view .test-count:visible").allTextContents(), ["1 of 3", "1 of 2", "1 of 1"]);
   await checkDimensionLinks(page);
+  await checkExcerptFallback(browser, base);
   const select = (id, value) => page.locator(`select[data-study="${id}"]:visible`).selectOption(value);
   for (const plant of data.studies[0].tests) {
     for (const fish of data.studies[1].tests) {
@@ -297,6 +320,25 @@ test("static explorer", async t => {
             const entry = page.locator(".primary-evidence");
             assert((await page.innerText(".reason")).includes(evidence.reason));
             assert((await page.innerText(".limit")).includes(evidence.limitation));
+            const reading = entry.locator(".reading-view");
+            assert(await reading.isVisible());
+            assert(await reading.evaluate(el => el.scrollWidth <= el.clientWidth));
+            assert(await reading.locator("svg").evaluateAll(nodes => nodes.length > 0 &&
+              nodes.every(svg => {
+                const b = svg.viewBox.baseVal;
+                const image = svg.querySelector("image");
+                return b.x >= 0 && b.y >= 0 && b.x+b.width <= image.width.baseVal.value &&
+                  b.y+b.height <= image.height.baseVal.value && svg.getBoundingClientRect().height >= 14;
+              })));
+            if (record.id === "basins") {
+              assert.deepEqual(await reading.locator("span").allTextContents(),
+                ["Hypothesis","Predictor","Spearman’s ρ","p-value"]);
+            }
+            const crop = entry.locator(".source-page img");
+            assert.equal(await crop.getAttribute("src"), `assets/passages/${record.id}.png`);
+            await crop.evaluate(img => img.decode());
+            assert.equal(await entry.locator(".source-page rect").count(),
+              {lakes:2, plots:3, density:3, growth:2, survey:2, basins:3}[record.id]);
             const anchors = entry.locator("a:not(.alternate)");
             const fallback = entry.locator(".alternate");
             assert.equal(await fallback.innerText(), alternatives[study.id][0]);
@@ -479,6 +521,17 @@ test("static explorer", async t => {
   assert.equal(await page.locator(".endpoint-list li:visible").count(), 2);
   await page.locator('.endpoint-list [data-inspect="plots"]').click();
   assert.match(await page.innerText(".panel-study"), /Within-lake survey/);
+  const highlights = page.getByRole("checkbox",{name:"Highlights"});
+  await highlights.press("Space");
+  assert(await page.locator(".paper-pixels g").first().isHidden());
+  await highlights.press("Space");
+  assert(await page.locator(".paper-pixels g").first().isVisible());
+  await page.getByRole("button",{name:"Full excerpt"}).press("Enter");
+  assert(await page.locator(".source-page svg").isVisible());
+  assert(await page.locator("#source-region").evaluate(el =>
+    el.scrollWidth > el.clientWidth && document.activeElement === el));
+  await page.getByRole("button",{name:"Key values"}).click();
+  assert(await page.locator("#source-region").evaluate(el => el.scrollWidth === el.clientWidth));
   assert.match(await page.locator(".primary-evidence a").first().getAttribute("href"), /#page=3$/);
   await page.click('#panel [data-key="H"]');
   assert.match(await page.innerText(".detail-text"), /native-rich patches/);

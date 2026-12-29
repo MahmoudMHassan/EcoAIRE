@@ -548,6 +548,111 @@ panelContent.addEventListener("change", event => {
   event.target.nextElementSibling.innerHTML = comparisonResult(study, event.target.value);
 });
 
+// The paper stays unchanged underneath removable highlight bands.
+const passageNotes = {
+  lakes: "Figure 2C rounds the correlation to 0.01 for 63 lakes (p = 0.96). The text reports 0.006.",
+  plots: "Of 60 lakes, 23 showed a significant correlation. It was negative in 16 and positive in seven.",
+  density: "The three marked estimates are negative with p < 0.05. Open the full excerpt to see the standard errors and t statistics.",
+  growth: "The growth regression shows a negative effect (F = 39.02, p < 0.001, R² = 0.673).",
+  survey: "The two regressions use the same surveys. Catch share is shown first (R² = 0.798), then catch mass (R² = 0.458).",
+  basins: "Table 1 also tests biotic acceptance. Only the resistance row answers this question."
+};
+
+const sourceUnavailable = `<p class="source-unavailable">Highlighted excerpt unavailable. Use the PDF page link below to check the original result.</p>`;
+
+panelContent.addEventListener("error", event => {
+  if (event.target.matches(".source-page img")) {
+    event.target.closest(".source-window").outerHTML = sourceUnavailable;
+  }
+}, true);
+
+// Display original pixels at reading size. These windows use the same
+// 144 dpi coordinate system as the full excerpt and its highlight bands.
+function readingView(id, width, height, bands) {
+  function clip(x, y, w, h, scale = 1) {
+    return `<svg viewBox="${x} ${y} ${w} ${h}" width="${w * scale}" aria-hidden="true">
+      <image href="assets/passages/${id}.png" width="${width}" height="${height}"/>
+      <g>${bands}</g>
+    </svg>`;
+  }
+  function field(label, ...parts) {
+    return `<div><span>${label}</span><div class="paper-pixels">${parts.join("")}</div></div>`;
+  }
+  let content;
+  switch (id) {
+    case "basins":
+      content = field("Hypothesis", clip(4, 7, 171, 16, 1.4))
+        + field("Predictor", clip(373, 7, 159, 16, 1.4))
+        + field("Spearman’s ρ", clip(721, 7, 47, 16, 1.7))
+        + field("p-value", clip(971, 7, 43, 16, 1.7));
+      break;
+    case "density":
+      content = field("Species", clip(16, 20, 204, 105))
+        + field("Estimate", clip(297, 20, 64, 105))
+        + field("p-value", clip(529, 20, 64, 105));
+      break;
+    case "growth":
+      content = field("Growth regression", clip(106, 49, 97, 24), clip(204, 49, 99, 24), clip(304, 49, 97, 24));
+      break;
+    case "survey":
+      content = field("Catch share · Figure 4", clip(516, 22, 99, 24), clip(617, 22, 101, 24), clip(720, 22, 101, 24))
+        + field("Catch mass · Figure 5", clip(254, 97, 95, 24), clip(350, 97, 98, 24), clip(449, 97, 99, 24));
+      break;
+    case "lakes":
+      content = field("Figure 2C · Invaded lakes", clip(15, 18, 181, 20, 1.25));
+      break;
+    case "plots":
+      content = field("Significant", clip(199, 0, 139, 21))
+        + field("Negative", clip(20, 44, 67, 21))
+        + field("Positive", clip(28, 66, 99, 21));
+      break;
+  }
+  return `<div class="reading-view reading-${id}" aria-hidden="true">${content}</div>`;
+}
+
+function sourceWindow(study, test, source) {
+  // An older cached index or a failed optional asset must not block evidence.
+  const windowData = typeof passages === "undefined" ? null : passages?.[test.id];
+  if (windowData?.study !== study.id || windowData.page !== source.page ||
+      !Array.isArray(windowData.region) || !Array.isArray(windowData.marks)) {
+    return sourceUnavailable;
+  }
+  const {region, marks} = windowData;
+  const width = 2 * region[2], height = 2 * region[3];
+  const bands = marks.map(([x, y, w, h]) =>
+    `<rect x="${x}" y="${y}" width="${w}" height="${h}"/>`).join("");
+  return `<div class="source-window">
+    <div class="source-tools">
+      <label><input type="checkbox" checked> Highlights</label>
+      <button class="text-action" type="button" aria-expanded="false" aria-controls="source-region" data-zoom>Full excerpt</button>
+    </div>
+    <div id="source-region" role="region" aria-label="${cite(study)} · ${source.label} · PDF page ${source.page}">
+      ${readingView(test.id, width, height, bands)}
+      <div class="source-page" style="--region-width:${width}px">
+        <img src="assets/passages/${test.id}.png" width="${width}" height="${height}" alt="${source.label} from ${cite(study)}, PDF page ${source.page}" aria-describedby="source-note">
+        <svg aria-hidden="true" viewBox="0 0 ${width} ${height}">${bands}</svg>
+      </div>
+    </div>
+    <p id="source-note">${passageNotes[test.id]}</p>
+  </div>`;
+}
+
+panelContent.addEventListener("click", event => {
+  const button = event.target.closest("[data-zoom]");
+  if (!button) return;
+  const enlarged = button.getAttribute("aria-expanded") !== "true";
+  button.setAttribute("aria-expanded", String(enlarged));
+  button.textContent = enlarged ? "Key values" : "Full excerpt";
+  const region = document.getElementById("source-region");
+  if (enlarged && region.scrollWidth > region.clientWidth) {
+    region.tabIndex = 0;
+    region.focus({preventScroll: true});
+  } else {
+    region.removeAttribute("tabindex");
+  }
+  button.closest(".source-window").scrollIntoView({block: "nearest"});
+});
+
 function primaryEvidence(study, test) {
   const evidence = test.E;
   const source = study.sources[evidence.primarySource];
@@ -565,6 +670,7 @@ function primaryEvidence(study, test) {
   return `<figure class="primary-evidence">
     <figcaption>${source.excerpt ? "From the paper" : "Reported table entry"}</figcaption>
     <div>${passage}</div>
+    ${sourceWindow(study, test, source)}
     <div class="evidence-links">
       ${outside(study.pdf+"#page="+source.page, source.label+" · "+source.where+" · PDF p. "+source.page, "citation")}
       ${figures.map(ref => sourceLink(study, ref)).join("")}
@@ -717,7 +823,7 @@ function methods() {
     ${Object.entries(collection.judgments).map(([name, text]) => `<p><strong>${name}.</strong> ${text}</p>`).join("")}
     <p>Neutral can mean that findings vary or that the data leave the question open. For example, denser vegetation predicted lower occurrence for three invaders. The remaining three estimates were inconclusive, so a consistent decline across species remains unresolved.</p>
     <p>We distinguish a paper’s overall conclusion from what each test can establish. Field associations can reflect other influences. Experimental results apply to the treatments and settings tested.</p>
-    <p>In each evidence panel, a quotation or table entry shows the original result. Our verdict applies to that test. The paper’s conclusion and the workbook classification appear separately below it.</p>
+    <p>Each evidence panel includes a short crop of the cited PDF. The default view groups the relevant values from the original page. We added the labels and highlights. Select Full excerpt to see the original layout or open the linked page for context. Our verdict applies to that test. The paper’s conclusion and the workbook classification appear separately below it.</p>
     <p>Version ${collection.version} · Three papers, six selected tests. Automated checks cover workbook selection, PDF page locations, citations and numerical consistency. Independent scientific review is pending.</p>
     <p>AI assisted with organizing the evidence, checking references and building this explorer. The plots show published summaries. The illustrations are decorative.</p>
   </section>`;

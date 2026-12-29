@@ -1,12 +1,15 @@
 PYTHON ?= $(if $(wildcard .venv/bin/python),.venv/bin/python,python3)
-.PHONY: download-sources reproduce build check verify test test-science test-browser serve
+.PHONY: passages download-sources reproduce build check verify test test-science test-browser serve
 download-sources:
 	$(PYTHON) -m scripts.download_sources
 reproduce:
 	$(PYTHON) -m scripts.build_dataset --full
 build:
 	$(PYTHON) -m scripts.build_dataset
+passages:
+	$(PYTHON) -m scripts.source_highlights --write
 check:
+	$(PYTHON) -m scripts.source_highlights
 	$(PYTHON) -m scripts.build_dataset --check
 	$(PYTHON) -m experiments.staged.score --check
 	$(PYTHON) -m experiments.staged.studio_report --check
@@ -14,6 +17,7 @@ check:
 	$(PYTHON) -m experiments.staged.hybrid_report --check
 	$(PYTHON) -m experiments.staged.validation_report --check
 verify:
+	$(PYTHON) -m scripts.source_highlights
 	$(PYTHON) -m scripts.build_dataset --full --check
 	$(PYTHON) -m experiments.staged.run --verify experiments/staged/run.json
 	$(PYTHON) -m experiments.staged.score --check

@@ -10,7 +10,7 @@
 
 ## Try the comparison
 
-1. **Start with growth.** Open **Methodology** and select **Switch to Gu’s growth experiment**. Under **Reported treatment values**, mean relative growth falls from 1.98 to 0.38 g/g. Follow the excerpt to 07p6 and the regression to Figure 6.
+1. **Start with growth.** Open **Methodology** and select **Switch to Gu’s growth experiment**. Under **Reported treatment values**, mean relative growth falls from 1.98 to 0.38 g/g. Open the growth finding and select **Full excerpt**. Toggle **Highlights** to inspect the printed regression on 07p6. The page link opens the original PDF.
 2. **Compare establishment.** Close the panel and open **Hypothesis graph**. Select Leprieur’s **Established species count**. Tilapia can grow more slowly and still establish. The two studies ask different biological questions.
 3. **Change the definition.** In **Key differences**, switch from **Growth** to **Establishment**. Gu’s growth result falls outside the new question. Leprieur provides indirect evidence. Choose **Coexistence** to see two relevant but inconclusive Capers tests. Expand **Outside scope** to see why other tests are excluded. Open any test to check its sources without changing the comparison.
 4. **Change the measurement.** Open **Key differences**. In Gu’s separate river survey example, increase the catch of other fish from 10 to 30 kg. Tilapia stays at 10 kg while its share falls from 50% to 25%. Select **Switch Gu to River survey**, then **See both survey regressions**.
@@ -112,6 +112,7 @@ Once the originals are in place, the verification checks work offline. To use an
 | Prepare a blank H/O/C/E review with retrieved passages | `.venv/bin/python -m experiments.staged.worksheet` | Three original PDFs |
 | Rebuild JSON and JavaScript after editing the evidence | `make build` | Reviewed extracts |
 | Check reproducibility without changing files | `make verify` | [Four original files](docs/validation.md#source-audit) and saved outputs |
+| [Regenerate highlighted source excerpts](docs/validation.md#publication-highlights) | `make passages` | Three verified PDFs and Poppler’s `pdftoppm` |
 | Regenerate extracts and app data after reviewing source changes | `make reproduce` | Four original files |
 
 `make verify` runs the full extraction twice, packages the first extraction offline and compares the results with the saved files byte for byte. It reconstructs the trial’s excerpts and prompts from the PDFs and saved drafts. Fresh inference is optional. [Reuse the workflow on a new paper](experiments/staged/README.md#review-another-publication)
@@ -126,7 +127,7 @@ Once the originals are in place, the verification checks work offline. To use an
 | [Build script](scripts/build_dataset.py), [JSON](data/processed/studies.json), [browser data](data/studies.js) | The build produces the same collection that the app exports as `biotic-resistance.json`. |
 | [Passage readers](scripts/results.py), [numbers](data/processed/results.json), [trial summary](data/methods.js) | Source line ranges, values and separate model comparison shown in Methodology. |
 | [Scientific and browser tests](tests/), [validation workflow](.github/workflows/validate.yml) | Offline checks on pushes and pull requests. The [Pages workflow](.github/workflows/deploy.yml) is manual. |
-| [Assets](assets/) | Local illustrations and the [DM Sans](assets/fonts/dm-sans-OFL.txt) and [STIX Two Text](assets/fonts/stix-two-text-OFL.txt) font licenses. |
+| [Assets](assets/) | Local illustrations, [cited PDF excerpts](assets/passages/) and the [DM Sans](assets/fonts/dm-sans-OFL.txt) and [STIX Two Text](assets/fonts/stix-two-text-OFL.txt) font licenses. |
 
 ### Validation
 
