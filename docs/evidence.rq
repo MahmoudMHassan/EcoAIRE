@@ -1,0 +1,15 @@
+PREFIX eco: <https://mahmoudmhassan.github.io/EcoAIRE/data/processed/biotic-resistance.jsonld#>
+PREFIX schema: <https://schema.org/>
+
+SELECT ?test ?name ?outcome ?verdict ?limit ?article ?page
+WHERE {
+  ?test a eco:Test ;
+        schema:name ?name ;
+        eco:publication ?article ;
+        eco:evidence ?finding .
+  ?finding eco:verdict ?verdict ;
+           eco:limitation ?limit ;
+           eco:usesMeasurement/eco:outcome ?outcome ;
+           eco:primarySource/schema:url ?page .
+}
+ORDER BY ?test

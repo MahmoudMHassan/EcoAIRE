@@ -454,7 +454,10 @@ function graphView() {
   return `<section class="hypothesis-graph" aria-label="Hypothesis graph">
     <div class="graph-tools">
       <p>Follow each prediction to its evidence. Select a step to inspect its sources.</p>
-      <button class="text-action" id="graph-layout" aria-pressed="${linearGraph}" aria-controls="graph-paths">Text view</button>
+      <div class="graph-actions">
+        <button class="text-action" id="graph-layout" aria-pressed="${linearGraph}" aria-controls="graph-paths">Text view</button>
+        <button class="text-action" id="download-graph" title="Download the knowledge graph for all six tests">${icon("download")} JSON-LD · 6 tests</button>
+      </div>
     </div>
     <div id="graph-paths" class="${linearGraph ? "linear" : "tree"}">
       <div class="graph-root">
@@ -894,12 +897,12 @@ function chooseTest(study, testId) {
     `${cite(study)}, ${test.name}. ${test.E.verdict}. ${scope}. ${test.E.text} ${limit}`;
 }
 
-function downloadData() {
-  const file = new Blob([JSON.stringify(collection, null, 2)], { type: "application/json" });
+function downloadData(content, type, filename) {
+  const file = new Blob([content], { type });
   const url = URL.createObjectURL(file);
   const link = document.createElement("a");
   link.href = url;
-  link.download = "biotic-resistance.json";
+  link.download = filename;
   link.click();
   setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
@@ -910,7 +913,8 @@ document.querySelectorAll("[data-icon]").forEach(node => {
 document.querySelector("#hypothesis").textContent = collection.hypothesis;
 document.querySelector("#prediction").textContent = collection.prediction;
 document.querySelector("#network").href = collection.network;
-document.querySelector("#download").addEventListener("click", downloadData);
+document.querySelector("#download").addEventListener("click", () =>
+  downloadData(JSON.stringify(collection, null, 2), "application/json", "biotic-resistance.json"));
 showSources.addEventListener("change", () => { saveSelection(); render(); });
 
 const picker = document.createElement("div");
@@ -981,6 +985,10 @@ document.addEventListener("click", event => {
       slider.dispatchEvent(new Event("input", { bubbles: true }));
       view.querySelector("[data-catch-action]").focus();
     }
+    return;
+  }
+  if (button.id === "download-graph") {
+    downloadData(graphJson, "application/ld+json", "biotic-resistance.jsonld");
     return;
   }
   if (button.id === "graph-layout") {

@@ -573,6 +573,12 @@ dialog::backdrop { background: #14303355; }
    document order and expose the same evidence in both reading modes. */
 .graph-tools, .graph-root { display: flex; align-items: center; gap: 18px; }
 .graph-tools { justify-content: space-between; font-size: .91rem; color: var(--muted); margin-bottom: 14px; }
+.graph-actions { display: flex; align-items: center; flex-wrap: wrap; gap: 8px 14px; }
+#download-graph { display: inline-flex; min-height: 40px; white-space: nowrap; }
+@media (max-width: 760px) {
+  .graph-tools { flex-direction: column; align-items: stretch; }
+  .graph-actions { justify-content: space-between; }
+}
 #graph-layout { min-height: 36px; border: 1px solid var(--dark-line); padding: 5px 13px; white-space: nowrap; border-radius: 8px; }
 #graph-layout[aria-pressed=true] { color: white; background: var(--deep); }
 .graph-root { background: var(--soft); border-radius: 14px; padding: 16px 26px; gap: 5%; }

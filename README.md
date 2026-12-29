@@ -16,6 +16,8 @@
 4. **Change the measurement.** Open **Key differences**. In Gu’s separate river survey example, increase the catch of other fish from 10 to 30 kg. Tilapia stays at 10 kg while its share falls from 50% to 25%. Select **Switch Gu to River survey**, then **See both survey regressions**.
 5. **Change the scale.** In **Study comparison**, open Capers’ lake evidence. The sample selector starts with 63 invaded lakes. Compare them with 5,644 pooled plots. Then switch to **Within-lake survey** to see how the associations differ across 60 lakes. **Plant density** compares six invaders.
 
+**Reuse the evidence.** In **Hypothesis graph**, choose **JSON-LD · 6 tests** to download the [knowledge graph](data/processed/biotic-resistance.jsonld). [Run an example query](docs/knowledge-graph.md) to trace verdicts to measurements, limitations and original PDF pages. **Download data** still provides the original JSON records.
+
 Each verdict names the specific outcome and shows a limit on its interpretation. For example, Gu measured growth after tilapia were present. Whether they could establish a population remains a separate question.
 
 On narrow screens, use **Compare by** in **Study comparison** to choose Hypothesis, Measures, Context or Evidence to inspect all three papers. Use Tab to move between controls, arrow keys to switch tabs, Enter to open a finding and Escape to return. Copy the address to share the selected view and tests.
@@ -110,7 +112,7 @@ Once the originals are in place, the verification checks work offline. To use an
 | Verify saved app data without changing files | `make check` | Reviewed extracts |
 | Replay the paired extraction trial | `make staged-score` | Saved responses and reviewed records |
 | Prepare a blank H/O/C/E review with retrieved passages | `.venv/bin/python -m experiments.staged.worksheet` | Three original PDFs |
-| Rebuild JSON and JavaScript after editing the evidence | `make build` | Reviewed extracts |
+| Rebuild JSON, JSON-LD and JavaScript after editing the evidence | `make build` | Reviewed extracts |
 | Check reproducibility without changing files | `make verify` | [Four original files](docs/validation.md#source-audit) and saved outputs |
 | [Regenerate highlighted source excerpts](docs/validation.md#publication-highlights) | `make passages` | Three verified PDFs and Poppler’s `pdftoppm` |
 | Regenerate extracts and app data after reviewing source changes | `make reproduce` | Four original files |

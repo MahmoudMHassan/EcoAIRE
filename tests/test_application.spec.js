@@ -98,6 +98,17 @@ async function checkCharts(page, records) {
   }
 }
 
+async function checkGraphDownload(page) {
+  const [file] = await Promise.all([
+    page.waitForEvent("download", {timeout: 10000}),
+    page.getByRole("button", {name: /JSON-LD/}).click()
+  ]);
+  assert.equal(file.suggestedFilename(), "biotic-resistance.jsonld");
+  const content = fs.readFileSync(await file.path());
+  assert(content.equals(fs.readFileSync(path.join(__dirname, "../data/processed/biotic-resistance.jsonld"))));
+  assert.equal(JSON.parse(content)["@graph"].filter(node=>node["@type"]==="Test").length, 6);
+}
+
 async function checkGraph(page, records) {
   await page.click("#graph");
   assert((await page.innerText(".graph-root")).includes(data.canonical));
@@ -251,7 +262,7 @@ test("static explorer", async t => {
   const server = http.createServer((req, res) => {
     const file = req.url.replace(/^\/EcoAIRE\//,"") || "index.html";
     if (!files.includes(file)) return res.writeHead(404).end();
-    const types = {png:"image/png",js:"text/javascript",css:"text/css",html:"text/html",svg:"image/svg+xml"};
+    const types = {jsonld:"application/ld+json",png:"image/png",js:"text/javascript",css:"text/css",html:"text/html",svg:"image/svg+xml"};
     res.setHeader("Cache-Control", "public, max-age=600");
     res.setHeader("Content-Type",types[file.split(".").pop()] || "application/octet-stream");
     res.end(fs.readFileSync(path.join(root,file)));
@@ -262,6 +273,8 @@ test("static explorer", async t => {
   await page.getByText("Biotic resistance",{exact:true}).waitFor();
   await page.click("#plots");
   await page.locator("#view figure").first().waitFor();
+  await page.click("#graph");
+  await checkGraphDownload(page);
   const base = process.env.SITE_URL || `http://127.0.0.1:${server.address().port}/EcoAIRE/`;
   await page.goto(base);
   for (const file of files) {
@@ -423,6 +436,7 @@ test("static explorer", async t => {
   await page.locator("#graph-layout").press("Enter");
   await page.reload();
   await page.locator("#graph-paths.linear").waitFor();
+  await checkGraphDownload(page);
   await checkFindings(page, data.studies.map(study => study.tests.at(-1)));
   const node = page.locator(".graph-node[data-detail=capers][data-key=O]");
   await node.press("Enter");
