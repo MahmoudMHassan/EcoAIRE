@@ -12,8 +12,9 @@
 
 1. **Start with growth.** Open **Methodology** and select **Switch to Gu’s growth experiment**. Under **Reported treatment values**, mean relative growth falls from 1.98 to 0.38 g/g. Follow the excerpt to 07p6 and the regression to Figure 6.
 2. **Compare establishment.** Close the panel and open **Hypothesis graph**. Select Leprieur’s **Established species count**. Tilapia can grow more slowly and still establish. The two studies ask different biological questions.
-3. **Change the measurement.** Open **Key differences**. In Gu’s separate river survey example, increase the catch of other fish from 10 to 30 kg. Tilapia stays at 10 kg while its share falls from 50% to 25%. Select **Switch Gu to River survey**, then **See both survey regressions**.
-4. **Change the scale.** In **Study comparison**, open Capers’ lake evidence. The sample selector starts with 63 invaded lakes. Compare them with 5,644 pooled plots. Then switch to **Within-lake survey** to see how the associations differ across 60 lakes. **Plant density** compares six invaders.
+3. **Change the definition.** In **Key differences**, switch from **Growth** to **Establishment**. Gu’s growth result falls outside the new question. Leprieur provides indirect evidence. Choose **Coexistence** to see two relevant but inconclusive Capers tests. Expand **Outside scope** to see why other tests are excluded. Open any test to check its sources without changing the comparison.
+4. **Change the measurement.** Open **Key differences**. In Gu’s separate river survey example, increase the catch of other fish from 10 to 30 kg. Tilapia stays at 10 kg while its share falls from 50% to 25%. Select **Switch Gu to River survey**, then **See both survey regressions**.
+5. **Change the scale.** In **Study comparison**, open Capers’ lake evidence. The sample selector starts with 63 invaded lakes. Compare them with 5,644 pooled plots. Then switch to **Within-lake survey** to see how the associations differ across 60 lakes. **Plant density** compares six invaders.
 
 Each verdict names the specific outcome and shows a limit on its interpretation. For example, Gu measured growth after tilapia were present. Whether they could establish a population remains a separate question.
 
@@ -45,7 +46,7 @@ The graph links the shared hypothesis to each test. The dashed line marks a prop
 
 **Source to display.** Python parses numbers from selected PDF passages and table rows. We check units, denominators, directions and figure axes. The build inserts the [extracted values](data/processed/results.json) into the [annotations](data/annotations/records.json), checks the resulting records and packages them for the explorer. In **Methodology → From paper to plot**, expand a selected test to see the source, analysis choice, judgment and a separate extraction trial.
 
-**Comparison.** Gu’s catch share and mass measure the same biomass question with different denominators. Growth and establishment concern different biological processes. Capers changes the spatial comparison from patches to lakes. The six tests share data, so we compare them individually and avoid pooling or counting votes.
+**Comparison.** Label changes in biological prediction as **meaning**, changes in how a fixed outcome is measured as **measurement**, and changes in scale, setting or design as **context**. Labels can overlap. The [definition check](docs/methodology.md#comparison-rules) changes which tests apply while preserving each verdict. Shared observations preclude treating the six tests as independent votes.
 
 **Interpretation.** Apply each paper’s statistical criteria. A clear result in the predicted direction **supports** the prediction. Clear reverse evidence **contradicts** it. Mixed or inconclusive evidence is **neutral**. We report the authors’ conclusion and workbook label alongside each judgment. Gu varied species identity with richness, limiting causal attribution.
 

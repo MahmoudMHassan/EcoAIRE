@@ -13,7 +13,15 @@
 
 **From text to numbers.** We identified the relevant analyses with AI assistance. Edition-specific readers parse the selected PDF lines, including table columns. A separate check verifies printed results and citations. The build inserts the parsed numbers into the annotated records and checks the output against the [schema](../schemas/hoce.schema.json). Figure axes and interpretation require review. [Extracted values and line ranges](../data/processed/results.json)
 
-**Comparison rule.** First name the biological process. Gu measures growth after introduction. Leprieur counts established species. Resistance means something different in these tests because slower growth can coexist with successful establishment. Next compare measures within a process. Gu’s survey catch share can fall while tilapia mass stays constant if the catch of other fish rises. Finally check scale and predictor. Capers’ plots and lake totals change the spatial comparison. Plant density gives only indirect evidence about richness. We compare tests individually without pooling or counting votes.
+## Comparison rules
+
+Apply these checks independently to the stated contrast. Record all applicable labels and cite the source variables.
+
+1. **Meaning.** Does the predictor or biological outcome change the prediction? Slower growth can coexist with successful establishment.
+2. **Measurement.** With the question fixed, does its quantification change? Gu’s catch share falls if other catches rise at fixed tilapia mass.
+3. **Context.** Does the population, scale or design change the scope of inference? Moving from Capers to Leprieur changes both scale and the target outcome.
+
+**Definition sensitivity.** We proposed three readings. Require richness and the specified endpoint for a direct match. Gu measures growth. Capers measures coexistence as simultaneous occurrence in lakes or plots. Leprieur provides indirect evidence for establishment because counts lack the number of introductions. Density changes the predictor and catch estimates biomass, placing both outside these definitions. Keep original verdicts separate from relevance and never pool votes.
 
 **Judgment.** Apply each paper’s statistical criteria to the stated prediction. Clear evidence in the predicted direction supports it, clear reverse evidence contradicts it, and mixed or inconclusive results are neutral. Keep unmeasured outcomes outside the verdict. For example, Leprieur’s adjusted ρ = −0.034 points in the predicted direction, but p = 0.400 exceeds the 0.006 threshold. Record the test as neutral alongside the authors’ conclusion and the workbook’s paper-level label. [Six decisions and limitations](../data/annotations/review.md)
 

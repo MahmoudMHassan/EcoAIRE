@@ -242,6 +242,94 @@ view.addEventListener("input", event => {
   view.querySelector(".catch-example output").innerHTML = catchShare(mass);
 });
 
+// These are alternative readings of the hypothesis, separate from the
+// reviewed test-level verdicts. The comparison always covers all six tests.
+const definitions = {
+  growth: {
+    label: "Growth",
+    question: "Do invaders grow less with more native species?",
+    summary: "Tilapia grew less over two weeks. Species identity also varied, so the effect of richness alone remains uncertain."
+  },
+  establishment: {
+    label: "Establishment",
+    question: "Are introduced species less likely to establish in richer communities?",
+    summary: "No study followed individual introductions. Leprieur counted established species, but the number introduced could differ among basins."
+  },
+  coexistence: {
+    label: "Coexistence",
+    question: "Do native-rich lakes or patches contain fewer invasive plant species?",
+    summary: "Capers found no clear lake-wide relationship and mixed patterns within lakes. These snapshots describe co-occurrence, leaving long-term persistence unresolved."
+  }
+};
+let definition = "growth";
+
+// Each tuple gives the applicable definition, the endpoint match and the
+// reason. A related endpoint never inherits a verdict for the new question.
+const endpoints = {
+  lakes: ["coexistence", "Direct", "Species counts in already invaded lakes"],
+  plots: ["coexistence", "Direct", "Species counts in patches within lakes"],
+  density: [null, null, "Plant density replaces richness as the predictor."],
+  growth: ["growth", "Direct", "Change in tilapia mass after stocking"],
+  survey: [null, null, "Catch estimates standing biomass. Individual growth is unknown."],
+  basins: ["establishment", "Indirect", "Established species per basin. Introductions were not counted."]
+};
+
+function definitionResults(expanded = false) {
+  const {question, summary} = definitions[definition];
+  const relevant = [], excluded = [];
+  for (const study of studies) for (const test of study.tests) {
+    const [target, match, reason] = endpoints[test.id];
+    const fit = target === definition ? match : "Outside scope";
+    const group = target === definition ? relevant : excluded;
+    group.push(`<li data-fit="${fit}">
+      <button class="text-action" data-inspect="${test.id}">${study.short} · ${test.name} ${icon("next")}</button>
+      <span>${reason}</span>
+      <strong>${fit}${fit === "Direct" ? " · " + test.E.verdict : ""}</strong>
+    </li>`);
+  }
+  return `<div class="definition-reading"><h3>${question}</h3><p>${summary}</p>
+      <ul class="endpoint-list">${relevant.join("")}</ul>
+    </div>
+    <details class="excluded" ${expanded ? "open" : ""}>
+      <summary>Outside scope · ${excluded.length} of ${excluded.length + relevant.length} tests</summary>
+      <ul class="endpoint-list">${excluded.join("")}</ul>
+    </details>`;
+}
+
+function sensitivity() {
+  return `<section class="sensitivity" aria-labelledby="definition-title">
+    <div class="definition-header">
+      <h2 id="definition-title">What counts as resistance?</h2>
+      <div class="definition-options" role="radiogroup" aria-labelledby="definition-title">
+        ${Object.entries(definitions).map(([id, item]) => `<label>
+          <input type="radio" name="definition" value="${id}" ${definition === id ? "checked" : ""}>
+          <span>${item.label}</span></label>`).join("")}
+      </div>
+    </div>
+    <div id="definition-results">${definitionResults()}</div>
+    <details><summary>How we assess relevance</summary>
+      <p>These are our working definitions. A <b>direct</b> match measures richness and the specified outcome at the stated scale. Only these rows show the original verdict. Directness describes fit, independent of causal strength.</p>
+      <p>An <b>indirect</b> match uses a proxy for the outcome. We treat basin inventories as a proxy for establishment because the study explicitly counted established species. Basin membership alone cannot establish local coexistence.</p>
+      <p><b>Outside scope</b> means the predictor or outcome answers a different question. A neutral finding still addresses its original question. Tests from the same paper can share observations, so we never tally votes.</p>
+    </details>
+  </section>`;
+}
+
+const differenceRules = {
+  Meaning: "Does the predictor, invasion stage or outcome change the biological prediction?",
+  Measurement: "For the same question, does the measure, unit, proxy or denominator change?",
+  Context: "Does the population, scale, setting or design change what we can infer?"
+};
+
+function classificationGuide() {
+  return `<div class="classification">
+    <h2>How we classify differences</h2>
+    <p>Check each question in order. A comparison can have more than one label.</p>
+    <div class="rule-grid">${Object.entries(differenceRules).map(([label, rule]) =>
+      `<div><strong class="rule" data-rule="${label}">${label}</strong><p>${rule}</p></div>`).join("")}</div>
+  </div>`;
+}
+
 function differenceView() {
   const plant = selected.get("capers").id;
   const growth = selected.get("gu").id === "growth";
@@ -252,6 +340,7 @@ function differenceView() {
   };
   const rows = [
     {
+      labels: ["Measurement"],
       title: growth ? "Gu’s separate river survey" : "Two measures of tilapia catch",
       intro: growth
         ? "The experiment measured growth. This example explores catch from Gu’s field surveys."
@@ -261,12 +350,14 @@ function differenceView() {
       links: [["gu", "ratio"], ["gu", "mass"]]
     },
     {
+      labels: ["Meaning", "Context"],
       title: "From patches to river basins",
-      intro: "The ecological unit determines which comparison is possible.",
+      intro: "The spatial scale changes alongside the shift from local occurrence or inventories to established species.",
       text: `${plantScale[plant]} Leprieur counts established non-native fish species across river basins. ${plant === "density" ? "This changes both the predictor, from plant density to fish richness, and the scale." : "Both tests count species, but changing the area changes the comparison."} Two species can share a basin without ever competing in the same patch.`,
       links: [["capers", selected.get("capers").E.refs[0]], ["leprieur", "databases"], ["leprieur", "model"]]
     },
     {
+      labels: ["Meaning"],
       title: "Establishment and performance",
       intro: "The studies ask different biological questions.",
       text: growth
@@ -275,6 +366,7 @@ function differenceView() {
       links: [["gu", "focus"], ["gu", growth ? "experiment" : "catch"], ["leprieur", "table"]]
     },
     {
+      labels: ["Context"],
       title: "What can the design establish?",
       intro: growth ? "A manipulated treatment narrows the causal question." : "All three selected tests are observational.",
       text: growth
@@ -283,9 +375,10 @@ function differenceView() {
       links: [["capers", "analysis"], ["gu", growth ? "growth" : "sites"], ["leprieur", "model"]]
     }
   ];
-  return `<div class="difference-heads">${studies.map(studyHeader).join("")}</div>
+  return `${sensitivity()}${classificationGuide()}
+    <div class="difference-heads">${studies.map(studyHeader).join("")}</div>
     <div class="insights">${rows.map(row => `<article>
-      <div><h2>${row.title}</h2><p>${row.intro}</p></div>
+      <div><div class="rule-labels">${row.labels.map(label => `<span class="rule" data-rule="${label}">${label}</span>`).join("")}</div><h2>${row.title}</h2><p>${row.intro}</p></div>
       <div><p>${row.text}</p>${row.example || ""}
       <div class="evidence-links">${row.links.map(([id, ref]) => {
         const study = studies.find(item => item.id === id);
@@ -357,6 +450,7 @@ function graphView() {
     </div>
     <div class="takeaway graph-insight">${icon("split")}<div>
       <h2>Why can the findings coexist?</h2><p>${contrast} ${capers[selected.get("capers").id]}</p>
+      <button class="text-action" data-view="differences">Try three definitions of resistance ${icon("next")}</button>
       <div class="evidence-links">${studies.map(study =>
         `<button class="text-action" data-detail="${study.id}" data-key="E">${study.short} evidence ${icon("next")}</button>`
       ).join("")}</div>
@@ -463,11 +557,11 @@ function primaryEvidence(study, test) {
   </figure>`;
 }
 
-function detailsFor(study, key) {
-  const test = selected.get(study.id);
+function detailsFor(study, key, test = selected.get(study.id)) {
+  const inspect = test === selected.get(study.id) ? "" : `data-inspect="${test.id}"`;
   const part = test[key];
   const otherFields = Object.entries(dimensions).map(([field, item]) =>
-    `<button data-detail="${study.id}" data-key="${field}" aria-pressed="${field === key}" aria-label="${item.title}" title="${item.title}">${letter(field)}</button>`
+    `<button ${inspect} data-detail="${study.id}" data-key="${field}" aria-pressed="${field === key}" aria-label="${item.title}" title="${item.title}">${letter(field)}</button>`
   ).join("");
   const headline = key === "O" ? measures(test) : `<h3>${part.text}</h3>`;
   return `
@@ -486,7 +580,7 @@ function detailsFor(study, key) {
       <p>${part.detail}</p>
       ${key === "H" ? `<p><strong>${part.wording}.</strong> ${part.stage} · We expect a ${part.expectedDirection.toLowerCase()} relationship.</p>` : ""}
       ${key === "E" ? `<p class="plot-origin"><strong>${part.directness}</strong> · ${part.plot.origin} values${part.plot.calculation ? " · " + part.plot.calculation : ""}</p>`
-        : `<button class="text-action see-result" data-detail="${study.id}" data-key="E">See the finding and reasoning ${icon("next")}</button>`}
+        : `<button class="text-action see-result" ${inspect} data-detail="${study.id}" data-key="E">See the finding and reasoning ${icon("next")}</button>`}
       ${part.note ? `<p class="unit-note"><strong>Unit check.</strong> ${part.note}</p>` : ""}
       ${key === "E" && part.plot.type === "growth" ? growthTable(part.plot) : ""}
       ${key === "E" && part.plot.coefficients ? densityTable(part.plot) : ""}
@@ -601,6 +695,8 @@ function methods() {
   </section>
   <section class="panel-section">
     <h3>Interpreting the evidence</h3>
+    <p>In Key differences, switch between growth, establishment and coexistence to check which tests address each definition. The switch changes relevance only. Each verdict stays attached to its original test.</p>
+    ${classificationGuide()}
     ${Object.entries(collection.judgments).map(([name, text]) => `<p><strong>${name}.</strong> ${text}</p>`).join("")}
     <p>Neutral can mean that findings vary or that the data leave the question open. For example, denser vegetation predicted lower occurrence for three invaders. The remaining three estimates were inconclusive, so a consistent decline across species remains unresolved.</p>
     <p>We distinguish a paper’s overall conclusion from what each test can establish. Field associations can reflect other influences. Experimental results apply to the treatments and settings tested.</p>
@@ -635,6 +731,7 @@ function render() {
 function saveSelection() {
   const params = new URLSearchParams({ view: currentView, dimension: mobileDimension });
   for (const [id, test] of selected) params.set(id, test.id);
+  if (definition !== "growth") params.set("definition", definition);
   if (linearGraph) params.set("layout", "text");
   if (showSources.checked) params.set("sources", "1");
   const fragment = "#" + params.toString();
@@ -646,6 +743,7 @@ function restoreSelection() {
   currentView = tabs.find(tab => tab.id === params.get("view"))?.id || "comparison";
   mobileDimension = Object.hasOwn(dimensions, params.get("dimension")) ? params.get("dimension") : "H";
   picker.querySelector(`input[value="${mobileDimension}"]`).checked = true;
+  definition = Object.hasOwn(definitions, params.get("definition")) ? params.get("definition") : "growth";
   linearGraph = params.get("layout") === "text";
   showSources.checked = params.get("sources") === "1";
   for (const study of studies) {
@@ -713,6 +811,14 @@ picker.addEventListener("change", event => {
 });
 
 view.addEventListener("change", event => {
+  if (event.target.name === "definition") {
+    definition = event.target.value;
+    saveSelection();
+    const results = document.getElementById("definition-results");
+    results.innerHTML = definitionResults(results.querySelector(".excluded").open);
+    document.getElementById("status").textContent = definitions[definition].summary;
+    return;
+  }
   const select = event.target.closest("select[data-study]");
   if (!select) return;
   const study = studies.find(item => item.id === select.dataset.study);
@@ -785,6 +891,12 @@ document.addEventListener("click", event => {
       [...bylines].find(item => item.getClientRects().length)?.focus({ preventScroll: true });
     }, { once: true });
     openPanel("Study detail", detailsFor(study, "E"));
+  }
+  if (action.inspect) {
+    const study = studies.find(item => item.tests.some(test => test.id === action.inspect));
+    const test = study.tests.find(item => item.id === action.inspect);
+    openPanel("Study detail", detailsFor(study, action.key || "E", test));
+    return;
   }
   if (action.detail) {
     const study = studies.find(item => item.id === action.detail);

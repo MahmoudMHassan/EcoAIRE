@@ -426,6 +426,40 @@ test("static explorer", async t => {
   await page.goto(page.url().split("#")[0]+"#view=invalid&gu=missing");
   await page.locator("#comparison[aria-selected=true]").waitFor();
   assert.equal(await page.locator('select[data-study="gu"]:visible').inputValue(), "growth");
+  await page.goto(base+"#view=differences&definition=invalid");
+  const radio = id => page.locator(`input[name=definition][value=${id}]`);
+  const relevant = () => page.locator(".endpoint-list li").evaluateAll(rows =>
+    Object.fromEntries(rows.map(row => [row.querySelector("button").dataset.inspect, row.querySelector("strong").textContent])));
+  const outside = {lakes:"Outside scope",plots:"Outside scope",density:"Outside scope",
+    growth:"Outside scope",survey:"Outside scope",basins:"Outside scope"};
+  assert(await radio("growth").isChecked());
+  assert.deepEqual(await relevant(), {...outside,growth:"Direct · Supports"});
+  assert.deepEqual(await page.locator(".rule-labels").allTextContents(),
+    ["Measurement","MeaningContext","Meaning","Context"]);
+  assert.equal(await page.locator(".endpoint-list li:visible").count(), 1);
+  const excluded = page.locator(".excluded summary");
+  await excluded.press("Enter");
+  assert.equal(await page.locator(".endpoint-list li:visible").count(), 6);
+  await radio("growth").press("ArrowRight");
+  assert.equal(await page.locator(".excluded li:visible").count(), 5);
+  await excluded.press("Space");
+  assert.equal(await page.locator(".endpoint-list li:visible").count(), 1);
+  assert.deepEqual(await relevant(), {...outside,basins:"Indirect"});
+  await radio("establishment").press("ArrowRight");
+  await page.reload();
+  assert(await radio("coexistence").isChecked());
+  assert.deepEqual(await relevant(), {...outside,lakes:"Direct · Neutral",plots:"Direct · Neutral"});
+  assert.equal(await page.locator(".endpoint-list li:visible").count(), 2);
+  await page.locator('.endpoint-list [data-inspect="plots"]').click();
+  assert.match(await page.innerText(".panel-study"), /Within-lake survey/);
+  assert.match(await page.locator(".primary-evidence a").first().getAttribute("href"), /#page=3$/);
+  await page.click('#panel [data-key="H"]');
+  assert.match(await page.innerText(".detail-text"), /native-rich patches/);
+  await page.keyboard.press("Escape");
+  assert.equal(await page.locator('select[data-study="capers"]:visible').inputValue(), "lakes");
+  await page.goBack();
+  await page.locator('input[value="establishment"]:checked').waitFor();
+  assert.deepEqual(await relevant(), {...outside,basins:"Indirect"});
   assert.deepEqual(errors,[]);
   success = true;
 });
