@@ -1,10 +1,16 @@
 # Scientific review of the six focal tests
 
+## Scope clarification · dataset 1.3.1
+
+Gu measured growth for two weeks after stocking across five richness levels and seven species combinations (07p4 and 07p6). Leprieur measured established species counts directly (Table 1). Those counts provide indirect evidence for establishment per introduction because the number of attempts is unknown. All six verdicts and numerical results remain unchanged. Independent review remains pending.
+
+The [current records](../processed/studies.json) have SHA-256 `7cf00ca481f6f833aded3c2e17ff5881e03e83de5209223b670d1fb94826d9de`. The staged scorer verifies the original trial file against the frozen hash and compares the current evaluation fields with the original reference.
+
 ## Release review · dataset 1.3.0
 
 **AI-assisted source and interpretation review complete · 17 December 2026. Independent scientific sign-off pending for all six tests.** OpenAI Codex rechecked the four fields of each record against the [source editions](../manifest.json). The original review covered version 1.2.0. The release review includes the evidence display and survey figure checks. All six judgments stand.
 
-The [reviewed dataset](../processed/studies.json) has SHA-256 `b3daefdeb7b51fbda83ebf424849e608d201f54e548d956fee5ee8b0642b9cf9`. This is also the dataset used by the frozen extraction pilot. Recheck affected records if the data, source editions or displayed interpretation change.
+The [original trial dataset](../../experiments/pilot/studies-1.3.0.json) has SHA-256 `b3daefdeb7b51fbda83ebf424849e608d201f54e548d956fee5ee8b0642b9cf9`. This is also the dataset used by the frozen extraction pilot. Recheck affected records if the data, source editions or displayed interpretation change.
 
 | Test | Judgment and scope | Main unresolved question |
 |---|---|---|

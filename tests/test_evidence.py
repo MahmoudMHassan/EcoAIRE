@@ -19,6 +19,17 @@ class EvidenceTests(unittest.TestCase):
         self.schema = read(ROOT/"schemas/hoce.schema.json")
         validate(self.data, self.schema)
 
+    def test_growth_and_establishment_scope(self):
+        tests = {t["id"]: t for s in self.data["studies"] for t in s["tests"]}
+        growth = tests["growth"]
+        self.assertEqual(growth["H"]["stage"], "Two-week growth after stocking")
+        self.assertIn("five richness levels", growth["E"]["reason"])
+        self.assertIn("seven species combinations", growth["E"]["reason"])
+        basins = tests["basins"]["E"]
+        self.assertIn("Direct for established species counts", basins["directness"])
+        self.assertIn("indirect for the probability of establishment per introduction", basins["directness"])
+        self.assertEqual((growth["E"]["verdict"], basins["verdict"]), ("Supports", "Neutral"))
+
     def test_build(self):
         with TemporaryDirectory() as tmp:
             stage = Path(tmp)

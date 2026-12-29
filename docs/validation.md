@@ -95,7 +95,7 @@ The graph check compares predictions, context, measurements, values and verdicts
 
 ## Release status
 
-Local full-source and offline checks were exercised for data version 1.3.0. [Independent scientific review](../data/annotations/review.md) and signed-out public verification remain pending. A passing offline run says nothing about reachability of external publishers.
+Local full-source and offline checks were exercised for data version 1.3.1. [Independent scientific review](../data/annotations/review.md) and signed-out public verification remain pending. A passing offline run says nothing about reachability of external publishers.
 
 The [validation workflow](../.github/workflows/validate.yml) checks saved outputs and runs scientific tests before the browser job. The [manual Pages workflow](../.github/workflows/deploy.yml) on main deploys the exact directory that passed browser testing. A separate read-only job checks the published URL. A failed hosted check needs attention because deployment has already occurred. Record the release commit and the local `make verify` result separately. The [previous GitHub validation run](https://github.com/MahmoudMHassan/EcoAIRE/actions/runs/50107420611) passed at `321beab`. The updated candidate still needs its own remote validation and a hosted check. To restore a previous release, revert the problematic changes on main, validate the restored version and rerun the workflow.
 

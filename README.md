@@ -133,7 +133,7 @@ Once the originals are in place, the verification checks work offline. To use an
 
 ### Validation
 
-Local checks for dataset **1.3.0** passed the Python tests and the Chromium suite. The browser suite exercises all six study combinations and checks four views at 29 widths from 320 to 1,920 px. Full and offline builds produced byte-identical app data. These checks cover transcription, consistency and interface behavior. Independent scientific review remains pending. See the [validation protocol](docs/validation.md) for scope and limitations.
+Local checks for dataset **1.3.1** passed the Python tests and the Chromium suite. The browser suite exercises all six study combinations and checks four views at 29 widths from 320 to 1,920 px. Full and offline builds produced byte-identical app data. These checks cover transcription, consistency and interface behavior. Independent scientific review remains pending. See the [validation protocol](docs/validation.md) for scope and limitations.
 
 ## AI assistance
 

@@ -94,7 +94,7 @@ const verdictContext = {
   },
   basins: {
     scope: "Inconclusive across basins",
-    limit: "Basin counts cannot show whether native fish prevented individual introductions."
+    limit: "Basin counts cannot tell us how often individual introductions succeed."
   }
 };
 

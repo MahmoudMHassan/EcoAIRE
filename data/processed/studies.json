@@ -1,5 +1,5 @@
 {
-  "version": "1.3.0",
+  "version": "1.3.1",
   "hypothesis": "Biotic resistance",
   "prediction": "Do communities with more native species resist invasion better?",
   "network": "https://v2020.hi-knowledge.org/invasion-biology/",
@@ -514,7 +514,7 @@
               "focus",
               "theory"
             ],
-            "stage": "Post-establishment growth",
+            "stage": "Two-week growth after stocking",
             "wording": "Explorer reconstruction",
             "expectedDirection": "Negative"
           },
@@ -604,7 +604,7 @@
             "limitation": "The treatments changed species identity alongside richness. Establishment was unmeasured.",
             "directness": "Direct for the stated prediction",
             "primarySource": "experimentResults",
-            "reason": "We predicted slower growth with more native companions. Growth fell across the five treatments, consistent with that prediction."
+            "reason": "We predicted slower growth with more native companions. Mean growth fell across five richness levels spanning seven species combinations, consistent with that prediction."
           }
         },
         {
@@ -813,8 +813,8 @@
               "discussion"
             ],
             "conclusiveness": "Inconclusive",
-            "limitation": "Adjusted basin counts cannot isolate local competition or the probability of an individual introduction succeeding.",
-            "directness": "Direct for the stated prediction",
+            "limitation": "Basin counts cannot isolate local competition. The number of introduction attempts is unknown, so the probability of success per introduction remains uncertain.",
+            "directness": "Direct for established species counts, indirect for the probability of establishment per introduction",
             "primarySource": "table",
             "reason": "The adjusted correlation points in the predicted direction, but p = 0.400 exceeds the paper’s threshold of 0.006. The evidence remains inconclusive."
           }

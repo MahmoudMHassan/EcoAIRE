@@ -53,7 +53,10 @@ def compare(run):
     if run["config"] != configuration(plan, load(DATA / "manifest.json")):
         raise ValueError("The archived plan, source editions, model or inference code differ")
     gold = read("reference.json")
-    if sha(DATA / "processed/studies.json") != verify_freeze()["records"] or reference() != gold:
+    # Preserve the exact trial edition while checking every scored field in the current release.
+    if sha(HERE.parent / "pilot/studies-1.3.0.json") != verify_freeze()["records"]:
+        raise ValueError("The archived pilot dataset differs from the frozen edition.")
+    if reference() != gold:
         raise ValueError("The application differs from the pilot reference. Review the evaluation targets.")
     if not (gold.keys() == plan.keys() == targets.keys() == run["cases"].keys()):
         raise ValueError("Incomplete or unexpected task inventory")
