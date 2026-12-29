@@ -103,14 +103,15 @@ strong, b, h2, h3 { font-weight: 650; color: var(--ink); }
   background: url("assets/lake.webp") right 53% / cover no-repeat;
   mask-image: linear-gradient(to right, transparent, #000 29%);
 }
-.introduction { padding-block: 35px 34px; }
+.introduction { padding-block: 23px; }
 h1 {
   color: #153f39;
   font: 540 3.65rem/1.03 var(--serif);
   letter-spacing: -.038em;
 }
-#prediction { margin-top: 8px; color: #304644; font-size: 1.09rem; max-width: 51%; line-height: 1.5; text-wrap: balance; }
-.scope { margin-top: 22px; color: #445e5b; font-size: .86rem; font-weight: 520; }
+#prediction { margin-top: 5px; font-weight: 650; color: #153f39; font-size: 1.09rem; max-width: 51%; line-height: 1.5; text-wrap: balance; }
+.synthesis { max-width: min(50%, 68ch); margin-top: 5px; color: #304644; font-size: .94rem; line-height: 1.45; text-wrap: pretty; }
+.scope { margin-top: 13px; color: #445e5b; font-size: .86rem; font-weight: 520; }
 .scope > * { gap: 7px; }
 .scope .icon { color: var(--teal); }
 .scope > * + *::before { content: ""; height: 14px; width: 1px; background: #bfcac2; margin: 0 10px 0 17px; }
@@ -390,7 +391,7 @@ dialog::backdrop { background: #14303355; }
   .byline { font-size: .92rem; gap: 3px; }
   .byline .icon { width: 14px; height: 14px; }
   .test-choice, .fixed-test { font-size: .82rem; }
-  .introduction { padding-block: 29px; }
+  .introduction { padding-block: 20px; }
   h1 { font-size: 3.2rem; }
   #prediction { font-size: 1.04rem; }
   .scope { margin-top: 16px; }
@@ -406,15 +407,16 @@ dialog::backdrop { background: #14303355; }
 
 @media (min-width: 901px) and (max-height: 850px) {
   .masthead { min-height: 63px; }
-  .introduction { padding-block: 25px; }
+  .introduction { padding-block: 14px; }
   .landscape::before { width: min(60%, 860px); background-position: right 62%; }
   h1 { font-size: 3.2rem; }
   #prediction { font-size: 1.02rem; margin-top: 6px; }
-  .scope { margin-top: 16px; }
+  .synthesis { font-size: .9rem; }
+  .scope { margin-top: 9px; }
   .toolbar { margin: 4px 0 17px; }
   [role="tab"] { padding-block: 15px; }
   .study-heading { padding-block: 7px; min-height: 80px; }
-  .cell, .row-title { padding-block: 14px; }
+  .cell, .row-title { padding-block: 12px; }
   .cell-E { gap: 6px; }
   .measures { gap: 5px; }
 }
@@ -425,6 +427,7 @@ dialog::backdrop { background: #14303355; }
   .resources { gap: 18px; }
   .landscape::before { width: 58%; mask-image: linear-gradient(to right, transparent, #000 45%); }
   .scope { font-size: .81rem; }
+  .scope > :nth-child(2) { display: none; }
   .scope > * + *::before { margin: 0 4px 0 11px; }
   .scope a::before { margin-right: 7px; }
   .toolbar { flex-wrap: wrap; margin-top: 2px; margin-bottom: 12px; border: 0; }
@@ -490,10 +493,10 @@ dialog::backdrop { background: #14303355; }
   #download { min-height: 34px; padding-inline: 9px; border-radius: 7px; }
   .landscape::before { width: 61%; background-position: 78% 50%; mask-image: linear-gradient(to right, transparent 3%, #000 66%); }
   h1 { font-size: 2.45rem; }
-  .introduction { padding-block: 26px 21px; }
+  .introduction { padding-block: 18px; }
+  .synthesis { font-size: .88rem; max-width: 59%; }
   #prediction { font-size: .96rem; width: 65%; max-width: 310px; }
   .scope { gap: 0; font-size: .765rem; }
-  .scope > :nth-child(2) { display: none; }
   .scope > * { gap: 5px; }
   .scope a { color: var(--deep); }
   [role="tablist"] { gap: 0; justify-content: space-between; }
@@ -508,11 +511,16 @@ dialog::backdrop { background: #14303355; }
 @media (max-width: 520px) {
   .resources { gap: 13px; }
   .resources button { font-size: .79rem; }
-  .introduction { padding-block: 23px 20px; }
-  .landscape::before { width: 100%; background-position: 64% 57%; mask-image: linear-gradient(to right, transparent 21%, #0001 43%, #000 79%); }
+  .introduction { padding-block: 16px 13px; }
+  .synthesis { max-width: none; margin-top: 11px; }
+  .landscape::before {
+    width: 100%; height: 126px; background-position: 64% 57%;
+    mask-image: linear-gradient(to right, transparent 21%, #0001 43%, #000 79%), linear-gradient(#000 65%, transparent);
+    mask-composite: intersect;
+  }
   h1 { font-size: 2.23rem; }
   #prediction { font-size: .89rem; line-height: 1.44; max-width: 64%; text-wrap: pretty; }
-  .scope { margin-top: 17px; font-size: .74rem; }
+  .scope { margin-top: 10px; font-size: .74rem; }
   .scope > * + *::before { margin: 0 4px 0 8px; }
   .scope a { gap: 2px; }
   [role="tab"] { font-size: .81rem; letter-spacing: -.015em; }
@@ -535,7 +543,7 @@ dialog::backdrop { background: #14303355; }
   [role="tab"] { font-size: .73rem; }
   .dimension-picker label > span { padding-inline: 6px; font-size: .8rem; }
   .detail-controls { flex-wrap: wrap; }
-  .landscape::before { background-position: 61% center; }
+  .landscape::before { background-position: 61% center; opacity: .8; }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

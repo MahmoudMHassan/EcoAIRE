@@ -150,6 +150,11 @@ async function checkLayouts(page, t) {
         return document.documentElement.scrollWidth - innerWidth;
       });
       assert(overflow <= 0, `${tab} at ${width}px overflows by ${overflow}px`);
+      if (tab === "comparison") {
+        const summary = page.locator(".synthesis");
+        assert(await summary.isVisible(), `Missing study summary at ${width}px`);
+        assert(await summary.evaluate(el => el.getBoundingClientRect().bottom + window.scrollY < window.innerHeight));
+      }
       if (tab==="graph" && width===320) {
         await page.locator(".graph-node[data-detail=gu][data-key=E]").click();
         await page.locator(".primary-evidence").waitFor();
@@ -293,12 +298,14 @@ test("static explorer", async t => {
     await document.fonts.ready;
     return document.fonts.size === 2 && [...document.fonts].every(font=>font.status==="loaded");
   }),"Both local fonts loaded");
+  const synthesis = page.locator(".introduction .synthesis");
+  assert.match(await synthesis.innerText(), /experiment.*tilapia grew less.*no clear decline/);
   if (process.env.CAPTURE_SCREENSHOTS) {
     await page.setViewportSize({width:1440,height:1000});
     await page.evaluate(()=>document.fonts.ready);
     await page.screenshot({path:"screenshots/comparison.png",fullPage:true});
     await page.click('#view [data-detail="gu"][data-key="E"]');
-    await page.screenshot({path:"screenshots/evidence-detail.png",animations:"disabled"});
+    await page.locator("dialog[open]").screenshot({path:"screenshots/evidence-detail.png",animations:"disabled"});
     await page.keyboard.press("Escape");
   }
   await page.locator("#view .matrix").waitFor();
@@ -408,6 +415,9 @@ test("static explorer", async t => {
       assert((await page.innerText("#view")).includes(fish.id==="growth"?"0.673":"0.798"));
       await page.keyboard.press("ArrowRight");
       assert.equal(await page.getAttribute("#differences","aria-selected"),"true");
+      if (process.env.CAPTURE_SCREENSHOTS && plant.id==="lakes" && fish.id==="growth") {
+        await page.locator(".sensitivity").screenshot({path:"screenshots/key-differences.png",animations:"disabled"});
+      }
       const [c,g,l] = data.studies.map(s=>s.pdf+"#page=");
       assert.deepEqual(await page.locator(".insights a").evaluateAll(links=>links.map(a=>a.href)), [
         g+7,g+7,c+({lakes:5,plots:3,density:7}[plant.id]),l+5,l+6,
