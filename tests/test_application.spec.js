@@ -156,6 +156,10 @@ async function checkLayouts(page, t) {
           assert.equal(await page.locator("#view .cell:visible").count(),3);
         }
         await checkFindings(page, data.studies.map(study => study.tests.at(-1)));
+        await page.click(".current-row .row-title .field-E");
+        await page.click('.dimension-studies [data-detail="gu"]');
+        assert.match(await page.innerText(".panel-study"), /River survey/);
+        await page.keyboard.press("Escape");
         await page.locator('#view [data-detail="capers"][data-key="E"]:visible').click();
         await page.click(".values summary");
         assert(await page.locator("#panel-content").evaluate(el=>el.scrollWidth <= el.clientWidth), "mobile evidence panel overflow");
@@ -165,6 +169,28 @@ async function checkLayouts(page, t) {
     }
     t.diagnostic(tab+" widths: "+widths.join(", "));
   }
+}
+
+async function checkDimensionLinks(page) {
+  for (const key of "HOCE") {
+    const trigger = page.locator(`.row-title[data-dimension="${key}"]`);
+    if (key === "E") await trigger.locator(".field-E").click();
+    else await trigger.press("Enter");
+    const choices = page.locator(".dimension-studies button");
+    assert.equal(await choices.count(), 3);
+    await choices.nth(1).click();
+    assert.equal(await page.locator(".detail-controls [aria-pressed=true]").getAttribute("data-key"), key);
+    await page.click(".detail-controls .field-E");
+    assert.match(await page.innerText(".panel-study"), /Growth experiment/);
+    await page.locator(".primary-evidence").waitFor();
+    await page.keyboard.press("Escape");
+    assert(await trigger.evaluate(el => el === document.activeElement));
+  }
+  await page.click('nav [data-open="methods"]');
+  await page.click(".field-guide .field-E");
+  await page.click('.dimension-studies [data-detail="leprieur"]');
+  assert.match(await page.innerText(".primary-evidence"), /0.034/);
+  await page.keyboard.press("Escape");
 }
 
 test("static explorer", async t => {
@@ -242,6 +268,7 @@ test("static explorer", async t => {
   }
   await page.locator("#view .matrix").waitFor();
   assert.deepEqual(await page.locator("#view .test-count:visible").allTextContents(), ["1 of 3", "1 of 2", "1 of 1"]);
+  await checkDimensionLinks(page);
   const select = (id, value) => page.locator(`select[data-study="${id}"]:visible`).selectOption(value);
   for (const plant of data.studies[0].tests) {
     for (const fish of data.studies[1].tests) {

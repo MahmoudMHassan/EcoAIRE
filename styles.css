@@ -183,9 +183,20 @@ input:focus-visible + .track { outline: 3px solid #188c82; outline-offset: 3px; 
 .test-choice:focus-within { outline: 3px solid #188c82; outline-offset: 3px; }
 .test-choice .icon { width: 15px; height: 15px; stroke-width: 2.2; }
 .fixed-test { display: block; color: var(--muted); }
-.row-title { gap: 11px; align-items: flex-start; font-size: .94rem; font-weight: 650; color: var(--ink); letter-spacing: -.015em; padding-block: 22px; }
-.row-title > div { padding-top: 2px; }
-.row-title div span { display: block; margin-top: 3px; color: var(--muted); font-weight: 420; font-size: .81rem; letter-spacing: 0; }
+.row-title { width: 100%; text-align: left; gap: 11px; align-items: flex-start; font-size: .94rem; font-weight: 650; color: var(--ink); letter-spacing: -.015em; padding-block: 22px; }
+.row-title > .row-copy { display: block; padding-top: 2px; }
+.row-title:hover .letter, .field-guide button:hover .letter { box-shadow: 0 0 0 1px var(--teal); }
+.row-title:hover, .field-guide button:hover { color: var(--teal); }
+.row-title:focus-visible { outline-offset: -2px; }
+.dimension-studies { padding-top: 22px; }
+.dimension-studies > button {
+  display: grid; width: 100%; text-align: left; gap: 10px; padding: 18px 10px;
+  border-top: 1px solid var(--line); font-size: .95rem;
+}
+.dimension-studies > p { margin-bottom: 18px; color: var(--muted); }
+.dimension-studies > button:hover { background: var(--soft); color: var(--ink); }
+.dimension-studies .text-action { justify-content: space-between; }
+.row-title .row-copy span { display: block; margin-top: 3px; color: var(--muted); font-weight: 420; font-size: .81rem; letter-spacing: 0; }
 .letter { display: inline-grid; place-items: center; width: 31px; height: 31px; border-radius: 8px; font-weight: 730; font-size: .96rem; flex: none; }
 .field-H { background: #d8ede4; color: #16634f; }
 .field-O { background: #dcebf7; color: #245c89; }
@@ -330,7 +341,7 @@ dialog::backdrop { background: #14303355; }
 .test-link:last-child { border-bottom: 0; }
 .field-guide { margin: 18px 0; }
 .field-guide > div { margin-block: 9px; display: flex; align-items: center; justify-content: space-between; }
-.field-guide dt { font-weight: 630; gap: 8px; }
+.field-guide button { display: flex; align-items: center; min-height: 44px; font-weight: 630; gap: 8px; }
 .field-guide dd { font-size: .85rem; color: var(--muted); }
 .values { font-size: .85rem; font-variant-numeric: tabular-nums; margin-top: 16px; }
 .values summary { font-weight: 620; color: var(--teal); }
@@ -361,7 +372,7 @@ dialog::backdrop { background: #14303355; }
   .cell { padding: 18px; font-size: .91rem; }
   .inline-sources { padding-inline: 18px; }
   .row-title { gap: 8px; font-size: .91rem; }
-  .row-title div span { font-size: .765rem; }
+  .row-title .row-copy span { font-size: .765rem; }
   .plot-body { padding: 20px; }
 }
 
@@ -374,7 +385,7 @@ dialog::backdrop { background: #14303355; }
   .cell { padding: 16px; }
   .matrix th:first-child { width: 170px; }
   .row-title { display: block; padding-block: 16px; }
-  .row-title div span { display: none; }
+  .row-title .row-copy span { display: none; }
   .byline { font-size: .92rem; gap: 3px; }
   .byline .icon { width: 14px; height: 14px; }
   .test-choice, .fixed-test { font-size: .82rem; }
@@ -439,8 +450,8 @@ dialog::backdrop { background: #14303355; }
   .matrix td + td { border-top: 1px solid var(--line); }
   .matrix tr > * { border-bottom: none; }
   .row-title { display: flex; align-items: center; padding-block: 12px; gap: 10px; }
-  .row-title > div { padding: 0; }
-  .row-title div span { display: inline-block; margin: 0 0 0 10px; font-size: .86rem; }
+  .row-title > .row-copy { padding: 0; }
+  .row-title .row-copy span { display: inline-block; margin: 0 0 0 10px; font-size: .86rem; }
   .small-header { display: block; }
   .study-heading { min-height: 0; padding: 14px 18px; gap: 13px; }
   .byline { font-size: 1.05rem; gap: 4px; }
@@ -505,8 +516,8 @@ dialog::backdrop { background: #14303355; }
   .scope a { gap: 2px; }
   [role="tab"] { font-size: .81rem; letter-spacing: -.015em; }
   [role="tab"] .icon { display: none; }
-  .row-title > div { display: flex; flex-direction: column; }
-  .row-title div span { margin: 0; font-size: .8rem; }
+  .row-title > .row-copy { display: flex; flex-direction: column; }
+  .row-title .row-copy span { margin: 0; font-size: .8rem; }
   .panel-top { padding: 11px 15px 11px 20px; }
   #panel-content { padding-inline: 20px; }
   .detail-controls { gap: 10px; font-size: .875rem; }

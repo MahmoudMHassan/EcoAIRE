@@ -164,11 +164,28 @@ function comparisonCell(study, key) {
   </td>`;
 }
 
+function compareDimension(key) {
+  const field = dimensions[key];
+  openPanel(field.title, `<section class="dimension-studies">
+    <h3>${field.hint}</h3>
+    <p>Choose a study to inspect the selected test and its sources.</p>
+    ${studies.map(study => {
+      const test = selected.get(study.id);
+      return `<button data-detail="${study.id}" data-key="${key}">
+        <span class="text-action">${cite(study)} · ${test.name} ${icon("next")}</span>
+        ${key === "E" ? finding(test) : cellContent(test, key)}
+      </button>`;
+    }).join("")}
+  </section>`);
+}
+
 function comparison() {
   const rows = Object.entries(dimensions).map(([key, field]) => `
     <tr class="${key === mobileDimension ? "current-row" : ""}">
       <th scope="row">
-        <div class="row-title">${letter(key)}<div>${field.title}<span>${field.hint}</span></div></div>
+        <button class="row-title" data-dimension="${key}" aria-haspopup="dialog" aria-controls="panel">
+          ${letter(key)}<span class="row-copy">${field.title}<span>${field.hint}</span></span>
+        </button>
       </th>
       ${studies.map(study => comparisonCell(study, key)).join("")}
     </tr>`).join("");
@@ -687,9 +704,9 @@ function methods() {
   </section>
   <section class="panel-section">
     <h3>Reading the framework</h3>
-    <p>The three papers contain six selected tests. Each column shows one test. Choose a different test under the author’s name or select any cell to see the reasoning and the original source.</p>
+    <p>The three papers contain six selected tests. Each column shows one test. Choose a different test under the author’s name or select any cell to see the reasoning and the original source. Select a row heading to compare all three studies.</p>
     <dl class="field-guide">${Object.entries(dimensions).map(([key, field]) =>
-      `<div><dt>${letter(key)}${field.title}</dt><dd>${field.hint}</dd></div>`).join("")}
+      `<div><dt><button data-dimension="${key}">${letter(key)}${field.title}</button></dt><dd>${field.hint}</dd></div>`).join("")}
     </dl>
     <p>We split tests when the predictor, outcome, design or spatial comparison changes. Gu’s two catch measures share the same surveys and biomass question. We keep them together. The record structure draws on the ${outside("https://www.hi-knowledge.org/tools/ORKG", "ORKG ecology templates", "citation")}.</p>
   </section>
@@ -711,7 +728,7 @@ function openPanel(title, html) {
   panelContent.innerHTML = html;
   panelContent.scrollTop = 0;
   if (!panel.open) panel.showModal();
-  else panel.querySelector('[aria-pressed="true"]')?.focus({ preventScroll: true });
+  else panel.querySelector('[aria-pressed="true"], .dimension-studies button')?.focus({ preventScroll: true });
 }
 
 function render() {
@@ -868,6 +885,7 @@ document.addEventListener("click", event => {
   }
   if (button.getAttribute("role") === "tab") activateView(button.id);
   if (action.view) activateView(action.view);
+  if (action.dimension) compareDimension(action.dimension);
   if (action.open === "methods") openPanel("Methodology", methods());
   if (action.open === "publications") {
     openPanel("Sources", `
